@@ -65,6 +65,10 @@
     padding: 18px 24px; border-top: 1px solid var(--hair);
     font-size: 13px; color: var(--muted); text-align: center;
   }
+  footer .ver {
+    margin-top: 6px; font: 12px/1.4 ui-monospace, "SF Mono", Consolas, monospace; opacity: .7;
+  }
+  footer .ver a { color: inherit; }
   .ax { stroke-width: 2; stroke-linecap: round; fill: none; }
   .edge { stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; fill: var(--face); }
   .hid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; opacity: .45; fill: none; }
@@ -116,6 +120,8 @@
     <a class="btn" href="https://vk.com/sketchup" rel="noopener">vk.com/sketchup <i>→</i></a>
   </div>
 </main>
-<footer>SketchUp — товарный знак Trimble Inc. Это сайт сообщества, он не связан с Trimble.</footer>
+<footer>SketchUp — товарный знак Trimble Inc. Это сайт сообщества, он не связан с Trimble.
+  <div class="ver">версия <a href="https://github.com/mishako-ru/sketchuprussia.ru/commit/__COMMIT_SHA__" rel="noopener">__COMMIT_SHORT__</a> · __BUILD_TIME__</div>
+</footer>
 </body>
 </html>
