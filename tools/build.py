@@ -258,6 +258,12 @@ aside.side{position:sticky;top:16px;font-size:15px}
 .card span{font-size:15px;color:var(--muted)}.card i{font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:8px}
 .pn{display:flex;justify-content:space-between;gap:16px;margin:32px 0;flex-wrap:wrap}.pn a{max-width:48%}
 .cta{background:var(--paper);border:1px solid var(--hair);border-left:4px solid var(--g);border-radius:10px;padding:16px 18px;margin:32px 0}
+.yt{position:relative;aspect-ratio:16/9;margin:18px 0 24px;border-radius:10px;overflow:hidden;background:#0b1430}
+.yt button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:#fff}
+.yt button:focus-visible{outline:3px solid var(--b);outline-offset:-3px}
+.yt .play{width:68px;height:48px;border-radius:12px;background:#e62117;display:flex;align-items:center;justify-content:center;font-size:22px}
+.yt b{font-size:18px;line-height:1.3;max-width:90%}.yt span:last-child{font-size:13px;opacity:.75}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sources{font-size:14px;color:var(--muted)}.sources a{color:var(--muted);word-break:break-all}
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;margin:8px 0 18px}
 .hero svg{width:100%;max-width:320px;height:auto;justify-self:center}
@@ -301,6 +307,7 @@ def consent_banner():
 <script>
 function ccSet(v){{try{{localStorage.setItem('cc',JSON.stringify({{v:v,t:Date.now()}}))}}catch(e){{}}document.getElementById('cc').hidden=true;if(v==='yes'&&window.loadYM)loadYM();}}
 function ccOpen(){{document.getElementById('cc').hidden=false;}}
+function ytLoad(el){{var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.id+'?autoplay=1&rel=0';f.title='Видеоурок';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;el.innerHTML='';el.appendChild(f);}}
 (function(){{var c=null;try{{c=JSON.parse(localStorage.getItem('cc')||'null')}}catch(e){{}}if(!c||Date.now()-c.t>31536e6)ccOpen();}})();
 </script>"""
 
@@ -368,7 +375,7 @@ def page_html(pages, *, title, description, url, body, jsonld, active=None, og_t
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
-<a href="/o-proekte/">О проекте</a> · <a href="{CFG['vk']}" rel="noopener">Группа ВКонтакте</a> · <a href="{CFG['telegram']}" rel="noopener">Telegram</a> · <a href="/feed.xml">RSS</a> ·
+<a href="/o-proekte/">О проекте</a> · <a href="{CFG['vk']}" rel="noopener">Группа ВКонтакте</a> · <a href="{CFG['telegram']}" rel="noopener">Telegram</a> · <a href="{CFG['youtube']}" rel="noopener">YouTube</a> · <a href="/feed.xml">RSS</a> ·
 <a href="{CFG.get('privacy_url', '/politika-konfidencialnosti/')}">Политика обработки персональных данных</a> · <button type="button" class="linkbtn" onclick="ccOpen()">Настройки cookie</button><br>
 SketchUp — товарный знак Trimble Inc. Это сайт русскоязычного сообщества, он не связан с Trimble.
 <div class="ver">{version()}</div>
@@ -379,9 +386,24 @@ SketchUp — товарный знак Trimble Inc. Это сайт русско
 """
 
 
+def video_block(m, warnings, src):
+    """Видеоурок с YouTube: `video: <id ролика>` и по желанию `video_title:` в шапке статьи.
+    Плеер (youtube-nocookie) грузится только по нажатию — до клика к Google нет ни одного запроса."""
+    vid = (m.get('video') or '').strip()
+    if not vid:
+        return ''
+    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', vid):
+        warnings.append(f'{src}: video должно быть id ролика YouTube из 11 символов, а не «{vid}»')
+        return ''
+    title = esc(m.get('video_title') or 'Видеоурок по теме')
+    return (f'<div class="yt" data-id="{vid}"><button type="button" onclick="ytLoad(this.parentNode)">'
+            f'<span class="play" aria-hidden="true">▶</span><b>{title}</b>'
+            f'<span>Смотреть видеоурок · загрузится с YouTube после нажатия</span></button></div>')
+
+
 def ld_org():
     return {'@type': 'Organization', 'name': SITE, 'url': BASE + '/', 'logo': BASE + '/logo.png',
-            'sameAs': [CFG['vk'], CFG['telegram']]}
+            'sameAs': [CFG['vk'], CFG['telegram'], CFG['youtube']]}
 
 
 def ld_crumbs(items):
@@ -450,7 +472,9 @@ def render_article(p, pages):
             for s in m['sources']) + '</div>'
     cta = (f'<div class="cta"><b>Остались вопросы?</b> Задайте их в нашей группе ВКонтакте — '
            f'<a href="{CFG["vk"]}" rel="noopener">vk.com/sketchup</a>, там отвечают практики. '
-           f'Новые материалы — в <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a>.</div>')
+           f'Новые материалы — в <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a>, '
+           f'видеоуроки — на <a href="{CFG["youtube"]}" rel="noopener">YouTube</a>.</div>')
+    video_html = video_block(m, warnings, p['src'])
     cover = m.get('cover', '')
     if cover and not (STATIC / cover.lstrip('/')).exists():
         warnings.append(f"{p['src']}: нет файла обложки {cover} — используется общая картинка")
@@ -460,7 +484,7 @@ def render_article(p, pages):
     body = (f'{crumbs_html(crumbs)}<div class="layout"><article class="content">'
             f'<h1>{esc(m.get("h1") or m["title"])}</h1>'
             f'<p class="meta">Обновлено {ru_date(p["updated"])} · {minutes} мин чтения · {esc(hub_name(pages, sec))}</p>'
-            f'{cover_html}{p["html"]}{pn}{cta}{sources}</article><aside class="side">{side}</aside></div>')
+            f'{cover_html}{video_html}{p["html"]}{pn}{cta}{sources}</article><aside class="side">{side}</aside></div>')
     published = parse_date(m.get('published') or m.get('updated', ''))
     jsonld = [ld_crumbs(crumbs), {
         '@context': 'https://schema.org', '@type': 'Article', 'headline': (m.get('h1') or m['title'])[:110],

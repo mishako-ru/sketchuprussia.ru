@@ -8,6 +8,8 @@ keywords: группы и компоненты sketchup, компонент sket
 related: obuchenie/goryachie-klavishi, plaginy/opencutlist, chertezhi/chto-takoe-layout, sketchup-2027/chto-novogo
 sources: https://help.sketchup.com/ru-ru/sketchup/grouping-geometry, https://help.sketchup.com/ru-ru/sketchup/components, https://help.sketchup.com/en/sketchup/creating-basic-component, https://help.sketchup.com/ru-ru/sketchup/changing-single-component-instance, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/controlling-visibility-tags, https://help.sketchup.com/en/sketchup/making-dynamic-component, https://help.sketchup.com/en/default-keyboard-shortcuts, https://sketchup.trimble.com/ru-ru/plans-and-pricing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension
 cover: /covers/obuchenie-gruppy-i-komponenty.png
+video: pDNBUAxlHNA
+video_title: Видеоурок: собственные библиотеки компонентов
 ---
 И группа, и компонент нужны для одного: чтобы деталь не слипалась с остальной моделью. Отличаются они поведением
 копий. Скопировали **группу** — получили две независимые вещи. Скопировали **компонент** — копии связаны, и правка
