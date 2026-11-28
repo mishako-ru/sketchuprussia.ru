@@ -27,6 +27,9 @@ from pathlib import Path
 import markdown
 from markdown.extensions.toc import slugify_unicode
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import text_check  # noqa: E402  (проверка «живости» текста, общая с tools/text_check.py)
+
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding='utf-8', errors='replace')
@@ -190,6 +193,13 @@ def quality(pages):
             errors.append(f"{p['src']}: description совпадает с {seen_d[d]}")
         seen_t[t], seen_d[d] = p['src'], p['src']
         if p['kind'] == 'article':
+            try:  # «живость» текста: штампы, ритм, тире (правила docs/voice.md)
+                sc, verdict, *_rest, tnotes = text_check.analyze(text_check.clean(p['body']))
+                p['liveliness'] = sc
+                if sc < 70:
+                    warnings.append(f"{p['src']}: живость текста {sc}/100 ({verdict}): " + '; '.join(tnotes)[:200])
+            except Exception as e:  # проверка не должна ломать сборку
+                warnings.append(f"{p['src']}: проверка живости не выполнилась: {e}")
             if not p['meta']['sources']:
                 warnings.append(f"{p['src']}: нет источников (sources)")
             if p['words'] < 400:
@@ -550,6 +560,9 @@ def main():
         kinds[p['kind']] = kinds.get(p['kind'], 0) + 1
     print(f"страниц: {len(pages) + 1} (статей {kinds.get('article', 0)}, разделов {kinds.get('hub', 0)}, "
           f"страниц {kinds.get('page', 0)}, главная 1){' + черновики' if DRAFTS else ''} -> {OUT}")
+    live = [p['liveliness'] for p in pages.values() if 'liveliness' in p]
+    if live:
+        print(f'живость текстов: средняя {sum(live) / len(live):.0f}/100, ниже 70 — {sum(1 for x in live if x < 70)} из {len(live)}')
     for w in warnings:
         print('  предупреждение:', w)
     for e in errors:
