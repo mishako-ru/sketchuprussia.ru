@@ -3,7 +3,7 @@ title: Как скачать SketchUp бесплатно и официально
 description: Где скачать SketchUp официально: бесплатная веб-версия SketchUp Free, пробный Pro на 7 дней, учебные лицензии, русский язык, iPad и чем опасен взлом.
 h1: Как скачать SketchUp официально и бесплатно
 updated: 2026-11-28
-keywords: sketchup скачать, скетчап скачать бесплатно на русском, sketchup free онлайн, sketchup free официальный сайт, sketchup на русском, sketchup платная или бесплатная, sketchup make 2017
+keywords: sketchup скачать, скетчап скачать бесплатно на русском, sketchup free официальный сайт, sketchup на русском, sketchup платная или бесплатная, sketchup make 2017
 related: sketchup-2027/chto-novogo, obuchenie/goryachie-klavishi, plaginy/kak-ustanovit-plagin
 sources: https://www.sketchup.com/en/plans-and-pricing, https://www.sketchup.com/en/plans-and-pricing/sketchup-free, https://www.sketchup.com/en/try-sketchup, https://www.sketchup.com/en/products/sketchup-edu-for-students/buy, https://help.sketchup.com/en/admin/sketchup-free, https://help.sketchup.com/en/downloading-sketchup, https://help.sketchup.com/en/installing-sketchup, https://help.sketchup.com/en/sketchup/system-requirements, https://help.sketchup.com/en/accounts-and-administration/product-questions, https://help.sketchup.com/en/sketchup-web-app-settings, https://help.sketchup.com/en/sketchup-education/sketchup-schools-faq, https://help.sketchup.com/en/sketchup-education-purchasing-higher-education, https://help.sketchup.com/en/sketchup-ipad/getting-started, https://help.sketchup.com/en/sketchup-ipad/system-requirements, https://help.sketchup.com/en/make-access
 cover: /covers/voprosy-kak-skachat-sketchup.png
@@ -30,7 +30,7 @@ SketchUp Free — упрощённая версия настольного Sketc
 2. Войдите в аккаунт Trimble или создайте его — модели хранятся в облаке Trimble Connect, бесплатно дают 10 ГБ.
 3. Создайте модель и работайте. Готовые модели можно брать из 3D Warehouse, результат — сохранить в SKP, PNG или STL.
 
-Что важно знать: в SketchUp Free входят только веб-версия, облако и 3D Warehouse — настольной программы и LayOut там нет. По официальной справке, SketchUp Free не предназначен для коммерческого использования, а техническая поддержка бесплатным пользователям недоступна. Для личных проектов, учёбы и первого знакомства с программой этого достаточно.
+Что важно знать: в SketchUp Free входят только веб-версия, облако и 3D Warehouse — настольной программы и LayOut там нет. По официальной справке, SketchUp Free не предназначен для коммерческого использования, а техническая поддержка бесплатным пользователям недоступна. Для личных проектов, учёбы и первого знакомства с программой этого достаточно. Что именно умеет веб-версия и где у неё потолок, разобрали отдельно: [SketchUp Free — бесплатная веб-версия](/voprosy/sketchup-free/).
 
 <!-- img: окно браузера с открытой веб-версией SketchUp, в модели простой домик; рядом значок облака — идея «работает в браузере, без установки»; prompt: stylized web browser window showing a simple 3D house model in a minimal modeling app, small cloud icon nearby, clean isometric illustration, off-white background, no text, no logos -->
 
