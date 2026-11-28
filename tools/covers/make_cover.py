@@ -131,8 +131,8 @@ def motif(section, cx, cy, s, pal):
     if section == 'voprosy':  # куб и знак вопроса
         m = P(0.7, 0.7, 2.6)
         return box(P, 0, 0, 0, 1.4, 1.4, 1.4, pal) + f'<text x="{m[0]:.1f}" y="{m[1]:.1f}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="{int(s * 1.4)}" font-weight="700" fill="{pal["acc"]}">?</text>'
-    if section == 'sketchup-2027':  # куб на осях и бейдж 2027
-        m = P(0.7, 0.7, 2.75)
+    if section == 'sketchup-2027':  # куб на осях и бейдж 2027 (справа от синей оси, чтобы не касаться её)
+        m = P(1.9, 0.1, 2.15)
         badge = f'<text x="{m[0]:.1f}" y="{m[1]:.1f}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="{int(s * 0.75)}" font-weight="800" fill="{pal["acc"]}">2027</text>'
         return axes(P) + box(P, 0, 0, 0, 1.4, 1.4, 1.4, pal) + badge
     return axes(P) + box(P, 0, 0, 0, 1.4, 1.4, 1.4, pal)  # обучение и прочее
