@@ -110,7 +110,7 @@ puts [bb.width, bb.height, bb.depth].map { |v| v.to_mm.round }.join(' × ')
 - **[developer.sketchup.com](https://developer.sketchup.com/)** — центр разработчика с уроками. Официальные примеры кода лежат в репозитории [sketchup-ruby-api-tutorials](https://github.com/SketchUp/sketchup-ruby-api-tutorials).
 - **[forums.sketchup.com](https://forums.sketchup.com/)** — форум, где есть раздел для разработчиков. Официальной техподдержки по Ruby API нет, поэтому вопросы задают там.
 
-Что нового для скриптов в **SketchUp 2027**: встроенный Ruby обновлён с 3.2.2 до 3.4.9. Добавлены методы, например `Entities#add_copy` и `Entities#bounds`, а `UI.refresh_toolbars` объявлен устаревшим. Скрипт с новыми методами не заработает в старых версиях. Остальные изменения — в статье [что нового в SketchUp 2027](/sketchup-2027/chto-novogo/).
+Что нового для скриптов в **SketchUp 2027**: встроенный Ruby обновлён с 3.2.2 до 3.4.9. Добавлены методы, например `Entities#add_copy` и `Entities#bounds`, а `UI.refresh_toolbars` объявлен устаревшим. Появился и API процедур, класс `Sketchup::Procedure`, — что это за процедуры, рассказано в статье [Процедуры в SketchUp 2027](/sketchup-2027/procedury/). Скрипт с новыми методами не заработает в старых версиях. Остальные изменения — в статье [что нового в SketchUp 2027](/sketchup-2027/chto-novogo/).
 
 ## ИИ для SketchUp: как просить скрипт и как его проверять
 
