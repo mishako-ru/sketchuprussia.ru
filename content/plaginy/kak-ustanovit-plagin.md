@@ -6,6 +6,7 @@ updated: 2026-11-28
 keywords: как установить плагин в sketchup, как установить плагины в скетчап, sketchup plugin location, плагины для скетчап скачать, менеджер расширений sketchup
 related: plaginy/opencutlist, sketchup-2027/chto-novogo, avtomatizaciya/ruby-console
 sources: https://help.sketchup.com/en/extension-warehouse/installing-trial-extension, https://help.sketchup.com/en/extension-warehouse/getting-started-extension-warehouse, https://help.sketchup.com/en/extension-warehouse/extension-warehouse-interface, https://help.sketchup.com/en/extension-warehouse/managing-extensions, https://help.sketchup.com/en/extensions-loading-policy, https://help.sketchup.com/en/troubleshooting/extension-errors, https://help.sketchup.com/en/migrating-to-new-version, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270
+cover: /covers/plaginy-kak-ustanovit-plagin.png
 ---
 Быстрее всего установить плагин прямо из SketchUp: **Расширения → Extension Warehouse**, найти расширение и нажать **Install**. Если у вас уже есть файл **.rbz**, откройте **Расширения → Менеджер расширений** (Extension Manager), нажмите **Установить расширение** (Install Extension) и выберите файл. Плагины работают только в настольном SketchUp для Windows и macOS. В веб-версии и на iPad их поставить нельзя.
 

@@ -6,6 +6,7 @@ updated: 2026-11-28
 keywords: sketchup ruby console, sketchup run ruby script, sketchup ruby script examples, sketchup ruby api, sketchup скрипт, ии для скетчап
 related: plaginy/kak-ustanovit-plagin, obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo
 sources: https://developer.sketchup.com/therubyconsole, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://ruby.sketchup.com/Sketchup/Model.html, https://ruby.sketchup.com/Sketchup/Entities.html, https://ruby.sketchup.com/Sketchup/Face.html, https://ruby.sketchup.com/Numeric.html, https://ruby.sketchup.com/Geom/Transformation.html, https://ruby.sketchup.com/Sketchup/DefinitionList.html, https://ruby.sketchup.com/Sketchup/ComponentDefinition.html, https://help.sketchup.com/en/sketchup/developing-tools-sketchup-ruby-api-and-console
+cover: /covers/avtomatizaciya-ruby-console.png
 ---
 **Консоль Ruby** (Ruby Console) — окно внутри SketchUp, куда можно вводить команды на языке Ruby. Открывается она через **Extensions → Developer → Ruby Console**, а в SketchUp 2027 её можно закрепить в интерфейсе и на Windows, и на macOS. Вставьте код, нажмите Enter, и SketchUp его выполнит: построит геометрию, расставит объекты или посчитает компоненты. Ниже три рабочих примера, запуск файлов .rb, где искать документацию Ruby API и как поручить написание скриптов ИИ-ассистенту, не рискуя моделью.
 

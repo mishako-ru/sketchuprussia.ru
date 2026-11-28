@@ -227,6 +227,7 @@ h3{font-size:19px;margin:1.6em 0 .4em}
 article.content{max-width:760px}
 article.content p,article.content li{max-width:44em}
 article.content img{max-width:100%;height:auto}
+.cover{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 22px;border:1px solid var(--hair)}
 code{background:var(--code);padding:.1em .35em;border-radius:4px;font:.9em ui-monospace,"SF Mono",Consolas,monospace}
 pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.45}pre code{background:none;padding:0}
 .table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;min-width:100%;font-size:15px}
@@ -291,8 +292,9 @@ def version():
     return f'локальная сборка · {built}'
 
 
-def page_html(pages, *, title, description, url, body, jsonld, active=None, og_type='website', robots=None):
+def page_html(pages, *, title, description, url, body, jsonld, active=None, og_type='website', robots=None, image=None):
     canon = BASE + url
+    og_image = BASE + (image or '/og-default.png')
     ver_y = CFG.get('yandex_verification')
     ver_g = CFG.get('google_verification')
     head_extra = ''
@@ -318,7 +320,7 @@ def page_html(pages, *, title, description, url, body, jsonld, active=None, og_t
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/og-default.png">
+<meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -416,21 +418,27 @@ def render_article(p, pages):
     cta = (f'<div class="cta"><b>Остались вопросы?</b> Задайте их в нашей группе ВКонтакте — '
            f'<a href="{CFG["vk"]}" rel="noopener">vk.com/sketchup</a>, там отвечают практики. '
            f'Новые материалы — в <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a>.</div>')
+    cover = m.get('cover', '')
+    if cover and not (STATIC / cover.lstrip('/')).exists():
+        warnings.append(f"{p['src']}: нет файла обложки {cover} — используется общая картинка")
+        cover = ''
+    cover_html = (f'<img class="cover" src="{esc(cover)}" width="1200" height="630" alt="{esc(m.get("h1") or m["title"])}" '
+                  f'fetchpriority="high" decoding="async">' if cover else '')
     body = (f'{crumbs_html(crumbs)}<div class="layout"><article class="content">'
             f'<h1>{esc(m.get("h1") or m["title"])}</h1>'
             f'<p class="meta">Обновлено {ru_date(p["updated"])} · {minutes} мин чтения · {esc(hub_name(pages, sec))}</p>'
-            f'{p["html"]}{pn}{cta}{sources}</article><aside class="side">{side}</aside></div>')
+            f'{cover_html}{p["html"]}{pn}{cta}{sources}</article><aside class="side">{side}</aside></div>')
     published = parse_date(m.get('published') or m.get('updated', ''))
     jsonld = [ld_crumbs(crumbs), {
         '@context': 'https://schema.org', '@type': 'Article', 'headline': (m.get('h1') or m['title'])[:110],
         'description': m.get('description', ''), 'inLanguage': 'ru', 'mainEntityOfPage': BASE + p['url'],
         'datePublished': published.isoformat(), 'dateModified': p['updated'].isoformat(),
-        'image': BASE + '/og-default.png', 'author': ld_org(), 'publisher': ld_org()}]
+        'image': BASE + (cover or '/og-default.png'), 'author': ld_org(), 'publisher': ld_org()}]
     if p['faq']:
         jsonld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]})
     return page_html(pages, title=m['title'], description=m.get('description', ''), url=p['url'], body=body,
-                     jsonld=jsonld, active=sec, og_type='article')
+                     jsonld=jsonld, active=sec, og_type='article', image=cover or None)
 
 
 def render_hub(p, pages):

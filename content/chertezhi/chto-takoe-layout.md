@@ -6,6 +6,7 @@ updated: 2026-11-28
 keywords: что такое layout sketchup, layout sketchup для чего, как сделать чертёж из модели sketchup, скетчап layout как делать чертежи, можно ли в sketchup делать чертежи
 related: obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo, voprosy/kak-skachat-sketchup, sravneniya/sketchup-ili-archicad
 sources: https://sketchup.trimble.com/ru-ru/products/layout, https://sketchup.trimble.com/ru-ru/plans-and-pricing, https://help.sketchup.com/en/sketchup/sending-sketchup-model-layout, https://help.sketchup.com/en/layout/perspective-and-scale, https://help.sketchup.com/en/layout/marking-dimensions, https://help.sketchup.com/en/layout/creating-template-layout, https://help.sketchup.com/en/layout/managing-model-references, https://help.sketchup.com/en/layout/exporting-or-printing-your-layout-document, https://help.sketchup.com/en/layout/exporting-cad-data-layout, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://help.sketchup.com/ru-ru/quick-reference-cards
+cover: /covers/chertezhi-chto-takoe-layout.png
 ---
 **LayOut** — программа для 2D-документации из комплекта SketchUp: по официальной информации, она входит в тарифы
 **Pro и Studio**, так что покупать её отдельно не нужно (в тарифе Go её нет). В LayOut из 3D-модели собирают листы:

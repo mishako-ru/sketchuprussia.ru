@@ -7,6 +7,7 @@ order: 40
 keywords: группы и компоненты sketchup, компонент sketchup, как сделать группу в sketchup, sketchup динамические компоненты, модель слипается
 related: obuchenie/goryachie-klavishi, plaginy/opencutlist, chertezhi/chto-takoe-layout, sketchup-2027/chto-novogo
 sources: https://help.sketchup.com/ru-ru/sketchup/grouping-geometry, https://help.sketchup.com/ru-ru/sketchup/components, https://help.sketchup.com/en/sketchup/creating-basic-component, https://help.sketchup.com/ru-ru/sketchup/changing-single-component-instance, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/controlling-visibility-tags, https://help.sketchup.com/en/sketchup/making-dynamic-component, https://help.sketchup.com/en/default-keyboard-shortcuts, https://sketchup.trimble.com/ru-ru/plans-and-pricing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension
+cover: /covers/obuchenie-gruppy-i-komponenty.png
 ---
 Группа и компонент — два способа «упаковать» геометрию, чтобы она не слипалась с остальной моделью. **Группа** —
 самостоятельный объект: её копии независимы друг от друга. **Компонент** — многоразовый объект: все его копии

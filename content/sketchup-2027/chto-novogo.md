@@ -6,6 +6,7 @@ updated: 2026-11-28
 keywords: sketchup 2027 что нового, скетчап 2027, sketchup 2027 features, sketchup 2027 vs 2026, sketchup 2027 for mac, скачать скетчап 2027
 related: voprosy/kak-skachat-sketchup, chertezhi/chto-takoe-layout, plaginy/kak-ustanovit-plagin, avtomatizaciya/ruby-console
 sources: https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://help.sketchup.com/ru-ru/release-notes/sketchup-desktop-20270, https://help.sketchup.com/en/release-notes/sketchup-desktop-202701, https://help.sketchup.com/en/sketchup-desktop-202602, https://help.sketchup.com/en/sketchup/system-requirements, https://help.sketchup.com/en/downloading-sketchup, https://help.sketchup.com/en/admin/end-of-support-policy, https://www.sketchup.com/en/plans-and-pricing
+cover: /covers/sketchup-2027-chto-novogo.png
 ---
 SketchUp 2027 вышел 21 октября 2026 года (сборка 27.0.264). Главное в нём — **процедуры**: «Копирование вдоль пути», «Ведение» с несколькими профилями и инструменты для сплошных объектов, которые можно перенастроить уже после построения. Ещё в списке **штриховка в сечениях** с загрузкой своих .PAT, **вкладки** для нескольких моделей в одном окне, единый интерфейс Windows и macOS, быстрый движок скрытых линий и новые режимы LayOut. Перед установкой проверьте компьютер: для Windows нужна только Windows 11, для Mac — только Apple Silicon. Актуальная сборка на конец ноября — 2027.0.2 (27.0.277).
 

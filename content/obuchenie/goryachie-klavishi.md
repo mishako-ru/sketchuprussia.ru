@@ -7,6 +7,7 @@ order: 20
 keywords: горячие клавиши sketchup, горячие клавиши скетчап 2025, sketchup горячие клавиши список, как настроить горячие клавиши в скетчап, не работают горячие клавиши sketchup, горячие клавиши sketchup mac
 related: obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo, plaginy/kak-ustanovit-plagin
 sources: https://help.sketchup.com/en/default-keyboard-shortcuts, https://help.sketchup.com/en/quick-reference-cards, https://help.sketchup.com/ru-ru/creating-and-editing-shortcuts, https://help.sketchup.com/ru-ru/importing-and-exporting-shortcuts, https://help.sketchup.com/ru-ru/sketchup/preferences, https://help.sketchup.com/en/my-shortcuts-wont-save, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/erasing-and-undoing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://forums.sketchup.com/t/shortcuts-no-longer-available/241412/30
+cover: /covers/obuchenie-goryachie-klavishi.png
 ---
 Главные горячие клавиши SketchUp — одиночные буквы: **пробел** — «Выбрать», **L** — «Линия», **R** — «Прямоугольник»,
 **P** — «Вдавить/Вытянуть», **M** — «Переместить», **Q** — «Повернуть», **S** — «Масштабировать», **E** — «Ластик»,
