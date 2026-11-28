@@ -238,6 +238,11 @@ article.content{max-width:760px}
 article.content p,article.content li{max-width:44em}
 article.content img{max-width:100%;height:auto}
 .cover{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 22px;border:1px solid var(--hair)}
+#cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:14px;line-height:1.45}
+#cc[hidden]{display:none}#cc p{margin:0 0 10px}#cc .b{display:flex;gap:8px;flex-wrap:wrap}
+#cc button{font:inherit;font-weight:600;padding:8px 14px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+#cc button.alt{background:transparent;color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
 code{background:var(--code);padding:.1em .35em;border-radius:4px;font:.9em ui-monospace,"SF Mono",Consolas,monospace}
 pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.45}pre code{background:none;padding:0}
 .table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;min-width:100%;font-size:15px}
@@ -274,14 +279,30 @@ HERO_SVG = """<svg viewBox="0 0 400 320" aria-hidden="true"><g fill="none" strok
 
 
 def metrika():
+    """Метрика грузится только после согласия посетителя (баннер #cc, выбор хранится в localStorage на 1 год)."""
     mid = CFG.get('metrika_id')
     if not mid:
         return ''
-    return f"""<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();
+    return f"""<script>
+window.loadYM=function(){{if(window.__ym)return;window.__ym=1;(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();
 for(var j=0;j<document.scripts.length;j++){{if(document.scripts[j].src===r){{return;}}}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={mid}','ym');
-ym({mid},'init',{{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true}});</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/{mid}" style="position:absolute;left:-9999px" alt=""></div></noscript>"""
+ym({mid},'init',{{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true}});}};
+(function(){{try{{var c=JSON.parse(localStorage.getItem('cc')||'null');if(c&&c.v==='yes'&&Date.now()-c.t<31536e6)loadYM();}}catch(e){{}}}})();
+</script>"""
+
+
+def consent_banner():
+    pol, agr = CFG.get('privacy_url', '/politika-konfidencialnosti/'), CFG.get('consent_url', '/soglasie-na-cookie/')
+    return f"""<div id="cc" role="dialog" aria-label="Согласие на cookie" hidden>
+<p>Мы используем cookie и сервис Яндекс Метрика, чтобы понимать, какие материалы полезны. Нажимая «Принять», вы даёте
+<a href="{agr}">согласие на обработку персональных данных</a> в соответствии с <a href="{pol}">политикой</a>. Можно отказаться — сайт работает и без этого.</p>
+<div class="b"><button type="button" onclick="ccSet('yes')">Принять</button><button type="button" class="alt" onclick="ccSet('no')">Отказаться</button></div></div>
+<script>
+function ccSet(v){{try{{localStorage.setItem('cc',JSON.stringify({{v:v,t:Date.now()}}))}}catch(e){{}}document.getElementById('cc').hidden=true;if(v==='yes'&&window.loadYM)loadYM();}}
+function ccOpen(){{document.getElementById('cc').hidden=false;}}
+(function(){{var c=null;try{{c=JSON.parse(localStorage.getItem('cc')||'null')}}catch(e){{}}if(!c||Date.now()-c.t>31536e6)ccOpen();}})();
+</script>"""
 
 
 def nav_html(pages, active=None):
@@ -347,10 +368,12 @@ def page_html(pages, *, title, description, url, body, jsonld, active=None, og_t
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
-<a href="/o-proekte/">О проекте</a> · <a href="{CFG['vk']}" rel="noopener">Группа ВКонтакте</a> · <a href="{CFG['telegram']}" rel="noopener">Telegram</a> · <a href="/feed.xml">RSS</a><br>
+<a href="/o-proekte/">О проекте</a> · <a href="{CFG['vk']}" rel="noopener">Группа ВКонтакте</a> · <a href="{CFG['telegram']}" rel="noopener">Telegram</a> · <a href="/feed.xml">RSS</a> ·
+<a href="{CFG.get('privacy_url', '/politika-konfidencialnosti/')}">Политика обработки персональных данных</a> · <button type="button" class="linkbtn" onclick="ccOpen()">Настройки cookie</button><br>
 SketchUp — товарный знак Trimble Inc. Это сайт русскоязычного сообщества, он не связан с Trimble.
 <div class="ver">{version()}</div>
 </div></footer>
+{consent_banner()}
 </body>
 </html>
 """
