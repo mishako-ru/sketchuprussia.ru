@@ -1,5 +1,6 @@
-# Публикация сайта на GitHub Pages.
-# При каждом пуше в main подставляет в HTML хэш коммита и время сборки (МСК) — их видно в футере.
+# Публикация sketchuprussia.ru на GitHub Pages.
+# При каждом пуше в main: сборка content/*.md -> _site (tools/build.py, версия коммита в футере),
+# деплой и уведомление Яндекса/Bing о новых и изменённых страницах (IndexNow).
 name: Deploy Pages
 
 on:
@@ -25,17 +26,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Подставить версию
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Сборка сайта
         run: |
-          SHORT="${GITHUB_SHA::7}"
-          BUILT="$(TZ=Europe/Moscow date '+%d.%m.%Y %H:%M МСК')"
-          mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' ./ _site/
-          find _site -name '*.html' -print0 | xargs -0 sed -i \
-            -e "s/__COMMIT_SHA__/${GITHUB_SHA}/g" \
-            -e "s/__COMMIT_SHORT__/${SHORT}/g" \
-            -e "s/__BUILD_TIME__/${BUILT}/g"
-          grep -o "версия.*${SHORT}" _site/index.html >/dev/null
+          pip install --disable-pip-version-check -q "markdown==3.10"
+          python tools/build.py
+
+      - name: Старый sitemap (для IndexNow)
+        run: curl -fsSL https://sketchuprussia.ru/sitemap.xml -o old-sitemap.xml || true
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -43,3 +44,6 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: IndexNow
+        run: python tools/indexnow.py old-sitemap.xml _site/sitemap.xml

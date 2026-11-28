@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f1ea"/>
+  <text x="80" y="120" font-family="Consolas, monospace" font-size="26" letter-spacing="4" fill="#6b6f76">SKETCHUPRUSSIA.RU</text>
+  <text x="80" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="700" fill="#1d1f22">SketchUp</text>
+  <text x="80" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="300" fill="#6b6f76">Russia</text>
+  <text x="80" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#1d1f22">Уроки, плагины и сообщество</text>
+  <text x="80" y="516" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#1d1f22">SketchUp на русском</text>
+  <g transform="translate(700 120) scale(1.15)">
+    <g fill="none" stroke-linecap="round" stroke-width="4">
+      <path stroke="#3b6fd6" d="M200 200V34"/>
+      <path stroke="#d6453d" d="M200 200l147.2 85"/>
+      <path stroke="#3f9d4d" d="M200 200L52.8 285"/>
+    </g>
+    <g stroke="#1d1f22" stroke-width="3" stroke-linejoin="round" fill="#ffffff">
+      <path d="M122.1 245L200 290V210L122.1 165Z"/>
+      <path d="M277.9 245L200 290V210L277.9 165Z" fill="#ebe6dc"/>
+      <path d="M200 120L277.9 165L200 210L122.1 165Z" fill="#fbfaf6"/>
+    </g>
+  </g>
+</svg>

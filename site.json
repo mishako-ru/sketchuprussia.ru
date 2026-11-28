@@ -1,0 +1,24 @@
+{
+  "url": "https://sketchuprussia.ru",
+  "name": "SketchUp Russia",
+  "tagline": "сообщество SketchUp на русском",
+  "metrika_id": 114717302,
+  "vk": "https://vk.com/sketchup",
+  "telegram": "https://t.me/sketchuprussia_ru",
+  "repo": "https://github.com/mishako-ru/sketchuprussia.ru",
+  "yandex_verification": "",
+  "google_verification": "",
+  "indexnow_key": "8f5391dc359b184b5731cbe18943dba1",
+  "sections": [
+    {"slug": "obuchenie", "nav": "Обучение"},
+    {"slug": "plaginy", "nav": "Плагины"},
+    {"slug": "mebel", "nav": "Мебель"},
+    {"slug": "dom", "nav": "Дом"},
+    {"slug": "vizualizaciya", "nav": "Визуализация"},
+    {"slug": "chertezhi", "nav": "Чертежи"},
+    {"slug": "avtomatizaciya", "nav": "Автоматизация"},
+    {"slug": "sketchup-2027", "nav": "SketchUp 2027"},
+    {"slug": "sravneniya", "nav": "Сравнения"},
+    {"slug": "voprosy", "nav": "Вопросы"}
+  ]
+}
