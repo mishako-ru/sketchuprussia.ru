@@ -24,7 +24,7 @@ cover: /covers/voprosy-sketchup-na-planshete.png
 | Windows-планшет на Intel или AMD | настольный SketchUp 2027 или 2026 | полноценное моделирование | в справке не описан | да, в Pro и Studio | да, в Pro и Studio | да, вход раз в 28 дней | Pro, Studio; в браузере Free или Go |
 | Chromebook | SketchUp для веба в браузере | моделирование, лучше с мышью | не описан | нет | нет | нужен интернет | Free (некоммерческий), Go, Pro, Studio |
 
-![Страница SketchUp — 3D Modeling в App Store, витрина США: разработчик Trimble Inc., бесплатно со встроенными покупками](/img/voprosy/sketchup-na-planshete/app-store-us.png)
+![Страница SketchUp — 3D Modeling в App Store, витрина США: разработчик Trimble Inc., бесплатно со встроенными покупками](/img/voprosy/sketchup-na-planshete/app-store-us.webp)
 
 *Официальное приложение в App Store (витрина США): разработчик Trimble Inc., установка бесплатная, моделирование — по подписке через встроенные покупки. Снимок 29.11.2026.*
 
@@ -95,7 +95,7 @@ cover: /covers/voprosy-sketchup-na-planshete.png
 
 **Клавиатура.** С Magic Keyboard работают многие горячие клавиши настольной версии: L, P, M и другие. Зажмите Cmd, и SketchUp покажет список. Размер набирается сразу, поле измерений выбирать не нужно. Общая шпаргалка в статье [«Горячие клавиши SketchUp»](/obuchenie/goryachie-klavishi/).
 
-![Раздел Apple Pencil в справке SketchUp for iPad: пары iPad и карандаша для наведения, режимы Just Draw и Click-Move-Click](/img/voprosy/sketchup-na-planshete/apple-pencil-spravka.png)
+![Раздел Apple Pencil в справке SketchUp for iPad: пары iPad и карандаша для наведения, режимы Just Draw и Click-Move-Click](/img/voprosy/sketchup-na-planshete/apple-pencil-spravka.webp)
 
 *Справка SketchUp for iPad, раздел Apple Pencil: какие пары iPad и карандаша поддерживают наведение и как работают два режима. Снимок 29.11.2026.*
 
@@ -121,7 +121,7 @@ Samsung DeX в официальных материалах не упоминае
 
 Осторожнее и в самом Google Play. По запросу «sketchup» первыми там стоят приложения со словом SketchUp в названии и похожим синим значком, но выпустила их не Trimble: смотрите на строку разработчика под названием. Это сторонние просмотрщики, к SketchUp они отношения не имеют.
 
-![Поиск «sketchup» в Google Play: первые результаты — приложения сторонних разработчиков с SketchUp в названии](/img/voprosy/sketchup-na-planshete/google-play-poisk.png)
+![Поиск «sketchup» в Google Play: первые результаты — приложения сторонних разработчиков с SketchUp в названии](/img/voprosy/sketchup-na-planshete/google-play-poisk.webp)
 
 *Google Play, поиск «sketchup»: в названиях SketchUp, а в строке разработчика другие компании, не Trimble. Снимок 29.11.2026.*
 
@@ -133,7 +133,7 @@ Windows-планшет на Intel или AMD по сути компьютер, �
 
 На Chromebook остаётся SketchUp для веба. В требованиях SketchUp for Schools Chromebook назван прямо: процессор от 2,1 ГГц, от 4 ГБ памяти, лучше 8 ГБ.
 
-![Требования SketchUp для веба: WebAssembly, свежие Chrome, Firefox или Edge, WebGPU для нового графического движка](/img/voprosy/sketchup-na-planshete/web-trebovaniya.png)
+![Требования SketchUp для веба: WebAssembly, свежие Chrome, Firefox или Edge, WebGPU для нового графического движка](/img/voprosy/sketchup-na-planshete/web-trebovaniya.webp)
 
 *Программные требования SketchUp для веба: браузеры для компьютера и WebGPU, про планшеты и мобильные браузеры ни слова. Снимок 29.11.2026.*
 
@@ -191,7 +191,7 @@ Trimble 7 марта 2022 года прекратила продажу прод�
 
 На 29.11.2026 страница приложения на российской витрине App Store (apps.apple.com/ru) не открывается, сервер отвечает ошибкой 404, на белорусской то же самое. На витринах США, Германии и Казахстана та же страница открывается. Trimble доступность в российском App Store отдельно не комментирует. Инструкции по обходу ограничений не публикуем.
 
-![Российская витрина App Store по адресу приложения SketchUp: «Запрашиваемая страница не найдена»](/img/voprosy/sketchup-na-planshete/app-store-ru-404.png)
+![Российская витрина App Store по адресу приложения SketchUp: «Запрашиваемая страница не найдена»](/img/voprosy/sketchup-na-planshete/app-store-ru-404.webp)
 
 *Та же страница приложения на российской витрине App Store: «Запрашиваемая страница не найдена». Снимок 29.11.2026.*
 

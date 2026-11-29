@@ -113,9 +113,72 @@ def md_to_html(body):
                            extension_configs={'toc': {'slugify': slugify_unicode, 'toc_depth': '2-2'}})
     out = md.convert(body)
     toc = [(t['id'], t['name']) for t in md.toc_tokens]
-    out = re.sub(r'<table>', '<div class="table"><table>', out)
-    out = out.replace('</table>', '</table></div>')
+    out = re.sub(r'<table>.*?</table>', _wrap_table, out, flags=re.S)
+    out = re.sub(r'<img\b([^>]*)>', _img_attrs, out)
     return out, toc
+
+
+def _img_size(path):
+    """Ширина и высота PNG / JPEG / WebP по заголовку файла (без сторонних библиотек)."""
+    try:
+        b = path.read_bytes()
+    except OSError:
+        return None
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+        kind = b[12:16]
+        if kind == b'VP8X':
+            return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+        if kind == b'VP8 ':
+            return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+        if kind == b'VP8L':
+            v = int.from_bytes(b[21:25], 'little')
+            return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i + 9 < len(b):
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            marker = b[i + 1]
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    return None
+
+
+def _img_attrs(m):
+    """Картинки в тексте: ленивая загрузка, асинхронное декодирование и размеры из файла — страница не прыгает,
+    а обложка (LCP) не делит канал со скриншотами ниже первого экрана."""
+    attrs = m.group(1).rstrip()
+    if attrs.endswith('/'):
+        attrs = attrs[:-1].rstrip()
+    if 'loading=' not in attrs:
+        attrs += ' loading="lazy"'
+    if 'decoding=' not in attrs:
+        attrs += ' decoding="async"'
+    src = re.search(r'src="(/[^"]+)"', attrs)
+    if src and 'width=' not in attrs:
+        size = _img_size(STATIC / src.group(1).lstrip('/'))
+        if size:
+            attrs += f' width="{size[0]}" height="{size[1]}"'
+    return f'<img{attrs}>'
+
+
+def _wrap_table(m):
+    """Таблица в обёртке .table. Широкие (от 4 колонок) — .table.stack: на телефоне строки складываются в карточки,
+    у каждой ячейки подпись из шапки (data-label), чтобы страница не уезжала вбок."""
+    t = m.group(0)
+    heads = [re.sub(r'<[^>]+>', '', h).strip() for h in re.findall(r'<th\b[^>]*>(.*?)</th>', t, flags=re.S)]
+    if len(heads) < 4:
+        return f'<div class="table">{t}</div>'
+
+    def row(rm):
+        labels = iter(heads)
+        return re.sub(r'<td\b', lambda cm: f'<td data-label="{esc(next(labels, ""))}"', rm.group(0))
+    t = re.sub(r'<tr>.*?</tr>', row, t, flags=re.S)
+    return f'<div class="table stack">{t}</div>'
 
 
 def load():
@@ -224,7 +287,7 @@ header.site .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-
 .brand span{color:var(--muted);font-weight:400}
 nav.main{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
 nav.main a{color:var(--muted);text-decoration:none;padding:4px 0}nav.main a:hover,nav.main a.on{color:var(--ink)}
-@media (max-width:720px){header.site .wrap{padding-top:10px;padding-bottom:6px;gap:6px}nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px}nav.main a{white-space:nowrap}}
+@media (max-width:720px){header.site .wrap{padding-top:10px;padding-bottom:8px;gap:6px}nav.main{width:100%;gap:0 14px}nav.main a{padding:6px 0;white-space:nowrap}}
 main{padding:28px 0 56px}
 .crumbs{font-size:14px;color:var(--muted);margin:0 0 14px}.crumbs a{color:var(--muted)}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px}
@@ -233,8 +296,10 @@ h3{font-size:19px;margin:1.6em 0 .4em}
 .lead{font-size:19px;color:var(--muted);max-width:46em}
 .meta{font-size:14px;color:var(--muted);margin:0 0 22px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
-@media (max-width:960px){.layout{grid-template-columns:1fr;gap:24px}}
-article.content{max-width:760px}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}}
+.layout>*{min-width:0}
+@media (max-width:960px){aside.side{position:static}}
+article.content{max-width:760px;overflow-wrap:break-word}code{overflow-wrap:anywhere}
 article.content p,article.content li{max-width:44em}
 article.content img{max-width:100%;height:auto}
 .cover{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 22px;border:1px solid var(--hair)}
@@ -267,7 +332,17 @@ aside.side{position:sticky;top:16px;font-size:15px}
 .sources{font-size:14px;color:var(--muted)}.sources a{color:var(--muted);word-break:break-all}
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;margin:8px 0 18px}
 .hero svg{width:100%;max-width:320px;height:auto;justify-self:center}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-width:200px}}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:200px}}
+@media (max-width:640px){
+.table.stack{overflow:visible}
+.table.stack table,.table.stack tbody,.table.stack tr,.table.stack td{display:block;width:100%;min-width:0}
+.table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.table.stack tr{border:1px solid var(--hair);border-radius:10px;padding:8px 12px;margin:0 0 12px;background:var(--paper)}
+.table.stack td{border:0;padding:4px 0}
+.table.stack td::before{content:attr(data-label);display:block;font-size:13px;font-weight:650;color:var(--muted)}
+.table.stack td:first-child{font-weight:650;font-size:16px}.table.stack td:first-child::before{display:none}
+.yt b{font-size:15px}.yt .play{width:56px;height:40px;font-size:18px}.yt span:last-child{font-size:12px}
+}
 .btn{display:inline-block;padding:10px 18px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600;margin:6px 8px 0 0}
 .btn:hover{background:var(--ink);color:var(--bg)}
 footer.site{border-top:1px solid var(--hair);padding:22px 0 30px;font-size:14px;color:var(--muted)}
