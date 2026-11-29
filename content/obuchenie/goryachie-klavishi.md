@@ -2,11 +2,11 @@
 title: Горячие клавиши SketchUp: список 2027 и как настроить
 description: Горячие клавиши SketchUp по официальному списку: инструменты, камера, Ctrl/Alt/Shift, отличия Mac. Как назначить свои и что делать, если не работают.
 h1: Горячие клавиши SketchUp: полный список и настройка
-updated: 2026-11-28
+updated: 2026-11-29
 order: 20
 keywords: горячие клавиши sketchup, горячие клавиши скетчап 2025, sketchup горячие клавиши список, как настроить горячие клавиши в скетчап, не работают горячие клавиши sketchup, горячие клавиши sketchup mac
 related: obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo, plaginy/kak-ustanovit-plagin
-sources: https://help.sketchup.com/en/default-keyboard-shortcuts, https://help.sketchup.com/en/quick-reference-cards, https://help.sketchup.com/ru-ru/creating-and-editing-shortcuts, https://help.sketchup.com/ru-ru/importing-and-exporting-shortcuts, https://help.sketchup.com/ru-ru/sketchup/preferences, https://help.sketchup.com/en/my-shortcuts-wont-save, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/erasing-and-undoing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://forums.sketchup.com/t/shortcuts-no-longer-available/241412/30
+sources: https://help.sketchup.com/en/default-keyboard-shortcuts, https://help.sketchup.com/en/using-measurements-box, https://help.sketchup.com/en/sketchup/introducing-drawing-basics-and-concepts, https://forums.sketchup.com/t/scaling-in-su27/352755, https://help.sketchup.com/en/quick-reference-cards, https://help.sketchup.com/ru-ru/creating-and-editing-shortcuts, https://help.sketchup.com/ru-ru/importing-and-exporting-shortcuts, https://help.sketchup.com/ru-ru/sketchup/preferences, https://help.sketchup.com/en/my-shortcuts-wont-save, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/erasing-and-undoing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://forums.sketchup.com/t/shortcuts-no-longer-available/241412/30
 cover: /covers/obuchenie-goryachie-klavishi.png
 ---
 Главные инструменты SketchUp сидят на одиночных буквах. «Линия» на **L**, «Прямоугольник» на **R**,
@@ -98,9 +98,38 @@ cover: /covers/obuchenie-goryachie-klavishi.png
 **Стрелки фиксируют ось** при рисовании и перемещении. ↑ держит синюю, → красную, ← зелёную, а ↓ ведёт параллельно
 или перпендикулярно.
 
-**Числа вводят без щелчка по полю размеров.** Начали действие, набрали значение, Enter. Так же строятся массивы:
-скопируйте объект «Переместить» с Ctrl, наберите `5x` и Enter, и в ряд встанут пять копий. А `5/` и Enter
-расставит пять копий равномерно в промежутке. Буква x латинская.
+## Поле размеров: точные числа с клавиатуры
+
+Поле размеров (Measurements) живёт в правом нижнем углу окна SketchUp. Главная ловушка с ним — желание туда
+щёлкнуть. **Щёлкать не нужно.** Начали действие, набрали число, нажали Enter (на Mac Return), и цифры сами
+попадут в поле. Свежий пример с официального форума: человек масштабировал объект в SketchUp 2027, щёлкал по полю
+и не мог ввести значение. Ответ опытного участника уложился в одну мысль: не щёлкайте, просто печатайте. Так
+SketchUp работает с самой первой версии.
+
+Что можно набрать, по справке SketchUp «Using the Measurements Box»:
+
+| Что нужно | Что набрать | Пример |
+|---|---|---|
+| Размер в единицах модели | просто число | `1200` |
+| Миллиметры, сантиметры, метры | число + `mm`, `cm`, `m` | `300mm`, `45cm`, `3m` |
+| Футы и дюймы | число + `'` или `"` | `10'`, `10"` |
+| Ряд копий наружу, с тем же шагом | число + `x` или `*` | `5x` |
+| Копии равномерно внутри промежутка | число + `/` | `5/` |
+
+Единицы в конце числа переопределяют единицы модели только для этого ввода: модель в миллиметрах, а стену
+удобнее задать как `3m` — пожалуйста. Буквы набирайте латиницей, вместе с горячими клавишами это вторая причина
+держать английскую раскладку.
+
+**Массивы.** Скопируйте объект инструментом «Переместить» с Ctrl, сразу наберите `5x` и Enter, и в ряд встанут
+пять копий с тем же шагом. А `5/` расставит пять копий равномерно между оригиналом и первой копией.
+**Исправить только что введённое.** Для «Линии» справка прямо говорит: значение можно перенабирать сколько
+угодно раз, пока не начали новую линию и не сменили инструмент. Нарисовали 1200 вместо 1250 — просто наберите
+`1250` и Enter.
+
+**Координаты.** Конец линии можно задать абсолютными координатами в квадратных скобках, `[3m, 5m, 7m]`, или
+смещением от начальной точки в угловых, `<2m, 4m, 3m>`. Десятичный знак и разделитель списка SketchUp берёт из региональных
+настроек системы: если при десятичной запятой ввод через запятую не принимается, разделите значения точкой
+с запятой.
 
 ## Свои горячие клавиши: как настроить
 
@@ -213,6 +242,12 @@ Enter после правки значения в поле размеров за
 
 Клавиши завязаны на латинские буквы, и при русской раскладке многие из них не срабатывают. Переключитесь
 на английскую. А если не помогло, проверьте, что курсор стоит в рабочей области, а не в поле ввода.
+
+### Почему не получается ввести число в поле размеров?
+
+Скорее всего, вы по нему щёлкаете. Щелчок не нужен: выберите инструмент, начните действие и сразу печатайте
+число, затем Enter. Если цифры всё равно не идут, щёлкните один раз по рабочей области: фокус мог остаться
+в поле какой-нибудь панели.
 
 ### Как вернуть стандартные горячие клавиши?
 
