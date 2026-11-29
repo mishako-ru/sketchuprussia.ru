@@ -151,7 +151,7 @@ ChatGPT, Claude и другие ассистенты неплохо пишут �
 
 ### Работают ли скрипты в SketchUp Free или на iPad?
 
-Нет. Консоль Ruby и Ruby API есть только в настольной версии SketchUp для Windows и macOS. Остальные ограничения бесплатной веб-версии собраны в статье [SketchUp Free](/voprosy/sketchup-free/).
+Нет. Консоль Ruby и Ruby API есть только в настольной версии SketchUp для Windows и macOS. Остальные ограничения бесплатной веб-версии собраны в статье [SketchUp Free](/voprosy/sketchup-free/), а что умеет iPad-версия — в статье [«SketchUp на планшете»](/voprosy/sketchup-na-planshete/).
 
 ### Как отменить то, что сделал скрипт?
 
