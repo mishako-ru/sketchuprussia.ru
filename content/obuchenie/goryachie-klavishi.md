@@ -2,11 +2,11 @@
 title: Горячие клавиши SketchUp: список 2027 и как настроить
 description: Горячие клавиши SketchUp по официальному списку: инструменты, камера, Ctrl/Alt/Shift, отличия Mac. Как назначить свои и что делать, если не работают.
 h1: Горячие клавиши SketchUp: полный список и настройка
-updated: 2026-11-29
+updated: 2026-11-30
 order: 20
 keywords: горячие клавиши sketchup, горячие клавиши скетчап 2025, sketchup горячие клавиши список, как настроить горячие клавиши в скетчап, не работают горячие клавиши sketchup, горячие клавиши sketchup mac
 related: obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo, plaginy/kak-ustanovit-plagin
-sources: https://help.sketchup.com/en/default-keyboard-shortcuts, https://help.sketchup.com/en/using-measurements-box, https://help.sketchup.com/en/sketchup/introducing-drawing-basics-and-concepts, https://forums.sketchup.com/t/scaling-in-su27/352755, https://help.sketchup.com/en/quick-reference-cards, https://help.sketchup.com/ru-ru/creating-and-editing-shortcuts, https://help.sketchup.com/ru-ru/importing-and-exporting-shortcuts, https://help.sketchup.com/ru-ru/sketchup/preferences, https://help.sketchup.com/en/my-shortcuts-wont-save, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/erasing-and-undoing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://forums.sketchup.com/t/shortcuts-no-longer-available/241412/30
+sources: https://help.sketchup.com/en/default-keyboard-shortcuts, https://help.sketchup.com/en/using-measurements-box, https://help.sketchup.com/en/sketchup/introducing-drawing-basics-and-concepts, https://forums.sketchup.com/t/scaling-in-su27/352755, https://help.sketchup.com/en/quick-reference-cards, https://help.sketchup.com/ru-ru/creating-and-editing-shortcuts, https://help.sketchup.com/ru-ru/importing-and-exporting-shortcuts, https://help.sketchup.com/ru-ru/sketchup/preferences, https://help.sketchup.com/en/my-shortcuts-wont-save, https://help.sketchup.com/en/sketchup/selecting-geometry, https://help.sketchup.com/en/sketchup/erasing-and-undoing, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://forums.sketchup.com/t/shortcuts-no-longer-available/241412/30, https://forums.sketchup.com/t/bug-sketchup-2027-windows-single-key-shortcuts-freeze-when-opening-materials-in-an-auto-hide-tray-without-selecting-a-material/352835
 cover: /covers/obuchenie-goryachie-klavishi.png
 ---
 Главные инструменты SketchUp сидят на одиночных буквах. «Линия» на **L**, «Прямоугольник» на **R**,
@@ -191,6 +191,13 @@ SketchUp работает с самой первой версии.
 5. **Настройки сбились или не сохраняются.** Попробуйте «Сбросить все» в разделе «Горячие клавиши». Назначенные
    клавиши пропадают после перезапуска? Официальная справка советует закрыть SketchUp и запустить установщик
    заново, в Windows через правый щелчок и «Запуск от имени администратора». Затем назначьте сочетания ещё раз.
+6. **SketchUp 2027 в Windows: клавиши замолчали после панели «Материалы».** Свежий отчёт пользователя на
+   официальном форуме (29 ноября 2026 года). Лоток по умолчанию (Default Tray) пристыкован сбоку и стоит
+   в режиме автоскрытия (Auto-Hide). Человек открывает «Материалы» своей клавишей, ничего в панели не выбирает,
+   возвращается к модели, и одиночные клавиши (пробел, R, T, D) больше не срабатывают. Фокус, похоже, застревает
+   в свернувшемся лотке. В 2026 такого не было. Помогает щелчок по рабочей области или по любой кнопке на панели
+   инструментов. Это наблюдение одного пользователя: на момент обновления статьи сотрудники SketchUp ошибку
+   не подтвердили. Так что пока простое правило: поработали с панелью — щёлкните по модели, а уже потом за клавиши.
 
 ## Что нового в управлении в SketchUp 2027
 
