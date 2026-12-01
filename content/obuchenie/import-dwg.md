@@ -160,7 +160,8 @@ cover: /covers/obuchenie-import-dwg.png
   и текст прямо в настройках импорта.
 
 Обратный путь, из модели в чертёж и DWG, — это LayOut. О нём статья
-[«Что такое LayOut и как сделать чертёж»](/chertezhi/chto-takoe-layout/). А если вы ещё выбираете между
+[«Что такое LayOut и как сделать чертёж»](/chertezhi/chto-takoe-layout/), а как проставить на листе размеры, которые
+сами обновятся вслед за моделью, — в [«Размерах в LayOut»](/chertezhi/razmery-layout/). А если вы ещё выбираете между
 SketchUp и BIM-программой, загляните в сравнение [«SketchUp или ArchiCAD»](/sravneniya/sketchup-ili-archicad/).
 
 ## Видеоурок и серия
