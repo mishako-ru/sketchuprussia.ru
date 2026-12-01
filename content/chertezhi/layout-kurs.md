@@ -3,7 +3,7 @@ title: Уроки LayOut SketchUp: курс из 8 видео на русско�
 description: Курс LayOut для SketchUp из 8 видеоуроков: интерфейс, инструменты, размеры, Scrapbooks, связь с моделью, настройки и экспорт в PDF и DWG. Что изменилось в 2027.
 h1: LayOut SketchUp: курс из 8 уроков
 updated: 2026-12-01
-keywords: уроки layout, layout sketchup как пользоваться, как работать в layout sketchup, layout sketchup уроки на русском, scrapbooks layout, размеры в layout
+keywords: уроки layout, layout sketchup как пользоваться, как работать в layout sketchup, layout sketchup уроки на русском, scrapbooks layout
 related: chertezhi/chto-takoe-layout, obuchenie/import-dwg, vizualizaciya/stili-sketchup, sketchup-2027/chto-novogo
 sources: https://help.sketchup.com/en/layout/introducing-layout-interface, https://help.sketchup.com/en/layout/creating-panel-trays, https://help.sketchup.com/en/layout/customizing-toolbars-and-menus, https://help.sketchup.com/en/layout/customizing-line-widths-and-styles, https://help.sketchup.com/en/layout/applying-styles, https://help.sketchup.com/en/layout/marking-dimensions, https://help.sketchup.com/en/layout/working-scrapbooks-reusable-entities, https://help.sketchup.com/en/layout/inserting-images, https://help.sketchup.com/en/layout/adding-tables-document, https://help.sketchup.com/en/layout/managing-model-references, https://help.sketchup.com/en/layout/rendering-models, https://help.sketchup.com/en/layout/setting-preferences, https://help.sketchup.com/en/layout/document-setup, https://help.sketchup.com/en/layout/exporting-or-printing-your-layout-document, https://help.sketchup.com/en/release-notes/sketchup-desktop-20260, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://sketchup.trimble.com/en/plans-and-pricing
 cover_title: LayOut: курс из 8 уроков
@@ -94,7 +94,8 @@ Add. Панели инструментов на Windows настраиваютс
 окна, он показывает метры объекта, а не миллиметры листа. Главная настройка — **Auto Scale** на панели
 Dimension Style. Если цифры странные, проверьте масштаб размера. Там же единицы и точность, угловые размеры
 в градусах или радианах, положение текста над линией, по центру или под ней. Вторая половина урока — панель
-Text Style: шрифт, выравнивание, нумерованные списки.
+Text Style: шрифт, выравнивание, нумерованные списки. Подробный разбор с настройками для LayOut 2026–2027 —
+в статье [«Размеры и стили текста в LayOut»](/chertezhi/razmery-layout/).
 
 Видео: [урок 4 на YouTube](https://youtu.be/slDWZS2xfBo) (он встроен в начало страницы)
 
