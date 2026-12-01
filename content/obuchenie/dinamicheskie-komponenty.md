@@ -3,7 +3,7 @@ title: Динамические компоненты SketchUp: курс из 10 
 description: Динамические компоненты SketchUp по 10 видеоурокам: атрибуты, формулы, окно опций, анимация по клику, условия IF и дверь. Что нужно и где грабли.
 h1: Динамические компоненты SketchUp: курс из 10 уроков
 updated: 2026-11-29
-keywords: динамические компоненты sketchup, динамические компоненты в скетчап, sketchup динамические компоненты для мебели, sketchup динамические компоненты дверь, dynamic components sketchup, атрибуты компонента sketchup
+keywords: динамические компоненты sketchup, динамические компоненты в скетчап, sketchup динамические компоненты для мебели, dynamic components sketchup, атрибуты компонента sketchup
 related: obuchenie/gruppy-i-komponenty, plaginy/opencutlist, obuchenie/fishki-sketchup, avtomatizaciya/ruby-console
 sources: https://help.sketchup.com/en/sketchup/making-dynamic-component, https://help.sketchup.com/en/sketchup/adding-attributes, https://help.sketchup.com/en/sketchup/defining-attribute-values, https://help.sketchup.com/en/sketchup/dynamic-component-predefined-attributes, https://help.sketchup.com/en/sketchup/dynamic-component-supported-functions, https://help.sketchup.com/en/sketchup/dynamic-components-onclick-function-examples, https://help.sketchup.com/en/sketchup/interacting-dynamic-components, https://help.sketchup.com/en/sketchup/testing-dynamic-component, https://help.sketchup.com/en/sketchup/hiding-scale-handles-dynamic-component, https://help.sketchup.com/en/sketchup/generate-report, https://sketchup.trimble.com/en/plans-and-pricing, https://forums.sketchup.com/t/dynamic-component-in-sketchup-go/283477
 cover_title: Динамические компоненты: курс
@@ -179,7 +179,7 @@ ABS против минуса за осью и формула цены с кур
 дерева, по полотну включается вариант со стеклом: второе полотно и атрибут Hidden.
 
 Отдельно Миша показывает, что делать, когда onClick полотна перекрывает onClick ручки, и как не потерять
-материалы, если дверь копируют в другой проект. Пошаговая сборка динамической двери выйдет отдельной статьёй.
+материалы, если дверь копируют в другой проект. Пошаговая сборка с формулами — в статье [«Динамическая дверь в SketchUp»](/mebel/dinamicheskaya-dver/).
 
 Видео: [урок 8 на YouTube](https://youtu.be/iJApBE_Db5U)
 
