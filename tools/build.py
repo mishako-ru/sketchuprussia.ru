@@ -675,7 +675,10 @@ def main():
     write(OUT / 'index.html', render_home(pages, home_meta, home_body))
     write(OUT / '404.html', render_404(pages))
     write(OUT / 'sitemap.xml', sitemap(pages, home_updated))
-    write(OUT / 'robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    # Clean-param (Яндекс, межсекционная директива): ссылки с UTM из ВК/Telegram не плодят дубли страниц в индексе
+    write(OUT / 'robots.txt', f'User-agent: *\nAllow: /\n\n'
+                              f'Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term\n\n'
+                              f'Sitemap: {BASE}/sitemap.xml\n')
     write(OUT / 'feed.xml', rss(pages))
     kinds = {}
     for p in pages.values():
