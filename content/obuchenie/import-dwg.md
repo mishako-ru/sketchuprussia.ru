@@ -146,7 +146,8 @@ cover: /covers/obuchenie-import-dwg.png
 
 Клавиши для всех этих шагов собраны в шпаргалке [«Горячие клавиши SketchUp»](/obuchenie/goryachie-klavishi/).
 Дом стоит — можно посмотреть, где на участке будет тень и как солнце заходит в окна: об этом
-[инсоляция в SketchUp](/obuchenie/insolyaciya/).
+[инсоляция в SketchUp](/obuchenie/insolyaciya/). Геодезист прислал топосъёмку тоже в DWG? Изолинии импортируются
+так же, а дальше из них собирают [рельеф Песочницей](/obuchenie/sandbox-relief/).
 
 ## Частые ошибки
 
