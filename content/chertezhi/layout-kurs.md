@@ -141,7 +141,8 @@ PNG берут, когда нужен прозрачный фон или кру�
 путь, из DWG в SketchUp, — в уроке [«Импорт DWG в SketchUp»](/obuchenie/import-dwg/).
 
 Прозрачный фон сейчас настраивается в Document Setup → Paper, размер картинки при экспорте — шириной, высотой
-и разрешением.
+и разрешением. Подробный конспект урока для нынешних версий — в статье
+[«Экспорт из LayOut в PDF, PNG и DWG»](/chertezhi/eksport-layout/).
 
 Видео: [урок 8 на YouTube](https://youtu.be/v1VxNiKK5z0)
 
