@@ -171,7 +171,8 @@ SketchUp и BIM-программой, загляните в сравнение [
 тот же. Знакомые этапы смело проматывайте по главам.
 
 Тема продолжается в серии «DWG из AutoCAD в основе 3D-модели»: [часть 1](https://youtu.be/Zb_iV5fPKlU),
-[часть 2](https://youtu.be/_LewvXgYTwM), [часть 3](https://youtu.be/AjLUZbGTS2Y).
+[часть 2](https://youtu.be/_LewvXgYTwM), [часть 3](https://youtu.be/AjLUZbGTS2Y). Конспект всей серии — от
+плана-подложки до колонн, балок и окон — в статье [3D-модель здания по чертежу AutoCAD](/obuchenie/model-zdaniya-po-chertezhu/).
 
 ## Частые вопросы
 
