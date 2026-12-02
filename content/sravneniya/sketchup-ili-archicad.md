@@ -83,7 +83,7 @@ SketchUp моделирует гранями и рёбрами. Нарисова
 
 Ограничения импорта SKP описаны в [справке Graphisoft](https://help.graphisoft.com/AC/30/INT/Topics/120_Interoperability/120_Interoperability-14.html). Отдельные рёбра без граней не импортируются. У грани в ArchiCAD один цвет и одна текстура, по умолчанию берётся лицевая сторона. Очень сложные грани и грани с отверстиями могут прийти неточно, часть граней теряет текстуру. Так что перед экспортом почистите модель и проверьте ориентацию граней. Раз ArchiCAD берёт лицевую сторону, у вывернутой наизнанку грани цвет может приехать не тот, что вы видели в SketchUp.
 
-<!-- img: схема связки: слева эскизная белая модель дома в стиле SketchUp, стрелка с подписями SKP / IFC / DWG, справа та же модель с цветными стенами и перекрытиями и листом чертежа; prompt: workflow diagram, simple white sketch model of a house on the left, arrow in the middle, same house as detailed BIM model with colored walls and floor slabs and a drawing sheet on the right, clean isometric illustration, off-white background, no text -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; два кадра: (1) окно экспорта SketchUp со списком форматов (IFC, DWG); (2) та же модель, открытая в Archicad после импорта -->
 
 ## Частые вопросы
 

@@ -48,7 +48,7 @@ model.commit_operation
 2. По документации грань, созданная на плоскости земли, всегда смотрит вниз, поэтому её разворачивают через `reverse!`.
 3. `pushpull` выдавливает грань в сторону её нормали, как инструмент «Тяни/Толкай».
 
-<!-- img: окно SketchUp 2027 с закреплённой справа консолью Ruby, в консоли код коробки, в модели серая коробка; composition: model left 2/3, console docked right 1/3; prompt: "3D modeling software interface, docked code console panel on the right, simple grey box in viewport, clean UI screenshot style" -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; окно SketchUp с консолью Ruby, в консоли код коробки из статьи, в модели — получившаяся коробка; консоль закреплена справа -->
 
 ## Скрипт 2. Столбики забора с шагом
 

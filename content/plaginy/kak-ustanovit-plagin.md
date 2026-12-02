@@ -31,7 +31,7 @@ Extension Warehouse — официальный магазин расширени
 
 Большинство платных расширений можно купить прямо в магазине. Но некоторые разработчики продают их только у себя: тогда на странице будет ссылка на их сайт (Listing Page), а ставить придётся по инструкции разработчика.
 
-<!-- img: скриншот окна Extension Warehouse внутри SketchUp, открыта страница расширения, стрелками отмечены блок Compatibility и кнопка Install; clean UI screenshot style, SketchUp extension store window, highlighted install button, flat illustration -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; окно 3D Warehouse/Extension Warehouse внутри SketchUp на странице расширения: блок совместимости (Compatibility) и кнопка установки (Install) обведены -->
 
 ## Способ 2. Файл .rbz через Менеджер расширений
 

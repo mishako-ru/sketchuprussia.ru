@@ -32,7 +32,7 @@ SketchUp Free — упрощённая версия настольного Sketc
 
 Что важно знать: в SketchUp Free входят только веб-версия, облако и 3D Warehouse — настольной программы и LayOut там нет. По официальной справке, SketchUp Free не предназначен для коммерческого использования, а техническая поддержка бесплатным пользователям недоступна. Для личных проектов, учёбы и первого знакомства с программой этого достаточно. Что именно умеет веб-версия и где у неё потолок, разобрали отдельно: [SketchUp Free — бесплатная веб-версия](/voprosy/sketchup-free/).
 
-<!-- img: окно браузера с открытой веб-версией SketchUp, в модели простой домик; рядом значок облака — идея «работает в браузере, без установки»; prompt: stylized web browser window showing a simple 3D house model in a minimal modeling app, small cloud icon nearby, clean isometric illustration, off-white background, no text, no logos -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; браузер с открытой веб-версией SketchUp (app.sketchup.com) и простым домиком в модели, видна адресная строка -->
 
 ## Пробная версия SketchUp Pro на 7 дней
 

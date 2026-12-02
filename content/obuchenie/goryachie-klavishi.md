@@ -15,7 +15,7 @@ cover: /covers/obuchenie-goryachie-klavishi.png
 возвращает в кадр всю модель, если вы опять улетели в пустоту. Свои сочетания назначают
 в **Окно → Параметры → Горячие клавиши**, на Mac это **SketchUp → Настройки**.
 
-<!-- img: шпаргалка-клавиатура: раскладка QWERTY, подсвечены L, R, P, M, Q, S, E, O, H, Z, пробел с подписями-иконками инструментов SketchUp; светлый фон, вид сверху; flat illustration of a QWERTY keyboard with highlighted keys and small 3D modeling tool icons above them, clean infographic style, light background -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; окно настроек, раздел быстрых клавиш (Shortcuts), с фильтром по инструменту, видно назначенную клавишу и поле для своей -->
 
 ## Стандартные горячие клавиши SketchUp
 

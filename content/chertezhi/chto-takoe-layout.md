@@ -38,7 +38,7 @@ SketchUp. Изменили модель — обновили ссылку в Lay
 и BIM-программой именно ради документации, посмотрите сравнение
 [«SketchUp или ArchiCAD»](/sravneniya/sketchup-ili-archicad/).
 
-<!-- img: схема «модель → лист»: слева окно SketchUp с 3D-моделью шкафа и списком сцен «Общий вид», «Спереди», «Сверху»; стрелка; справа лист A3 LayOut с тремя видовыми окнами, размерами и штампом в углу; clean flat diagram, 3D cabinet model on the left, arrow, technical drawing sheet with three views, dimensions and title block on the right, light background -->
+<!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; два кадра: (1) SketchUp с панелью «Сцены» — сцены «Общий вид», «Спереди», «Сверху»; (2) лист A3 в LayOut с тремя видовыми окнами этой модели, размерами и штампом -->
 
 ## Шаг 1. Подготовьте модель и сцены в SketchUp
 
