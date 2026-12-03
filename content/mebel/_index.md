@@ -46,7 +46,8 @@ updated: 2026-12-01
 
 - [OpenCutList](/plaginy/opencutlist/) для раскроя и спецификаций;
 - [группы и компоненты](/obuchenie/gruppy-i-komponenty/) как основа любой мебельной модели;
-- [курс по динамическим компонентам](/obuchenie/dinamicheskie-komponenty/) с видеоуроками Миши.
+- [курс по динамическим компонентам](/obuchenie/dinamicheskie-komponenty/) с видеоуроками Миши;
+- [своя библиотека компонентов](/obuchenie/biblioteka-komponentov/): петли, ручки и фасады один раз в папку — и в каждый проект.
 
 ## С чего начать
 
