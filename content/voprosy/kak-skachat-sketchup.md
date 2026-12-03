@@ -2,10 +2,10 @@
 title: Как скачать SketchUp бесплатно и официально, на русском
 description: Где скачать SketchUp официально: бесплатная веб-версия SketchUp Free, пробный Pro на 7 дней, учебные лицензии, русский язык, iPad и чем опасен взлом.
 h1: Как скачать SketchUp официально и бесплатно
-updated: 2026-11-28
-keywords: sketchup скачать, скетчап скачать бесплатно на русском, sketchup free официальный сайт, sketchup платная или бесплатная, sketchup make 2017
+updated: 2026-12-03
+keywords: sketchup скачать, скетчап скачать бесплатно на русском, sketchup free официальный сайт, sketchup платная или бесплатная, sketchup make 2017, sketchup 2027 скачать windows 11, sketchup 2027 не устанавливается
 related: sketchup-2027/chto-novogo, obuchenie/goryachie-klavishi, plaginy/kak-ustanovit-plagin
-sources: https://www.sketchup.com/en/plans-and-pricing, https://www.sketchup.com/en/plans-and-pricing/sketchup-free, https://www.sketchup.com/en/try-sketchup, https://www.sketchup.com/en/products/sketchup-edu-for-students/buy, https://help.sketchup.com/en/admin/sketchup-free, https://help.sketchup.com/en/downloading-sketchup, https://help.sketchup.com/en/installing-sketchup, https://help.sketchup.com/en/sketchup/system-requirements, https://help.sketchup.com/en/accounts-and-administration/product-questions, https://help.sketchup.com/en/sketchup-web-app-settings, https://help.sketchup.com/en/sketchup-education/sketchup-schools-faq, https://help.sketchup.com/en/sketchup-education-purchasing-higher-education, https://help.sketchup.com/en/sketchup-ipad/getting-started, https://help.sketchup.com/en/sketchup-ipad/system-requirements, https://help.sketchup.com/en/make-access
+sources: https://www.sketchup.com/en/plans-and-pricing, https://www.sketchup.com/en/plans-and-pricing/sketchup-free, https://www.sketchup.com/en/try-sketchup, https://www.sketchup.com/en/products/sketchup-edu-for-students/buy, https://help.sketchup.com/en/admin/sketchup-free, https://help.sketchup.com/en/downloading-sketchup, https://help.sketchup.com/en/installing-sketchup, https://help.sketchup.com/en/sketchup/system-requirements, https://help.sketchup.com/en/troubleshooting/installation-problems, https://help.sketchup.com/en/sketchup/installation-wont-run, https://help.sketchup.com/en/sketchup/digital-signature-invalid-or-missing, https://help.sketchup.com/en/sketchup/uninstalling-or-repairing-sketchup, https://help.sketchup.com/en/accounts-and-administration/product-questions, https://help.sketchup.com/en/sketchup-web-app-settings, https://help.sketchup.com/en/sketchup-education/sketchup-schools-faq, https://help.sketchup.com/en/sketchup-education-purchasing-higher-education, https://help.sketchup.com/en/sketchup-ipad/getting-started, https://help.sketchup.com/en/sketchup-ipad/system-requirements, https://help.sketchup.com/en/make-access
 cover: /covers/voprosy-kak-skachat-sketchup.png
 ---
 Скачать SketchUp официально можно только у разработчика — на sketchup.com и в справке help.sketchup.com. Бесплатно и легально есть три пути: **SketchUp Free** — веб-версия, которая работает прямо в браузере на [app.sketchup.com](https://app.sketchup.com/app) (только для некоммерческих проектов); **пробный период SketchUp Pro на 7 дней** с полной настольной версией и LayOut; бесплатная программа **SketchUp for Schools** для школ. Настольный SketchUp Pro — платная подписка, для студентов вузов есть учебный тариф. Русский язык интерфейса есть.
@@ -52,6 +52,26 @@ SketchUp Free — упрощённая версия настольного Sketc
 4. **Запустите SketchUp и войдите в аккаунт Trimble.** Интернет нужен для установки и авторизации подписки.
 
 На Windows программе нужны Visual C++ 2015 Redistributable и .NET Framework 4.6.2 — онлайн-установщик поставит их сам, если их нет. Что нового в последней версии, читайте в обзоре [SketchUp 2027: что нового](/sketchup-2027/chto-novogo/).
+
+## SketchUp 2027 на Windows 11: если установка не идёт
+
+Начнём с главного: на Windows 10 SketchUp 2027 не встанет вообще. В требованиях прямо сказано, что с 2027.0 нужна Windows 11, а Windows 10 и всё, что старше, не поддерживаются. Если менять систему пока не готовы, ставьте SketchUp 2026 или 2025: обе версии ещё поддерживаются и лежат на той же странице загрузки.
+
+Что ещё проверить до установки:
+
+- **Видеокарта.** Новый графический движок на Windows просит DirectX 12 (feature level 11.0). Не тянет — SketchUp сам переключится на классическую графику, а ей хватает OpenGL 3.1. Встроенная Intel HD Graphics 4x00 в списке неподдерживаемых. Драйвер видеокарты обновите заранее, справка советует ставить самый свежий.
+- **Место и память.** Минимум 8 ГБ ОЗУ и 6 ГБ свободного места на диске. С PBR-материалами справка рекомендует видеокарту от 8 ГБ видеопамяти.
+- **Куда ставить.** Папку установки лучше оставить на локальном диске: по справке, SketchUp лучше всего работает, когда установлен локально.
+
+Если установщик всё-таки упал, идите по официальному порядку, от простого к сложному:
+
+1. **Скачайте офлайн-установщик.** Это первый совет в разделе справки о проблемах с установкой: на [странице загрузки](https://help.sketchup.com/en/downloading-sketchup) он лежит отдельно от онлайн-версии (на 03.12.2026 — файл SketchUpFull-2027-0-300-211.exe). Нужные Visual C++ и .NET в этом случае проверьте сами: про их автоустановку справка говорит только применительно к онлайн-установщику.
+2. **Запустите файл от имени администратора** и разрешите изменения в окне безопасности.
+3. **Windows Defender пишет, что приложение не распознано?** Это известная ситуация из справки: нажмите «Подробнее» (More info) и «Выполнить в любом случае» (Install anyway). Делайте так только с файлом, скачанным с download.sketchup.com.
+4. **Установщик не запускается или ругается на цифровую подпись.** Почти всегда файл скачался не целиком или повредился по дороге. Удалите его, очистите кэш браузера (справка предупреждает, что это может занять до 30 минут) и скачайте заново.
+5. **Программа встала, но запускается криво.** В Windows откройте «Параметры» → «Приложения» → «Установленные приложения», найдите SketchUp, в меню выберите «Изменить» и затем Repair. Это лечит повреждённые файлы, сломанные ярлыки и ошибки реестра.
+
+Старую версию перед установкой 2027 удалять не нужно, они спокойно живут рядом. И ещё одно: установщик «для Windows 10» с неофициального сайта — это чужая программа, которой вы сами даёте права администратора. Почему это плохая сделка, разобрали ниже.
 
 ## Тарифы: Go, Pro и Studio
 
@@ -114,6 +134,10 @@ SketchUp Make — бывшая бесплатная настольная вер�
 ### Можно ли работать в SketchUp Free на заказ?
 
 Нет. По официальной справке SketchUp Free не предназначен для коммерческого использования. Для работы с клиентами нужен платный тариф.
+
+### Установится ли SketchUp 2027 на Windows 10?
+
+Нет. Начиная с 2027.0 SketchUp требует Windows 11, Windows 10 не поддерживается. На Windows 10 можно поставить SketchUp 2026 или 2025 с официальной страницы загрузки.
 
 ### Как сделать SketchUp на русском?
 
