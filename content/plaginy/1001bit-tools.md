@@ -23,6 +23,10 @@ status_note: В сентябре 2026 пользователи на форуме
 checked: 2026-12-03
 link_site: https://www.1001bit.com/
 updated: 2026-12-03
+shot1: /img/plaginy/1001bit-tools/1.webp | Вальмовая кровля, построенная по сложному контуру плана | © Goh Chun Hee (1001bit), пост автора на форуме SketchUcation | https://community.sketchucation.com/post/1083331
+shot2: /img/plaginy/1001bit-tools/2.webp | Профнастил трёх профилей: окно настроек и готовый настил с вырезом | © Goh Chun Hee (1001bit), пост автора на форуме SketchUcation | https://community.sketchucation.com/post/1193931
+shot3: /img/plaginy/1001bit-tools/3.webp | Ламели, выдавленные вдоль кривой траектории | © Goh Chun Hee (1001bit), пост автора на форуме SketchUcation | https://community.sketchucation.com/post/1234717
+shot4: /img/plaginy/1001bit-tools/4.webp | Дорожка с постоянным уклоном по склону (инструмент Slope Edges) | © Goh Chun Hee (1001bit), пост автора на форуме SketchUcation | https://community.sketchucation.com/post/1075402
 ---
 **1001bit Tools** собирает в одной панели то, что в голом SketchUp рисуют руками: стены с проёмами, лестницы, кровли со стропилами, окна и жалюзи. Плюс скругление, фаска и удлинение рёбер. Набор пригодится тем, кто строит дом в SketchUp и не хочет ради одного лестничного марша открывать BIM-программу. Автор, Goh Chun Hee, выпускает его в двух вариантах: бесплатный Freeware и платный 1001bit Pro.
 

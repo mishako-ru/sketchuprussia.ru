@@ -30,6 +30,11 @@ link_ew: https://extensions.sketchup.com/en/content/solid-inspector%C2%B2
 check_github: thomthom/solid-inspector
 icon: /img/plaginy/solid-inspector2/icon.png
 icon_credit: © Thomas Thomassen, значок из репозитория thomthom/solid-inspector (Media/Icons), лицензия MIT
+shot1: /img/plaginy/solid-inspector2/1.webp | Окно Solid Inspector²: ошибки подсвечены в модели, у каждой кнопка Fix | © Thomas Thomassen (ThomThom), блог thomthom.net | https://www.thomthom.net/thoughts/2014/12/solid-inspector%c2%b2-for-sketchup-2014/
+shot2: /img/plaginy/solid-inspector2/2.webp | Внутренние грани в модели стакана подсвечены красным | © Thomas Thomassen (ThomThom), блог thomthom.net | https://www.thomthom.net/thoughts/2014/12/solid-inspector%c2%b2-for-sketchup-2014/
+shot3: /img/plaginy/solid-inspector2/3.webp | Найдено 103 перевёрнутые грани, они подсвечены на модели | © Thomas Thomassen (ThomThom), блог thomthom.net | https://www.thomthom.net/thoughts/2014/12/solid-inspector%c2%b2-for-sketchup-2014/
+shot4: /img/plaginy/solid-inspector2/4.webp | После исправления ошибок нет: группа стала телом, у неё появился объём | © Thomas Thomassen (ThomThom), блог thomthom.net | https://www.thomthom.net/thoughts/2014/12/solid-inspector%c2%b2-for-sketchup-2014/
+vid1: wkj5RQn17Vs | Solid Inspector²: поиск и починка ошибок тела | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
 ---
 **Solid Inspector²** отвечает на вопрос, который SketchUp оставляет без ответа: почему группа не считается телом. Плагин находит дыры, лишние внутренние грани, вывернутые грани и «висячие» рёбра. Он подсвечивает их прямо в модели и многое исправляет сам. Нужен он перед 3D-печатью и перед операциями с телами вроде «Объединения» и «Вычитания». Автор — ThomThom (Томас Томассен), код открыт под лицензией MIT.
 

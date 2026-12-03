@@ -27,6 +27,12 @@ author_activity: Fredo6 отвечает на форуме SketchUcation: 02.12.
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/152545/plugin-animator-v4.6a-18-dec-25
 check_sketchucation: 152545
+shot1: /img/plaginy/animator/1.webp | Таймлайн Animator: клипы слева, погрузчик везёт поддон в модели | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/152545/plugin-animator-v4.6a-18-dec-25
+shot2: /img/plaginy/animator/2.webp | Режим посетителя: панель Visit Controller и анимированная автомойка | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=eLgsgwfHPEo
+shot3: /img/plaginy/animator/3.webp | Две траектории камеры: синяя — по сценам SketchUp, красная — Animator | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=SCi0RMlK44U
+shot4: /img/plaginy/animator/4.webp | Кадр ролика с погрузчиком в карандашном стиле SketchFX | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=BN5Ni4LDH5s
+vid1: wZRirRx7ZaE | Animator — урок 1: основные понятия | Fredosix | https://www.youtube.com/@Fredosix
+vid2: f2uFXXZxQG4 | Animator: погрузчик в движении | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **Animator** превращает модель SketchUp в короткий ролик: двери открываются, ящики выезжают, детали разлетаются и собираются обратно, камера облетает изделие. Анимации раскладываются на таймлайне, как в видеоредакторе, а не склеиваются из сцен. Мебельщикам и дизайнерам интерьера это способ показать заказчику, как всё работает, ещё до заказа материала. Автор плагина Fredo6.
 

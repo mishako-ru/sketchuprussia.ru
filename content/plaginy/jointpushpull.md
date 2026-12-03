@@ -29,6 +29,12 @@ status_note: Файл плагина от 02.04.2025, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/143459/plugin-jointpushpull-interactive-v4.9a-02-apr-25
 check_sketchucation: 143459
+shot1: /img/plaginy/jointpushpull/1.webp | Шесть режимов выдавливания: Normal, Vector, Joint, Extrude, Round, Follow | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/143459/plugin-jointpushpull-interactive-v4.9a-02-apr-25
+shot2: /img/plaginy/jointpushpull/2.webp | Molding под 85° на объёмной надписи: внутренний контур букв | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1560755
+shot3: /img/plaginy/jointpushpull/3.webp | Режим Molding: выдавливание контура фигуры с наклонными стенками | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=OTBtdbBPhRs
+shot4: /img/plaginy/jointpushpull/4.webp | Target Plane: грани блока выдавливаются до заданной плоскости | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=2ASJZdM5LuA
+vid1: q8pjXKzj4u4 | JointPushPull 4.0: обзор инструментов | Fredosix | https://www.youtube.com/@Fredosix
+vid2: ccTNwTMkYuE | JointPushPull 4.0: основные операции | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **JointPushPull Interactive** решает старую беду «Тяни/Толкай»: штатный инструмент берёт одну плоскую грань, а гнутую поверхность из сотни граней не вытянуть. Плагин тянет все выделенные грани разом. Соседние грани при этом не расходятся, швы между ними плагин держит общими. Автор Fredo6, и работу плагина в SketchUp 2027 он подтвердил прямо, об этом ниже.
 

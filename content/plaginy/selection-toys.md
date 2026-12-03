@@ -25,6 +25,10 @@ checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/108553/plugin-selection-toys
 link_ew: https://extensions.sketchup.com/extension/c9266b2c-0b55-4d21-a0a4-72e23b8a0fb4/selection-toys
 check_sketchucation: 108553
+shot1: /img/plaginy/selection-toys/1.webp | Петля четырёхугольных граней на сфере, у полюса выделение останавливается | © ThomThom (Thomas Thomassen), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/108553/plugin-selection-toys
+shot2: /img/plaginy/selection-toys/2.webp | Select Edge Loops: выделены контуры отверстий в грани | © ThomThom (Thomas Thomassen), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/108553/plugin-selection-toys
+shot3: /img/plaginy/selection-toys/3.webp | UI Manager: какие команды показывать в меню и на панели | © ThomThom (Thomas Thomassen), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/108553/plugin-selection-toys
+vid1: rbjp8j_bcpM | Упрощение геометрии в SketchUp: плагин Selection Toys | SketchUp Russia | https://www.youtube.com/@sketchuprussia
 ---
 **Selection Toys** добавляет в SketchUp фильтры выделения. Выделили рамкой пол-этажа и оставили в выделении только рёбра, только грани, только группы или только компоненты. Можно выбрать все объекты по тегу или материалу, выделить петли квадов и границу выделения, превратить группы в компоненты. В модели на тысячи объектов это экономит минуты на каждом заходе. Автор — ThomThom (Томас Томассен), плагин бесплатный, код закрыт.
 

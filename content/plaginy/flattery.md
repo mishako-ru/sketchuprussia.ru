@@ -22,6 +22,9 @@ checked: 2026-12-03
 link_sketchucation: https://sketchucation.com/pluginstore?pln=Flattery
 link_github: https://github.com/PumpkinPirate/flattery
 updated: 2026-12-03
+shot1: /img/plaginy/flattery/1.webp | Куб раскладывается на плоскость грань за гранью | © Andrew Stoneman (Pumpkin Pirate), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/119588
+shot2: /img/plaginy/flattery/2.webp | Развёртка куба: к рёбрам добавляются клапаны для склейки | © Andrew Stoneman (Pumpkin Pirate), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/119588
+shot3: /img/plaginy/flattery/3.webp | Перестановка граней развёртки по парным рёбрам | © Andrew Stoneman (Pumpkin Pirate), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/119588
 ---
 **Flattery** разворачивает модель на плоскость для бумажного моделирования. Грани раскладываются в выкройку, к краям добавляются клапаны для склейки, а соединяемые рёбра получают одинаковые номера, чтобы потом не гадать, что к чему клеить. Развёртку можно выгрузить в SVG и раскрасить в Illustrator или Inkscape. Автор под ником Pumpkin Pirate выложил плагин на SketchUcation в 2010 году.
 

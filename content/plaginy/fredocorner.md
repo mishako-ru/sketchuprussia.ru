@@ -28,6 +28,12 @@ status_note: Файл плагина от 31.03.2024, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/157526/plugin-fredocorner-v2-7a-31-mar-24
 check_sketchucation: 157526
+shot1: /img/plaginy/fredocorner/1.webp | Четыре режима: скругление, фаска, подразделение (SubDiv) и Chop Corner | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/157526/plugin-fredocorner-v2-7a-31-mar-24
+shot2: /img/plaginy/fredocorner/2.webp | Chop Corner: скруглённые углы сцепленных блоков и отверстие | © Fredo6, его сообщение о выпуске v1.3a на SketchUcation | https://community.sketchucation.com/post/1552563
+shot3: /img/plaginy/fredocorner/3.webp | Фаски на рёбрах кубиков-компонентов | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=gZvPhEuoxmo
+shot4: /img/plaginy/fredocorner/4.webp | Редактор отступов: линии смещения на рёбрах куба перед скруглением | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=2P6_36nHtkQ
+vid1: Meej4lO1_8g | FredoCorner: обзор и сравнение с RoundCorner | Fredosix | https://www.youtube.com/@Fredosix
+vid2: ijMfE4yhmtM | FredoCorner: обзор интерфейса | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **FredoCorner** скругляет рёбра и обрабатывает углы на телах, где простые инструменты сдаются. Отступ можно сделать разным с двух сторон ребра и даже переменным по длине. Делает его Fredo6, автор [RoundCorner](/plaginy/roundcorner/). Путать их не надо: FredoCorner не наследник RoundCorner, автор поддерживает оба. Это два разных плагина с разными лицензиями и ценой.
 

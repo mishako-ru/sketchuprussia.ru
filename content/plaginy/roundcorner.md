@@ -29,6 +29,12 @@ status_note: Файл плагина от 31.03.2024, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/113440/plugin-roundcorner-v3-4a-31-mar-24
 check_sketchucation: 113440
+shot1: /img/plaginy/roundcorner/1.webp | Кресло со скруглёнными рёбрами по всему контуру | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1308125
+shot2: /img/plaginy/roundcorner/2.webp | Режимы Round, Sharp, Bevel и скругление углов с 2, 4 и 5+ рёбрами | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/113440/plugin-roundcorner-v3-4a-31-mar-24
+shot3: /img/plaginy/roundcorner/3.webp | Объёмные буквы со скруглёнными рёбрами рядом с исходными | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1105911
+shot4: /img/plaginy/roundcorner/4.webp | Шесть вариантов скругления одной детали, у каждого по 6 сегментов | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1536793
+vid1: q3LBWfLNopE | RoundCorner 2.0: обзор | Fredosix | https://www.youtube.com/@Fredosix
+vid2: Meej4lO1_8g | FredoCorner и RoundCorner: в чём разница | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **RoundCorner** скругляет рёбра и углы объёмных тел и снимает фаски. Задали радиус, выделили деталь, и все кромки обработаны за один проход, включая сложные углы. Делает плагин Fredo6, автор [Curviloft](/plaginy/curviloft/), [JointPushPull](/plaginy/jointpushpull/) и других расширений. У него же есть [FredoCorner](/plaginy/fredocorner/), но это не новая версия RoundCorner. Автор прямо пишет, что одно другое не заменяет: поддерживаются оба, лицензии у них разные.
 

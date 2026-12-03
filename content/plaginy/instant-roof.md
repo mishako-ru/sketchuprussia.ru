@@ -27,6 +27,11 @@ checked: 2026-12-03
 link_site: https://valiarchitects.com/products/instant-roof
 link_docs: https://valiarchitects.com/tutorials
 updated: 2026-12-03
+shot1: /img/plaginy/instant-roof/1.webp | Кровля из деревянного гонта на доме с примыкающим скатом | © Vali Architects, страница Instant Roof на valiarchitects.com | https://valiarchitects.com/products/instant-roof
+shot2: /img/plaginy/instant-roof/2.webp | Дом со сложной кровлей из нескольких щипцов | © Vali Architects, страница Instant Roof на valiarchitects.com | https://valiarchitects.com/products/instant-roof
+shot3: /img/plaginy/instant-roof/3.webp | Черепица, уложенная поштучно, и панель Instant Roof | © Vali Architects, страница Instant Roof на valiarchitects.com | https://valiarchitects.com/products/instant-roof
+vid1: i-v1F-C3go4 | Instant Roof Nui: обзор | Chuck Vali | https://www.youtube.com/@chuckvali
+vid2: jNlRyYtcvo0 | Instant Roof Nui: карнизы | Chuck Vali | https://www.youtube.com/@chuckvali
 ---
 **Instant Roof** накрывает дом крышей за один запуск. Выделяете грани и рёбра плана, задаёте уклон и свес, и плагин строит вальмовую, двускатную или мансардную кровлю. Тип карниза выбирается, концы стропил и вальм настраиваются. Делает плагин Chuck Vali из Vali Architects. Он пригодится архитекторам и дизайнерам, у которых дом сложной формы, а собирать скаты по одному нет ни времени, ни желания.
 

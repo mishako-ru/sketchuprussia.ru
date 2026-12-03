@@ -22,6 +22,7 @@ checked: 2026-12-03
 link_sketchucation: https://sketchucation.com/pluginstore?pln=Roof
 check_sketchucation: 99384
 updated: 2026-12-03
+shot1: /img/plaginy/roof-tig/1.webp | Вальмовая крыша на доме сложного плана, построенная плагином Roof | © TIG, ответ автора в теме Roof.rb на форуме SketchUcation | https://community.sketchucation.com/post/1525413
 ---
 **Roof** (в файлах Roof.rb) — классический генератор крыш от TIG, давнего автора плагинов на SketchUcation. Выделяете грань, выбираете тип, и плагин строит вальмовую, двускатную, мансардную или другую кровлю. Уклон задаётся в градусах или отношением A:B, отдельно настраиваются свесы, карниз с подшивкой и толщина покрытия. Работает плагин в текущих единицах модели.
 

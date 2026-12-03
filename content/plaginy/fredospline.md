@@ -28,6 +28,7 @@ status_note: Файл плагина от 01.04.2024, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/159597/plugin-fredospline-v2-6a-01-apr-24
 check_sketchucation: 159597
+vid1: IQIDJok91tY | FredoSpline: обзор | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **FredoSpline** рисует плавные кривые по контрольным точкам и не забывает их после построения. Штатная «Дуга» в SketchUp даёт ровный кусок окружности, а «От руки» рисует как получится. Здесь кривую можно поправить через неделю, просто сдвинув точку. Это платный преемник старого бесплатного [BezierSpline](/plaginy/bezierspline/) того же автора, Fredo6.
 

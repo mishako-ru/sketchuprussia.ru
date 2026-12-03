@@ -28,6 +28,12 @@ status_note: Файл плагина от 31.03.2024, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/120552/plugin-curviloft-2-0a-31-mar-24-loft-skinning
 check_sketchucation: 120552
+shot1: /img/plaginy/curviloft/1.webp | Лофт по сплайну, лофт вдоль пути и обтяжка контуров (Skinning) | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/120552/plugin-curviloft-2-0a-31-mar-24-loft-skinning
+shot2: /img/plaginy/curviloft/2.webp | Лента Мёбиуса, построенная Curviloft | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1183173
+shot3: /img/plaginy/curviloft/3.webp | Лофт вдоль пути: спиральная труба и панель параметров Curviloft | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=AZnVY3unWPU
+shot4: /img/plaginy/curviloft/4.webp | Изогнутая труба-переход между двумя сечениями | © Fredo6, обложка ролика на его YouTube-канале Fredosix | https://www.youtube.com/watch?v=t-mhHiysqAM
+vid1: holafltwWrc | Curviloft: лофт по сплайну | Fredosix | https://www.youtube.com/@Fredosix
+vid2: jVjwn8xzULI | Curviloft: лофт по сплайну, метод Безье | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **Curviloft** натягивает поверхность на контуры, которые вы нарисовали. Штатное «Ведение» умеет вести одно сечение по пути, а здесь сечений может быть несколько, и разной формы. Отсюда гнутая мебель, точёные ножки, кровли сложной формы и архитектурные оболочки. Автор плагина Fredo6.
 

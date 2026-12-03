@@ -27,6 +27,12 @@ link_site: https://evilsoftwareempire.com/vertex-tools
 link_docs: https://evilsoftwareempire.com/vertex-tools/manual
 link_sketchucation: https://sketchucation.com/shop/297-vertex-tools-for-sketchup
 check_sketchucation: 121517
+shot1: /img/plaginy/vertex-tools2/1.webp | Обложка версии 2 от автора: справа сетка с мягким выделением (цвет — сила влияния) и гизмо | © ThomThom, первый пост темы Vertex Tools на форуме SketchUcation | https://community.sketchucation.com/topic/121517/plugin-vertex-tools
+shot2: /img/plaginy/vertex-tools2/2.webp | Мягкое выделение вершин с учётом связности и панель Selection | © ThomThom (Evil Software Empire), руководство Vertex Tools | https://evilsoftwareempire.com/vertex-tools/manual/selecting
+shot3: /img/plaginy/vertex-tools2/3.webp | Затухание мягкого выделения: линейное и косинусное | © ThomThom (Evil Software Empire), руководство Vertex Tools | https://evilsoftwareempire.com/vertex-tools/manual/selecting
+shot4: /img/plaginy/vertex-tools2/4.webp | Гизмо: перемещение, поворот, масштаб и меню выравнивания | © ThomThom (Evil Software Empire), руководство Vertex Tools | https://evilsoftwareempire.com/vertex-tools/manual/gizmo
+vid1: -SLRpvY_QJ8 | Vertex Tools: гизмо | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
+vid2: HQV9ApkWhVI | Vertex Tools 1.1: что нового | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
 ---
 **Vertex Tools²** даёт SketchUp то, чего в нём нет из коробки: работу с отдельными вершинами. Выделяете точки рамкой, кругом, многоугольником или от руки, а потом двигаете, вращаете и масштабируете их гизмо. Мягкое выделение тянет за собой соседние вершины с плавным затуханием, поэтому рельеф и обивка гнутся без ступенек. Автор — ThomThom (Томас Томассен), продаёт плагин его студия Evil Software Empire.
 

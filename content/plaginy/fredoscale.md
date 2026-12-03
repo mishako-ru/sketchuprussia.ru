@@ -27,6 +27,9 @@ author_activity: Fredo6 отвечает на форуме SketchUcation: 02.12.
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/111144/plugin-fredoscale-v3.7c-19-aug-26
 check_sketchucation: 111144
+shot1: /img/plaginy/fredoscale/1.webp | Масштаб, сужение, сдвиг, радиальный изгиб, скручивание, растяжение дивана | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/111144/plugin-fredoscale-v3.7c-19-aug-26
+vid1: WN-nV5VsoRY | FredoScale: обзор | Fredosix | https://www.youtube.com/@Fredosix
+vid2: bPbb8PPGtVg | FredoScale 2.0: новые трансформации | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **FredoScale** делает с объектом то, чего не умеет штатный «Масштаб»: гнёт по дуге, скручивает, сужает и сдвигает. Всё это происходит в рамке, которую можно развернуть так, как стоит сам объект. Плагин Fredo6, в 2026 году у него было два выпуска: 3.7a в июле и 3.7c в августе.
 

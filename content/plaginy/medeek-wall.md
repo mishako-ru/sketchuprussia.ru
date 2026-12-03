@@ -30,6 +30,12 @@ link_forum: https://forums.sketchup.com/t/medeek-wall/40364
 check_sketchucation: 154766
 check_discourse: 40364
 updated: 2026-12-03
+shot1: /img/plaginy/medeek-wall/1.webp | Каркас стен с проёмами по плану дома | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeekwallplugin.pl
+shot2: /img/plaginy/medeek-wall/2.webp | Балки, уложенные на каркасные стены | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeekwallplugin.pl
+shot3: /img/plaginy/medeek-wall/3.webp | Стены с проёмами и аркой, штукатурка и отделка цоколя | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeekwallplugin.pl
+shot4: /img/plaginy/medeek-wall/4.webp | Узел стены: фундамент, обвязка, перекрытие и облицовка кирпичом | © Medeek Design, первый пост темы Medeek Wall на форуме SketchUcation | https://community.sketchucation.com/topic/154766/medeek-wall-plugin
+vid1: FWr1oFVTwOs | Medeek Wall, урок 1: обзор | Medeek Design | https://www.youtube.com/@medeekdesign
+vid2: zFc2-7SXM_0 | Medeek Wall, урок 2: рисуем стены | Medeek Design | https://www.youtube.com/@medeekdesign
 ---
 **Medeek Wall** строит стены дома вместе с каркасом: стойки, верхние и нижние обвязки, перемычки над проёмами. В стену сразу встают окна, двери и гаражные ворота, снаружи ложатся обшивка и отделка. В 2026 году к ним добавились стальные колонны, лестницы и ограждения. Плагин рассчитан на каркасное домостроение и нужен тем, кому модель дома нужна «до бруска», а не коробкой из граней.
 

@@ -25,6 +25,11 @@ author_activity: Curic (curic4su) писал на форуме SketchUp 27.11.20
 status_note: Дата по рассылке автора за октябрь 2026, номер версии автор не публикует
 checked: 2026-12-03
 link_site: https://curic.gumroad.com/l/curic_stretch
+shot1: /img/plaginy/curic-stretch/1.webp | Растягивание витража с дверью: рамка выделения и панель Curic Stretch | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=tITx9UaKmeQ
+shot2: /img/plaginy/curic-stretch/2.webp | Перенос окна в стене: рамкой выделены проём и окно | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=To9pWG8ii18
+shot3: /img/plaginy/curic-stretch/3.webp | Г-образный дом с окнами и дверями, выбор ребра для растягивания | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=o3ZZYxaLAEo
+vid1: rfTChHfAx1I | Curic Stretch: изменить размер шкафов | Curic | https://www.youtube.com/@Curic4su
+vid2: EQAxFflkmW0 | Curic Stretch: быстро растянуть лестницу | Curic | https://www.youtube.com/@Curic4su
 ---
 **Curic Stretch** растягивает модель так, как это делает Stretch в AutoCAD. Обводите рамкой часть геометрии и сдвигаете: захваченные вершины едут, остальное стоит на месте. Шкаф становится шире, проём выше, а перестраивать ничего не нужно. Делает его студия Curic.
 

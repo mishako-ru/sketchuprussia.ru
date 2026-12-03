@@ -28,6 +28,9 @@ status_note: Файл плагина от 01.04.2024, но Fredo6 поддерж
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/105258/plugin-tools-on-surface-v2-6a-01-apr-24
 check_sketchucation: 105258
+shot1: /img/plaginy/tools-on-surface/1.webp | Фигуры, дуги и ломаные, нарисованные прямо на изогнутой поверхности | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/105258/plugin-tools-on-surface-v2-6a-01-apr-24
+vid1: iYl2_inxxcg | Tools On Surface: урок | Fredosix | https://www.youtube.com/@Fredosix
+vid2: mdqsYAbUfTE | Freehand On Surface: рисование от руки по поверхности | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **Tools On Surface** (в разговорах просто TOS) позволяет чертить прямо по изогнутой поверхности. Штатные «Линия» и «Окружность» на сфере или гнутой панели рисуют плоскую фигуру, а кривая поверхность плоской не бывает. Здесь линия ложится на сами грани. Нужно разметить рисунок на куполе, швы на обивке или раскладку плитки на своде? Тогда этот плагин Fredo6 для вас.
 

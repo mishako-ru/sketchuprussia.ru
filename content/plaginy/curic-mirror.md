@@ -24,6 +24,11 @@ checked: 2026-12-03
 link_site: https://curic.gumroad.com/l/mirror
 link_forum: https://forums.sketchup.com/t/curic-mirror-v2-is-available/240505
 check_discourse: 240505
+shot1: /img/plaginy/curic-mirror/1.webp | Зеркало через середину ребра: плоскость на столе и контур будущей копии | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=uNk5qXpvfV4
+shot2: /img/plaginy/curic-mirror/2.webp | Плоскость зеркала на двери и её атрибуты в динамическом компоненте | © Curic, страница Curic Mirror на Gumroad | https://curic.gumroad.com/l/mirror
+shot3: /img/plaginy/curic-mirror/3.webp | Отражение двери в плане по середине стены шестиугольной комнаты | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=RwlJHKsE7Tg
+vid1: Kw2cPEx_m6g | Curic Mirror: сменить направление открывания двери | Curic | https://www.youtube.com/@Curic4su
+vid2: oGToWDBCNx0 | Curic Mirror 2: закрепить плоскость зеркала | Curic | https://www.youtube.com/@Curic4su
 ---
 **Curic Mirror** отражает объекты зеркально: по плоскости, через середину между двумя точками или по середине ребра. Плоскость, которая нужна часто, можно прикрепить к объекту и потом отражать по ней одним щелчком. Плагин бесплатный, его делает студия Curic. На Gumroad у него рейтинг 4,9 из 5 и больше семи тысяч скачиваний.
 

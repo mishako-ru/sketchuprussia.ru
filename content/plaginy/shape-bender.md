@@ -27,6 +27,10 @@ link_sketchucation: https://community.sketchucation.com/topic/111388/plugin-shap
 link_docs: https://blog.sketchup.com/article/bend-it-fullmer-all-about-shape-bender
 link_ew: https://extensions.sketchup.com/extension/8a4d10ff-40f3-4885-b8ba-1dac2b941885/clf-shape-bender
 check_sketchucation: 111388
+shot1: /img/plaginy/shape-bender/1.webp | Результат: машина изогнута по волнистой кривой | © Chris Fullmer, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1082745
+shot2: /img/plaginy/shape-bender/2.webp | Исходные данные: машина-группа с прямой линией и кривая, по которой гнуть | © Chris Fullmer, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1082745
+shot3: /img/plaginy/shape-bender/3.webp | Предпросмотр изгиба: сетка и машина вдоль кривой от Start до End | © Chris Fullmer, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1082745
+vid1: tGHTIOMm_34 | Shape Bender: пандусы и дороги | Chris Fullmer | https://www.youtube.com/@ChrisFullmer
 ---
 **Shape Bender** гнёт объект по кривой. Рисуете прямую базовую линию вдоль группы и кривую, по которой её надо согнуть, и плагин «натягивает» объект на кривую. Вариантов изгиба бывает несколько, нужный выбирают клавишами со стрелками. Автор — Крис Фуллмер. Версия так и осталась 0.55 Beta, но плагином пользуются до сих пор: бесплатных инструментов изгиба для SketchUp немного.
 

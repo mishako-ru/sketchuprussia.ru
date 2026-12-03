@@ -27,6 +27,12 @@ checked: 2026-12-03
 link_site: https://artisan4sketchup.com
 link_sketchucation: https://community.sketchucation.com/topic/125869/plugin-artisan-1-2-3-feb-28-2014
 check_sketchucation: 125869
+shot1: /img/plaginy/artisan2/1.webp | Бюст орка, вылепленный кистями Artisan | © Mind.Sight Studios, сайт artisan4sketchup.com | https://artisan4sketchup.com
+shot2: /img/plaginy/artisan2/2.webp | Мотоцикл из квад-сетки, сглаженной подразделением | © Mind.Sight Studios, сайт artisan4sketchup.com | https://artisan4sketchup.com
+shot3: /img/plaginy/artisan2/3.webp | Рельеф местности с раскраской по уклону | © Mind.Sight Studios, сайт artisan4sketchup.com | https://artisan4sketchup.com
+shot4: /img/plaginy/artisan2/4.webp | Мягкое выделение: брус изогнут с плавным затуханием, цвет — сила влияния | © Mind.Sight Studios, сайт artisan4sketchup.com | https://artisan4sketchup.com
+vid1: Y6jz3syDd_A | Рельеф участка в Artisan 2 | Mind.Sight Studios | https://www.youtube.com/@mind.sight.studios
+vid2: 8W0bLWYgifM | Artisan: органическое моделирование в SketchUp | artisan4sketchup | https://www.youtube.com/@artisan4sketchup
 ---
 **Artisan 2** превращает SketchUp в простую программу для лепки. Подразделение сглаживает угловатую сетку прямо на ходу, кисти вытягивают и вдавливают поверхность, а мягкое выделение двигает вершины с плавным затуханием. Есть инструменты рельефа с окраской склонов по уклону и деформации. Делает плагин канадская студия Mind.Sight Studios: это Дейл Мартенс, на форумах — Whaat.
 

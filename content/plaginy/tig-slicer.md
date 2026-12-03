@@ -24,6 +24,10 @@ checked: 2026-12-03
 link_sketchucation: https://sketchucation.com/pluginstore?pln=TIG_Slicer
 check_sketchucation: 165094
 updated: 2026-12-03
+shot1: /img/plaginy/tig-slicer/1.webp | Голова, нарезанная на пластины по двум осям, и разложенные детали | © TIG, пост автора в теме Slicer5 на форуме SketchUcation | https://community.sketchucation.com/post/1302350
+shot2: /img/plaginy/tig-slicer/2.webp | Пластины с пазами для сборки «в замок» и раскладка деталей | © TIG, пост автора в теме Slicer5 на форуме SketchUcation | https://community.sketchucation.com/post/1305770
+shot3: /img/plaginy/tig-slicer/3.webp | Рельеф, нарезанный на слои для макета | © TIG, пост автора в теме Slicer5 на форуме SketchUcation | https://community.sketchucation.com/post/1537531
+shot4: /img/plaginy/tig-slicer/4.webp | Решётка из пластин с прорезями, панель Slicer5 и окно параметров | © TIG, пост автора в теме Slicer5 на форуме SketchUcation | https://community.sketchucation.com/post/1555854
 ---
 **TIG_Slicer** режет твёрдое тело на пачку параллельных пластин, делает в них пазы для сборки вперекрёст, нумерует детали и раскладывает их плоско. Плагин нужен макетчикам, мебельщикам и тем, кто собирает арт-объекты из фанеры.
 

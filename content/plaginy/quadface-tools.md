@@ -27,6 +27,12 @@ link_sketchucation: https://community.sketchucation.com/topic/129714/plugin-quad
 link_ew: https://extensions.sketchup.com/en/content/quadface-tools
 check_github: thomthom/quadface-tools
 check_sketchucation: 129714
+shot1: /img/plaginy/quadface-tools/1.webp | Текстура дорожки уложена по квадам: панель QuadFace и меню UV-наложения | © ThomThom, пост автора в теме QuadFaceTools на форуме SketchUcation | https://community.sketchucation.com/post/1288955
+shot2: /img/plaginy/quadface-tools/2.webp | Квад-сетка шторы, подсвечены узлы с нестандартным числом рёбер | © ThomThom, пост автора в теме QuadFaceTools на форуме SketchUcation | https://community.sketchucation.com/post/1290511
+shot3: /img/plaginy/quadface-tools/3.webp | Соединение рёбер: новые петли рёбер на квад-сетке | © ThomThom, пост автора в теме QuadFaceTools на форуме SketchUcation | https://community.sketchucation.com/post/1276400
+shot4: /img/plaginy/quadface-tools/4.webp | Панель QuadFace Tools: выбран инструмент UV-наложения | © ThomThom, пост автора в теме QuadFaceTools на форуме SketchUcation | https://community.sketchucation.com/post/1460704
+vid1: HdX517AryWs | QuadFace Tools: UV-наложение | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
+vid2: pcvxdwgWxXM | QuadFace: пример UV-наложения | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
 ---
 **QuadFace Tools** учит SketchUp работать с четырёхугольной сеткой, квадами. В наборе выделение петель и колец рёбер, вставка и удаление петель, построение квадов, развёртка UV и импорт-экспорт OBJ без потери квадов. Это база органического моделирования в SketchUp: мягкая мебель, предметы, всё, что потом сглаживают в [Artisan 2](/plaginy/artisan2/) или похожих плагинах. Автор — ThomThom (Томас Томассен), код открыт под лицензией MIT.
 

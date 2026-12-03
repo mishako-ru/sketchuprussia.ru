@@ -225,6 +225,7 @@ def plugin_info(p):
                 su_min=su_min, su_max=su_max, su27=su27, su27_note=m.get('su2027_note', ''), os=m.get('os', ''),
                 ru_ui=(m.get('ru_ui') or 'unknown').strip(), activity=m.get('author_activity', ''), icon=icon,
                 icon_credit=m.get('icon_credit', ''), shots=shots, videos=videos, links=links, summary=m.get('summary', ''),
+                cover_video=(m.get('cover') or '').strip() == 'video' and any(v[4] for v in videos),
                 ru_author=(m.get('ru_author') or '').strip() == 'yes',
                 requires=m.get('requires', ''), thin=p['words'] < PLUGIN_THIN_WORDS,
                 old_check=(date.today() - checked).days > PLUGIN_FRESH_DAYS)
@@ -930,8 +931,8 @@ def _sized(path):
 
 
 def plugin_cover(L):
-    """Обложка плагина: первый кадр работы, иначе обложка ролика автора."""
-    if L['shots']:
+    """Обложка плагина: первый кадр работы, иначе обложка ролика автора (`cover: video` — ролик первым)."""
+    if L['shots'] and not L.get('cover_video'):
         return L['shots'][0][0]
     return next((v[4] for v in L['videos'] if v[4]), '')
 
@@ -1120,9 +1121,12 @@ def render_plugin(p, pages):
         if any(lbl == 'Extension Warehouse' for lbl, _ in L['links']):
             dl += f'<p class="dln">{EW_NOTE}</p>'
     # обложка — первый кадр над фактами; остальные кадры и ролики автора — через текст, по одному на раздел
-    hero = plugin_fig(L, L['shots'][0], hero=True) if L['shots'] else ''
-    rest = [plugin_fig(L, s) for s in L['shots'][1:]]
     vids = [plugin_video(v) for v in L['videos']]
+    if L.get('cover_video'):  # кадры скучные (окно, полоска) — сверху ролик с обложкой
+        hero, rest = vids.pop(0), [plugin_fig(L, s) for s in L['shots']]
+    else:
+        hero = plugin_fig(L, L['shots'][0], hero=True) if L['shots'] else ''
+        rest = [plugin_fig(L, s) for s in L['shots'][1:]]
     media = []
     while rest or vids:  # кадр, ролик, кадр…
         if rest:

@@ -26,6 +26,12 @@ checked: 2026-12-03
 link_site: https://design.medeek.com/resources/medeektrussplugin.html
 link_docs: https://design.medeek.com/resources/pluginchangelog.html
 updated: 2026-12-03
+shot1: /img/plaginy/medeek-truss/1.webp | Двускатная кровля из ферм на каркасном доме | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeektrussplugin.html
+shot2: /img/plaginy/medeek-truss/2.webp | Вальмовая кровля из ферм над Г-образным домом | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeektrussplugin.html
+shot3: /img/plaginy/medeek-truss/3.webp | Фермы с металлическими зубчатыми пластинами в узлах | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeektrussplugin.html
+shot4: /img/plaginy/medeek-truss/4.webp | Окно выбора типа фермы: 24 варианта | © Medeek Design, страница плагина на design.medeek.com | https://design.medeek.com/resources/medeektrussplugin.html
+vid1: 1WqGkK15zYA | Medeek Truss, урок 1: обычные фермы | Medeek Design | https://www.youtube.com/@medeekdesign
+vid2: 7XRsSCkYeuo | Medeek Truss, урок 5: фермы вальмовой кровли | Medeek Design | https://www.youtube.com/@medeekdesign
 ---
 **Medeek Truss** — кровельный плагин студии Medeek Design. Он генерирует фермы, стропильные системы и кровли разных типов, а заодно перекрытия. В ноябре 2026 года к нему добавился модуль сложной односкатной кровли (Shed Roof) со своей панелью. Плагин работает в связке со стенами [Medeek Wall](/plaginy/medeek-wall/) и фундаментами Medeek Foundation.
 

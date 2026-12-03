@@ -26,6 +26,11 @@ status_note: Дата по сообщению автора (рассылка Cur
 checked: 2026-12-03
 link_site: https://curic.gumroad.com/l/curic_section
 link_docs: https://curic.io/su_plugins/curic_section_compare.html
+shot1: /img/plaginy/curic-section/1.webp | Разрез дома со штриховкой стен и перекрытий, окно настроек Curic Section | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=g-ihHWkkk7k
+shot2: /img/plaginy/curic-section/2.webp | План санузла: кирпичные стены и колонны заштрихованы в разрезе | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=H9Z6zjYtKQ8
+shot3: /img/plaginy/curic-section/3.webp | Настройка штриховки материала (ANSI31) и узор на срезе колонны | © Curic, обложка ролика на его YouTube-канале | https://www.youtube.com/watch?v=Nn9Vfzicgms
+vid1: a9XJ9OZC92M | Curic Section: создать разрез | Curic | https://www.youtube.com/@Curic4su
+vid2: iPXtjhzNT7o | Curic Section: инструмент выбора | Curic | https://www.youtube.com/@Curic4su
 ---
 **Curic Section** делает из разрезов SketchUp рабочие чертежи. Плагин управляет разрезами по сценам, заливает сечение штриховкой по тегу или материалу, обрезает лишнее, ставит выноски и выгружает результат в DXF. Ещё он строит развёртки стен интерьера и следит за порядком штриховок. Пригодится архитекторам и дизайнерам интерьера, которые выпускают документацию из SketchUp и LayOut.
 

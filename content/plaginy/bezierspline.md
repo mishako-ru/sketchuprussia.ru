@@ -22,6 +22,10 @@ author_activity: Fredo6 отвечает на форуме SketchUcation: 02.12.
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/107363/plugin-bezierspline-v2-2a-22-apr-21
 check_sketchucation: 107363
+shot2: /img/plaginy/bezierspline/1.webp | Одна ломаная — разные кривые: F-Spline, Catmull, кубическая Безье, B-сплайн | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/107363/plugin-bezierspline-v2-2a-22-apr-21
+shot1: /img/plaginy/bezierspline/2.webp | Деление кривой на отрезки по 300 см (окно плагина на французском) | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1040782
+vid1: XpLcAusWYV0 | BZ__Arc: скругление углов ломаной дугами | Fredosix | https://www.youtube.com/@Fredosix
+vid2: GN6xmiYRi7E | BezierSpline 1.3: «собачьи косточки» для фрезеровки | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **BezierSpline** — старый бесплатный набор кривых от Fredo6. Им рисовали плавные линии в SketchUp задолго до того, как у автора появился платный [FredoSpline](/plaginy/fredospline/). Последняя версия, 2.2a, вышла 22 апреля 2021 года. С тех пор плагин заморожен: новых функций не будет, исправлений тоже.
 

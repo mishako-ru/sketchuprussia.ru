@@ -27,6 +27,10 @@ author_activity: Fredo6 отвечает на форуме SketchUcation: 02.12.
 checked: 2026-12-03
 link_sketchucation: https://community.sketchucation.com/topic/162073/plugin-thrupaint-v2.9a-21-apr-26
 check_sketchucation: 162073
+shot1: /img/plaginy/thrupaint/1.webp | Шахматная текстура на скруглённом кубе, уложенная по граням | © Fredo6, его сообщение в теме на форуме SketchUcation | https://community.sketchucation.com/post/1593402
+shot2: /img/plaginy/thrupaint/2.webp | Окно Paint Faces: материалы, выбор граней, сторона и UV-покраска | © Fredo6, первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/162073/plugin-thrupaint-v2.9a-21-apr-26
+vid1: l2QjLlUQVrY | ThruPaint: плитка на изогнутой стене без искажений | Fredosix | https://www.youtube.com/@Fredosix
+vid2: usAeurmVA4k | ThruPaint 2: общий обзор | Fredosix | https://www.youtube.com/@Fredosix
 ---
 **ThruPaint** красит грани внутри групп и компонентов, не заходя в них. Штатная «Заливка» так не умеет: чтобы покрасить фасад, вложенный в модуль кухни, приходится открывать компонент за компонентом. Здесь щёлкаете по нужной грани прямо снаружи. Заодно правит текстуры перед рендером. Автор Fredo6, последняя версия 2.9a вышла в апреле 2026 года.
 

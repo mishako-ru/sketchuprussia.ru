@@ -27,6 +27,11 @@ checked: 2026-12-03
 link_site: https://profilebuilder4sketchup.com/
 link_docs: https://support.mindsightstudios.com/hc/en-us/categories/360001302733-Profile-Builder
 updated: 2026-12-03
+shot1: /img/plaginy/profile-builder-4/1.webp | Сборки вдоль пути: ограждения, перила, заборы, опоры ЛЭП | © Mind.Sight Studios, сайт profilebuilder4sketchup.com | https://profilebuilder4sketchup.com/
+shot2: /img/plaginy/profile-builder-4/2.webp | Окно профиля: стена и карниз протягиваются вдоль линии | © Mind.Sight Studios, страница Profile Builder на mindsightstudios.com | https://mindsightstudios.com/profile-builder/
+shot3: /img/plaginy/profile-builder-4/3.webp | Библиотека профилей: брус, швеллер, наличник, карниз, поручень | © Mind.Sight Studios, сайт profilebuilder4sketchup.com | https://profilebuilder4sketchup.com/
+vid1: 8dBg3jJzccs | Что нового в Profile Builder 4 | Mind.Sight Studios | https://www.youtube.com/@mind.sight.studios
+vid2: NGUXlZ5FhLk | Непрерывные перила лестницы в Profile Builder 4 | Mind.Sight Studios | https://www.youtube.com/@mind.sight.studios
 ---
 **Profile Builder 4** строит объекты профилем вдоль пути: стены, карнизы, плинтусы, ограждения, каркасы, трубы. Похоже на штатное «Ведение», только результат остаётся живым. Путь, профиль и параметры можно поменять потом, и объект перестроится. Делает плагин студия mind.sight.studios. Сидите на третьей версии? Загляните в ограничения: для SketchUp 2027 нужен именно PB4.
 

@@ -28,6 +28,10 @@ link_sketchucation: https://community.sketchucation.com/topic/115559/plugin-clea
 link_ew: https://extensions.sketchup.com/en/content/cleanup%C2%B3
 check_github: thomthom/cleanup
 check_sketchucation: 115559
+shot1: /img/plaginy/cleanup3/1.webp | До и после очистки: в «Информации о модели» меньше рёбер, граней, материалов | © ThomThom, первый пост темы CleanUp на форуме SketchUcation | https://community.sketchucation.com/topic/115559/plugin-cleanup
+shot2: /img/plaginy/cleanup3/2.webp | Окно CleanUp³: скрытая геометрия, дубли граней, слои, материалы, рёбра | © ThomThom, пост автора в теме CleanUp на форуме SketchUcation | https://community.sketchucation.com/post/1303199
+shot3: /img/plaginy/cleanup3/3.webp | Меню CleanUp³: очистка с последними настройками и отдельные операции | © ThomThom, первый пост темы CleanUp на форуме SketchUcation | https://community.sketchucation.com/topic/115559/plugin-cleanup
+vid1: seJYub0LCmQ | CleanUp³: очистка модели | Thomas Thomassen | https://www.youtube.com/@ThomasThomassen
 ---
 **CleanUp³** чистит модель SketchUp одной командой. Он удаляет неиспользуемое, скрытую и дублирующуюся геометрию, одиночные рёбра. Сливает копланарные грани и одинаковые материалы, чинит разбитые рёбра и переносит рёбра и грани на тег по умолчанию (Untagged, в старых версиях Layer0). Автор — ThomThom (Томас Томассен), код открыт под лицензией MIT.
 

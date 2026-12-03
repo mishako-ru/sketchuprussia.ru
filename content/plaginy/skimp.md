@@ -27,6 +27,12 @@ checked: 2026-12-03
 link_site: https://skimp4sketchup.com
 link_sketchucation: https://community.sketchucation.com/topic/158331/skimp-ultimate-polygon-reducer-and-importer
 check_sketchucation: 158331
+shot1: /img/plaginy/skimp/1.webp | Кофемашина до и после упрощения: плотная сетка слева, облегчённая справа | © Mind.Sight Studios, сайт skimp4sketchup.com | https://skimp4sketchup.com
+shot2: /img/plaginy/skimp/2.webp | Окно Skimp: ползунок упрощения и счётчик граней над импортированным столом | © Mind.Sight Studios, сайт skimp4sketchup.com | https://skimp4sketchup.com
+shot3: /img/plaginy/skimp/3.webp | Сканированные бюсты: исходная плотная сетка и упрощённая | © Mind.Sight Studios, сайт skimp4sketchup.com | https://skimp4sketchup.com
+shot4: /img/plaginy/skimp/4.webp | Замена текстур при импорте: без текстур, развёртка, готовые материалы | © Mind.Sight Studios, сайт skimp4sketchup.com | https://skimp4sketchup.com
+vid1: ZBV5JAAZ8dc | Skimp: упрощение и импорт тяжёлых моделей | Mind.Sight Studios | https://www.youtube.com/@mind.sight.studios
+vid2: yfv0NRqq-ZQ | Как починить модель, сгенерированную ИИ | Mind.Sight Studios | https://www.youtube.com/@mind.sight.studios
 ---
 **Skimp** спасает от знакомой беды. Скачали кресло для интерьера, а в нём миллион с лишним полигонов, и SketchUp встал колом. Плагин импортирует OBJ, FBX, GLB, USD, SKP, STL, DAE, 3DS, VRML и PLY, а модель показывает в предпросмотре ещё до вставки. Число полигонов можно снизить так, чтобы внешний вид и UV-развёртка сохранились, а текстуры заменить. Делает Skimp та же студия, что и [Artisan 2](/plaginy/artisan2/).
 

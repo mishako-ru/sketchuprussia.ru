@@ -25,6 +25,10 @@ link_github: https://github.com/SketchUp/sketchup-stl
 link_docs: https://help.sketchup.com/en/sketchup/importing-and-exporting-stl-files-3d-printing
 check_github: SketchUp/sketchup-stl
 updated: 2026-12-03
+cover: video
+shot1: /img/plaginy/sketchup-stl/1.webp | Панель «Данные объекта» (в английской версии Entity Info): группа стала телом и показывает объём, такую можно печатать | © Trimble, справка SketchUp «3D-печать модели» | https://help.sketchup.com/en/sketchup/3d-printing-model
+vid1: XbEDPekNaik | Правка файлов для 3D-печати в SketchUp | Trimble SketchUp | https://www.youtube.com/@SketchUp
+vid2: 3O0PferLWp0 | Моделирование для 3D-печати | Trimble SketchUp | https://www.youtube.com/@SketchUp
 ---
 **SketchUp STL** — расширение, которым Trimble когда-то добавила в SketchUp импорт и экспорт STL, основного формата 3D-печати. Код открыт под лицензией MIT, и для компании это был первый опыт открытого проекта. Сегодня расширение нужно редко. STL давно умеет сам SketchUp, а последний выпуск 2.2.0 вышел 1 декабря 2017 года.
 
