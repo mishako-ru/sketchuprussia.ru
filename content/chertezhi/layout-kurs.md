@@ -131,7 +131,8 @@ Shortcuts, Startup; по умолчанию автосохранение каж�
 в нём Auto Text, Grid, Groups, Paper, References, Rendering, Units. Качество вывода задаётся в разделе Rendering
 (Output Resolution, по умолчанию High).
 
-Видео: [урок 7 на YouTube](https://youtu.be/pFITuXiVEEM)
+Видео: [урок 7 на YouTube](https://youtu.be/pFITuXiVEEM). Общий слой, автотекст и свой шаблон по шагам — в статье
+[«Штамп и шаблон листа в LayOut»](/chertezhi/shtamp-i-shablon-layout/).
 
 ### Урок 8. Экспорт в PDF, PNG, JPEG и DWG
 
