@@ -39,7 +39,7 @@ for _s in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
 STATIC = ROOT / 'static'
-OUT = ROOT / '_site'
+OUT = Path(os.environ['SITE_OUT']) if os.environ.get('SITE_OUT') else ROOT / '_site'  # SITE_OUT — превью из другой копии
 CFG = json.loads((ROOT / 'site.json').read_text('utf-8'))
 BASE = CFG['url'].rstrip('/')
 SITE = CFG['name']
@@ -48,8 +48,25 @@ MSK = timezone(timedelta(hours=3))
 MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября',
           'ноября', 'декабря']
 FORBIDDEN = re.compile(r'torrent|торрент|rutracker|nnmclub|keygen|crack|кряк|активатор|repack|репак|kmsauto', re.I)
-LIST_FIELDS = {'related', 'sources', 'keywords'}
+LIST_FIELDS = {'related', 'sources', 'keywords', 'tasks'}
 warnings, errors = [], []
+
+# ---------- каталог плагинов (kind: plugin в шапке файла раздела) ----------
+TASKS = {'mebel': 'Мебель и раскрой', 'interer': 'Интерьер', 'arhitektura': 'Архитектура и дом', 'landshaft': 'Ландшафт',
+         '3d-pechat': '3D-печать', 'modelirovanie': 'Моделирование', 'render': 'Рендер', 'chertezhi': 'Чертежи и LayOut',
+         'import-eksport': 'Импорт и экспорт', 'avtomatizaciya': 'Автоматизация', 'ii': 'ИИ'}
+LICENSES = {'free': 'Бесплатно', 'donate': 'Бесплатно, донат', 'freemium': 'Бесплатно + Pro',
+            'trial': 'Платно, есть пробный', 'paid': 'Платно'}
+STATUS = {'alive': ('Живой', 'g'), 'stale': ('Обновлялся давно', 'y'), 'abandoned': ('Заброшен', 'r'),
+          'discontinued': ('Закрыт автором', 'r'), 'unknown': ('Нет данных', 'm')}
+SU2027 = {'yes': 'работает', 'partial': 'работает с оговорками', 'no': 'не работает',
+          'unknown': 'не подтверждено'}
+PLUGIN_LINKS = [('link_site', 'Сайт автора'), ('link_github', 'GitHub'), ('link_sketchucation', 'SketchUcation'),
+                ('link_docs', 'Документация'), ('link_forum', 'Тема автора на форуме'), ('link_vk', 'ВКонтакте'),
+                ('link_tg', 'Telegram'), ('link_youtube', 'YouTube'), ('link_ew', 'Extension Warehouse')]
+EW_NOTE = 'Extension Warehouse на 3 декабря 2026 года из России не открывается: сайт отвечает ошибкой 403.'
+PLUGIN_FRESH_DAYS = 120   # дольше без перепроверки — на странице предупреждение «данные могли устареть»
+PLUGIN_THIN_WORDS = 150   # меньше слов в описании — карточка закрыта от индекса (noindex), пока её не допишут
 
 
 def esc(s):
@@ -65,6 +82,137 @@ def parse_date(s):
         return date.fromisoformat(str(s).strip())
     except ValueError:
         return date.today()
+
+
+MONTHS_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь',
+              'декабрь']
+
+
+def parse_partial(s):
+    """Дата с любой точностью: ГГГГ-ММ-ДД, ГГГГ-ММ или ГГГГ -> (date, 'd'|'m'|'y'); пусто или мусор -> (None, '')."""
+    s = str(s or '').strip()
+    for fmt, prec in (('%Y-%m-%d', 'd'), ('%Y-%m', 'm'), ('%Y', 'y')):
+        try:
+            return datetime.strptime(s, fmt).date(), prec
+        except ValueError:
+            pass
+    return None, ''
+
+
+def fmt_partial(d, prec):
+    if not d:
+        return ''
+    if prec == 'd':
+        return ru_date(d)
+    if prec == 'm':
+        return f'{MONTHS_NOM[d.month - 1]} {d.year}'
+    return f'{d.year} год'
+
+
+def ru_plural(n, one, few, many):
+    n = abs(int(n))
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return few
+    return many
+
+
+def age_text(months, short=False):
+    """Сколько прошло с выпуска (на дату проверки): «3 мес. назад», «2 года назад»; short — для плашки на плитке."""
+    if months is None:
+        return ''
+    if months < 1:
+        return 'свежий' if short else 'в этом месяце'
+    if months < 12:
+        return f'{months} мес.' + ('' if short else ' назад')
+    y, r = divmod(months, 12)
+    if short:  # плашка: «1 год», «1,5 года», «2 года»
+        return f'{y},5 года' if r >= 6 else f'{y} {ru_plural(y, "год", "года", "лет")}'
+    t = f'{y} {ru_plural(y, "год", "года", "лет")}'
+    if r:
+        t += f' и {r} {ru_plural(r, "месяц", "месяца", "месяцев")}'
+    return t + ' назад'
+
+
+def plugin_info(p):
+    """Поля карточки плагина из шапки + вычисленная «живость» на дату проверки (checked), а не на день сборки:
+    статус не должен молча стареть или молодеть без новой проверки."""
+    m, src = p['meta'], p['src']
+    checked, _ = parse_partial(m.get('checked'))
+    if not checked:
+        warnings.append(f'{src}: нет даты проверки checked — берётся updated')
+        checked = p['updated']
+    rel, prec = parse_partial(m.get('released'))
+    months = None if not rel else max(0, (checked.year - rel.year) * 12 + checked.month - rel.month)
+    st = (m.get('status') or '').strip()
+    if st and st not in STATUS:
+        errors.append(f'{src}: status «{st}» — допустимо {", ".join(STATUS)}')
+        st = ''
+    if not st:
+        st = 'unknown' if months is None else 'alive' if months <= 12 else 'stale' if months <= 36 else 'abandoned'
+    label, color = STATUS[st]
+    if st == 'abandoned' and rel:
+        label = f'Заброшен с {rel.year}'
+    lic = (m.get('license') or '').strip()
+    if lic not in LICENSES:
+        errors.append(f'{src}: license «{lic}» — допустимо {", ".join(LICENSES)}')
+    bad = [t for t in m['tasks'] if t not in TASKS]
+    if bad:
+        warnings.append(f'{src}: неизвестные задачи {bad} — допустимо {", ".join(TASKS)}')
+    if not m['tasks']:
+        warnings.append(f'{src}: не указаны задачи (tasks) — плагин не найдут по фильтру')
+
+    def year(k):
+        try:
+            return int(str(m.get(k) or '').strip()[:4])
+        except ValueError:
+            return 0
+    su_min, su_max = year('su_min'), year('su_max')
+    su27 = (m.get('su2027') or 'unknown').strip()
+    if su27 not in SU2027:
+        errors.append(f'{src}: su2027 «{su27}» — допустимо {", ".join(SU2027)}')
+        su27 = 'unknown'
+    if su27 in ('yes', 'partial'):
+        su_max = max(su_max, 2027)
+    icon = (m.get('icon') or '').strip()
+    if icon and not (STATIC / icon.lstrip('/')).exists():
+        warnings.append(f'{src}: нет файла иконки {icon}')
+        icon = ''
+    shots = []
+    for i in range(1, 10):
+        v = m.get(f'shot{i}')
+        if not v:
+            continue
+        path, caption, credit = (v.split('|') + ['', ''])[:3]
+        path = path.strip()
+        if not (STATIC / path.lstrip('/')).exists():
+            warnings.append(f'{src}: нет файла скриншота {path}')
+            continue
+        if not credit.strip():
+            errors.append(f'{src}: у скриншота {path} не указан источник (третья часть через «|»)')
+        shots.append((path, caption.strip(), credit.strip()))
+    try:
+        price_usd = float(m.get('price_usd')) if m.get('price_usd') else (0.0 if lic in ('free', 'donate') else None)
+    except ValueError:
+        price_usd = None
+    links = [(label_, m[k].strip()) for k, label_ in PLUGIN_LINKS if (m.get(k) or '').strip()]
+    for _, u in links:
+        if FORBIDDEN.search(u):
+            errors.append(f'{src}: запрещённая ссылка {u}')
+    if not links:
+        warnings.append(f'{src}: нет ни одной официальной ссылки (link_*)')
+    name = m.get('name') or m.get('h1') or p['slug']
+    return dict(name=name, author=m.get('author', ''), country=(m.get('country') or '').upper(), tasks=[t for t in m['tasks'] if t in TASKS],
+                lic=lic, lic_label=LICENSES.get(lic, lic), lic_note=m.get('license_note', ''), price=m.get('price', ''),
+                price_usd=price_usd, version=m.get('version', ''), rel=rel, rel_prec=prec, months=months,
+                checked=checked, st=st, st_label=label, st_color=color, st_note=m.get('status_note', ''),
+                su_min=su_min, su_max=su_max, su27=su27, su27_note=m.get('su2027_note', ''), os=m.get('os', ''),
+                ru_ui=(m.get('ru_ui') or 'unknown').strip(), activity=m.get('author_activity', ''), icon=icon,
+                icon_credit=m.get('icon_credit', ''), shots=shots, links=links, summary=m.get('summary', ''),
+                ru_author=(m.get('ru_author') or '').strip() == 'yes',
+                requires=m.get('requires', ''), thin=p['words'] < PLUGIN_THIN_WORDS,
+                old_check=(date.today() - checked).days > PLUGIN_FRESH_DAYS)
 
 
 # ---------- разбор контента ----------
@@ -200,6 +348,8 @@ def load():
             url = f'/{section}/'
         else:
             kind, section, slug = 'article', rel.parts[0], rel.stem
+            if meta.get('kind') == 'plugin':
+                kind = 'plugin'
             url = f'/{section}/{slug}/'
             if section not in order:
                 warnings.append(f'{rel}: раздел «{section}» не описан в site.json — статья пропущена')
@@ -211,9 +361,11 @@ def load():
     # хаб публикуется, только если в разделе есть статьи
     for url in [u for u, p in pages.items() if p['kind'] == 'hub']:
         sec = pages[url]['section']
-        if not any(p['kind'] == 'article' and p['section'] == sec for p in pages.values()):
+        if not any(p['kind'] in ('article', 'plugin') and p['section'] == sec for p in pages.values()):
             del pages[url]
-    for url in [u for u, p in pages.items() if p['kind'] == 'article']:
+    for url in [u for u, p in pages.items() if p['kind'] == 'plugin']:
+        pages[url]['plugin'] = plugin_info(pages[url])
+    for url in [u for u, p in pages.items() if p['kind'] in ('article', 'plugin')]:
         if f"/{pages[url]['section']}/" not in pages:
             warnings.append(f"{pages[url]['src']}: нет _index.md для раздела — хаб не создан")
     return pages, home_meta, home_body
@@ -255,7 +407,12 @@ def quality(pages):
         if d and d in seen_d:
             errors.append(f"{p['src']}: description совпадает с {seen_d[d]}")
         seen_t[t], seen_d[d] = p['src'], p['src']
-        if p['kind'] == 'article':
+        if p['kind'] == 'plugin':
+            if p['plugin']['thin']:
+                warnings.append(f"{p['src']}: описание {p['words']} слов (< {PLUGIN_THIN_WORDS}) — карточка закрыта от индекса")
+            if p['plugin']['old_check']:
+                warnings.append(f"{p['src']}: живость проверялась {ru_date(p['plugin']['checked'])} — пора перепроверить")
+        if p['kind'] in ('article', 'plugin'):
             try:  # «живость» текста: штампы, ритм, тире (правила docs/voice.md)
                 sc, verdict, *_rest, tnotes = text_check.analyze(text_check.clean(p['body']))
                 p['liveliness'] = sc
@@ -265,7 +422,7 @@ def quality(pages):
                 warnings.append(f"{p['src']}: проверка живости не выполнилась: {e}")
             if not p['meta']['sources']:
                 warnings.append(f"{p['src']}: нет источников (sources)")
-            if p['words'] < 400:
+            if p['words'] < 400 and p['kind'] == 'article':
                 warnings.append(f"{p['src']}: всего {p['words']} слов — тонкая страница")
             for s in p['meta']['sources']:
                 if FORBIDDEN.search(s):
@@ -405,7 +562,8 @@ def version():
     return f'локальная сборка · {built}'
 
 
-def page_html(pages, *, title, description, url, body, jsonld, active=None, og_type='website', robots=None, image=None):
+def page_html(pages, *, title, description, url, body, jsonld, active=None, og_type='website', robots=None, image=None,
+              extra_css=''):
     canon = BASE + url
     og_image = BASE + (image or '/og-default.png')
     ver_y = CFG.get('yandex_verification')
@@ -438,7 +596,7 @@ def page_html(pages, *, title, description, url, body, jsonld, active=None, og_t
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="/feed.xml">
-<style>{CSS}</style>
+<style>{CSS}{extra_css}</style>
 {ld}{metrika()}
 </head>
 <body>
@@ -522,7 +680,7 @@ def render_article(p, pages):
     rel = []
     for r in m['related']:
         u = '/' + r.strip('/') + '/'
-        if u in pages and u != p['url'] and pages[u]['kind'] == 'article':
+        if u in pages and u != p['url'] and pages[u]['kind'] in ('article', 'plugin'):
             rel.append(pages[u])
     for a in articles_of(pages, sec):
         if a['url'] != p['url'] and a not in rel:
@@ -619,6 +777,327 @@ def render_home(pages, meta, body_md):
                      jsonld=jsonld)
 
 
+# ---------- каталог плагинов ----------
+
+PLUGIN_CSS = """
+:root{--y:#a2680f}
+@media (prefers-color-scheme:dark){:root{--y:#e3a63f}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf{margin:22px 0 0}
+.pf-q{display:block;width:100%;font:inherit;font-size:18px;padding:12px 14px 12px 44px;border:1.5px solid var(--hair);border-radius:8px;color:var(--ink);
+background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat 14px 50%}
+.pf-q:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(47,99,201,.2)}
+.pf-tasks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{font:inherit;font-size:14px;line-height:1.2;padding:7px 11px;border:1.5px solid var(--hair);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer}
+.chip span{color:var(--muted);font-size:12px;margin-left:2px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.chip[aria-pressed=true] span{color:inherit;opacity:.7}
+.pf-more summary{display:none}
+.pf-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:720px){
+.pf-tasks{flex-wrap:nowrap;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scrollbar-width:none}.pf-tasks::-webkit-scrollbar{display:none}
+.chip{flex:none}.pf-q{font-size:17px}
+.pf-more summary{display:list-item;margin:12px 0 0;font-size:14px;color:var(--b);cursor:pointer}
+.pf-row{gap:10px 14px}.pf-row label{flex:1 1 140px;justify-content:space-between}.pf-row select{flex:1}}
+.pf-row label{display:inline-flex;align-items:center;gap:6px}
+.pf select{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--hair);border-radius:4px;padding:5px 6px;max-width:100%}
+.pf input[type=checkbox]{width:16px;height:16px;accent-color:var(--b)}
+.pf-reset{font:inherit;font-size:14px;background:none;border:0;padding:0;color:var(--b);text-decoration:underline;cursor:pointer}
+.chip:focus-visible,.pf select:focus-visible,.pf input:focus-visible,.pf-reset:focus-visible,.pl:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.pf-n{margin:20px 0 0;font-size:14px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:30px 18px;margin:14px 0 36px}
+.pl{display:block;color:var(--ink);text-decoration:none;border-radius:10px}.pl[hidden]{display:none}
+.pl:hover{color:var(--ink)}.pl:hover b{color:var(--b)}
+.th{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--code)}
+.th .shot{width:100%;height:100%;object-fit:cover}
+.th .big{width:auto;height:46%;max-width:60%;object-fit:contain}
+.th .mono{padding:0 12%;font-size:25px;line-height:1.08;font-weight:750;letter-spacing:-.02em;text-align:center;color:var(--ink);opacity:.82;overflow-wrap:anywhere}
+.th .mono small{display:block;margin-top:8px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.age{position:absolute;right:8px;bottom:8px;padding:2px 6px;border-radius:4px;background:rgba(18,19,22,.84);color:#fff;font-size:12px;font-weight:600;line-height:1.4}
+.pi{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}.pi.av-on{grid-template-columns:36px minmax(0,1fr)}
+.av{width:36px;height:36px;border-radius:8px;background:var(--paper);border:1px solid var(--hair);object-fit:contain;padding:3px}
+.pi b{display:block;font-size:16px;line-height:1.3;font-weight:650}
+.pi .au{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .ln{display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;color:var(--muted);margin-top:2px}
+.st{white-space:nowrap}.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.st.g{color:var(--g)}.st.y{color:var(--y)}.st.r{color:var(--r)}.st.m{color:var(--muted)}
+.pf-empty{padding:28px 0 36px;font-size:16px}
+.ph{display:flex;gap:18px;align-items:center;margin:0 0 14px}.ph h1{margin:0 0 4px}
+.ph-ic{flex:none;width:72px;height:72px;border-radius:14px;background:var(--paper);border:1px solid var(--hair);object-fit:contain;padding:8px}
+.ph-a{margin:0;color:var(--muted)}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 20px;margin:18px 0;padding:16px 18px;background:var(--paper);border:1px solid var(--hair);border-radius:10px;font-size:15px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.facts .tg a{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border:1px solid var(--hair);border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px}
+.facts .tg a:hover{border-color:var(--b);color:var(--b)}
+@media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin:0 0 10px}.ph-ic{width:56px;height:56px;padding:6px}}
+.dlh{margin:0}.dl{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 22px}.dl .btn{margin:6px 6px 0 0;font-size:15px;padding:8px 14px}
+.dln{margin:-12px 0 22px;font-size:14px;color:var(--muted)}
+.shots{display:grid;gap:18px;margin:8px 0 26px}.shots figure{margin:0}
+.shots img{display:block;width:auto;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--hair)}
+.shots figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.alive{margin:40px 0 26px;padding:18px 20px;background:var(--paper);border:1px solid var(--hair);border-left:4px solid var(--g);border-radius:10px}
+.alive.y{border-left-color:var(--y)}.alive.r{border-left-color:var(--r)}.alive.m{border-left-color:var(--muted)}
+.alive h2{margin:0;font-size:22px}.alive .chk{margin:2px 0 12px;font-size:14px;color:var(--muted)}
+.alive .big{margin:0 0 12px;font-size:19px;font-weight:650}
+.alive dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:0 0 12px;font-size:15px}
+.alive dt{color:var(--muted)}.alive dd{margin:0}
+@media (max-width:560px){.alive dl{grid-template-columns:minmax(0,1fr);gap:0}.alive dd{margin:0 0 8px}}
+.alive .warn{color:var(--r);font-size:15px}.alive .fine{margin:0;font-size:14px;color:var(--muted)}
+.pgrid.mini{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 16px;margin:10px 0 28px}
+@media (max-width:560px){
+.pgrid,.pgrid.mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.th .mono{padding:0 8%;font-size:17px}.th .mono small{margin-top:4px;font-size:11px}
+.age{right:5px;bottom:5px;padding:1px 5px;font-size:11px}
+.pi{margin-top:8px}.pi.av-on{grid-template-columns:28px minmax(0,1fr);gap:8px}.av{width:28px;height:28px;border-radius:6px;padding:2px}
+.pi b{font-size:15px}.pi .au{font-size:13px}.pi .ln{flex-direction:column;font-size:12.5px}}
+"""
+
+CATALOG_JS = """<script>
+(function(){
+var g=document.getElementById('pgrid'),f=document.getElementById('pf');if(!g||!f||!window.URLSearchParams)return;f.hidden=false;
+var tiles=[].slice.call(g.querySelectorAll('.pl')),total=tiles.length,q=document.getElementById('pf-q'),n=document.getElementById('pf-n'),
+empty=document.getElementById('pf-empty'),chips=[].slice.call(f.querySelectorAll('.chip')),$=function(i){return document.getElementById(i)},
+lic=$('pf-lic'),st=$('pf-st'),su=$('pf-su'),ru=$('pf-ru'),rus=$('pf-rus'),sort=$('pf-sort'),
+LIC={free:['free','donate'],base:['free','donate','freemium'],paid:['paid','trial'],trial:['trial']};
+function norm(s){return(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я²³]+/g,' ')}
+function stem(x){var y=x.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ие|ую|юю|ам|ям|ом|ем|а|я|о|е|ы|и|у|ю|ь)$/,'');return y.length>=4?y:x}
+function ok(t,w,on){var d=t.dataset,i;
+if(on.length&&!on.some(function(x){return(' '+d.tasks+' ').indexOf(' '+x+' ')>=0}))return false;
+if(lic.value&&LIC[lic.value].indexOf(d.lic)<0)return false;
+if(st.value&&(st.value==='dead'?(d.st!=='abandoned'&&d.st!=='discontinued'):d.st!==st.value))return false;
+if(su.value&&(su.value==='2027'?(d.su27!=='yes'&&d.su27!=='partial'):(+d.sumax||0)<+su.value))return false;
+if(ru.checked&&d.ru!=='yes')return false;if(rus.checked&&d.rua!=='1')return false;
+for(i=0;i<w.length;i++)if(d.q.indexOf(w[i].length<4?' '+w[i]:w[i])<0)return false;return true}
+function nm(a,b){return a.dataset.name.localeCompare(b.dataset.name,'ru',{sensitivity:'base'})}
+var RANK={free:0,donate:0,freemium:1,trial:2,paid:3};function pr(t){var r=RANK[t.dataset.lic];return r===undefined?9:r}
+var CMP={az:nm,za:function(a,b){return nm(b,a)},fresh:function(a,b){return(b.dataset.rel||'').localeCompare(a.dataset.rel||'')||nm(a,b)},
+price:function(a,b){return pr(a)-pr(b)||nm(a,b)}};
+function apply(){var w=norm(q.value).split(/\\s+/).filter(Boolean).map(stem),on=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.dataset.t}),k=0,p=new URLSearchParams(),s;
+tiles.slice().sort(CMP[sort.value]||nm).forEach(function(t){var v=ok(t,w,on);t.hidden=!v;if(v)k++;g.appendChild(t)});
+n.textContent=k===total?'Плагинов в каталоге: '+total:'Найдено: '+k+' из '+total;empty.hidden=k>0;
+if(q.value.trim())p.set('q',q.value.trim());if(on.length)p.set('t',on.join(','));
+[['lic',lic],['st',st],['su',su]].forEach(function(x){if(x[1].value)p.set(x[0],x[1].value)});
+if(ru.checked)p.set('ru','1');if(rus.checked)p.set('rus','1');if(sort.value!=='az')p.set('sort',sort.value);
+s=p.toString();try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}}
+var u=new URLSearchParams(location.search),ts=(u.get('t')||'').split(',');q.value=u.get('q')||'';
+chips.forEach(function(c){c.setAttribute('aria-pressed',ts.indexOf(c.dataset.t)>=0?'true':'false');
+c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');apply()})});
+[['lic',lic],['st',st],['su',su],['sort',sort]].forEach(function(x){var v=u.get(x[0]);
+if(v&&/^[a-z0-9-]+$/.test(v)&&x[1].querySelector('option[value="'+v+'"]'))x[1].value=v;x[1].addEventListener('change',apply)});
+ru.checked=u.get('ru')==='1';rus.checked=u.get('rus')==='1';[ru,rus].forEach(function(c){c.addEventListener('change',apply)});
+var more=$('pf-more');if(window.matchMedia('(min-width:721px)').matches||['lic','st','su','ru','rus','sort'].some(function(k){return u.get(k)}))more.open=true;
+q.addEventListener('input',apply);
+[].forEach.call(document.querySelectorAll('.pf-reset'),function(b){b.addEventListener('click',function(){q.value='';
+chips.forEach(function(c){c.setAttribute('aria-pressed','false')});lic.value=st.value=su.value='';ru.checked=rus.checked=false;sort.value='az';apply();q.focus()})});
+apply()})();
+</script>"""
+
+
+def plugin_search_blob(p):
+    L, m = p['plugin'], p['meta']
+    parts = [L['name'], p['slug'], L['author'], L['summary'], L['lic_label'], L['st_label'], L['os'], m.get('description', '')]
+    parts += [TASKS[t] for t in L['tasks']] + m['keywords']
+    # только слова через пробел: так короткий запрос («ии», «3d») ищется с начала слова, а не внутри «линии»
+    return ' ' + re.sub(r'[^0-9a-zа-я²³]+', ' ', ' '.join(parts).lower().replace('ё', 'е')).strip() + ' '
+
+
+def _sized(path):
+    size = _img_size(STATIC / path.lstrip('/'))
+    return f' width="{size[0]}" height="{size[1]}"' if size else ''
+
+
+def plugin_tile(p):
+    """Плитка как у YouTube: превью — скриншот работы (или крупная иконка), плашка в углу — сколько прошло с выпуска,
+    «аватар канала» — иконка плагина, под названием — автор, лицензия и статус живости."""
+    L = p['plugin']
+    data = {'name': L['name'], 'tasks': ' '.join(L['tasks']), 'lic': L['lic'], 'st': L['st'], 'sumax': L['su_max'] or '',
+            'su27': L['su27'], 'ru': L['ru_ui'], 'rua': '1' if L['ru_author'] else '',
+            'rel': L['rel'].isoformat() if L['rel'] else '', 'q': plugin_search_blob(p)}
+    attrs = ' '.join(f'data-{k}="{esc(v)}"' for k, v in data.items())
+    if L['shots']:
+        shot = L['shots'][0][0]
+        th = f'<img class="shot" src="{esc(shot)}" alt=""{_sized(shot)} loading="lazy" decoding="async">'
+    elif L['icon']:
+        th = f'<img class="big" src="{esc(L["icon"])}" alt=""{_sized(L["icon"])} loading="lazy" decoding="async">'
+    else:  # значка с ясными правами пока нет: название крупно и главная задача — тоже «обложка»
+        task = f'<small>{esc(TASKS[L["tasks"][0]])}</small>' if L['tasks'] else ''
+        th = f'<span class="mono" aria-hidden="true">{esc(L["name"])}{task}</span>'
+    age = ''
+    if L['months'] is not None:
+        tip = f'Последний выпуск: {fmt_partial(L["rel"], L["rel_prec"])}; проверено {ru_date(L["checked"])}'
+        age = f'<span class="age" title="{esc(tip)}">{esc(age_text(L["months"], True))}</span>'
+    av = (f'<img class="av" src="{esc(L["icon"])}" alt="" loading="lazy" decoding="async">'
+          if L['shots'] and L['icon'] else '')
+    return (f'<a class="pl" href="{p["url"]}" {attrs}><span class="th">{th}{age}</span>'
+            f'<span class="pi{" av-on" if av else ""}">{av}<span><b>{esc(L["name"])}</b>'
+            f'<span class="au">{esc(L["author"])}</span><span class="ln"><span>{esc(L["lic_label"])}</span>'
+            f'<span class="st {L["st_color"]}">{esc(L["st_label"])}</span></span></span></span></a>')
+
+
+def plugins_of(pages, section):
+    return sorted([p for p in pages.values() if p['kind'] == 'plugin' and p['section'] == section],
+                  key=lambda p: p['plugin']['name'].casefold())
+
+
+def render_catalog(p, pages):
+    """Хаб раздела с плагинами — каталог: поиск, фильтры и сортировка на клиенте (без внешних сервисов).
+    Без JavaScript видна вся сетка по алфавиту; состояние фильтров живёт в адресе (?t=mebel&lic=free)."""
+    m, sec = p['meta'], p['section']
+    plugs = plugins_of(pages, sec)
+    arts = articles_of(pages, sec)
+    crumbs = [('Главная', '/'), (hub_name(pages, sec), p['url'])]
+    counts = {t: sum(1 for x in plugs if t in x['plugin']['tasks']) for t in TASKS}
+    chips = ''.join(f'<button type="button" class="chip" data-t="{t}" aria-pressed="false">{esc(lbl)} <span>{counts[t]}</span></button>'
+                    for t, lbl in TASKS.items() if counts[t])
+    lead = esc((m.get('lead') or '').replace('{n}', str(len(plugs))))
+    filters = f"""<div class="pf" id="pf" hidden>
+<label class="vh" for="pf-q">Поиск по каталогу</label>
+<input class="pf-q" id="pf-q" type="search" autocomplete="off" placeholder="Название, автор или задача: раскрой, крыша, скругление">
+<div class="pf-tasks" role="group" aria-label="Задачи">{chips}</div>
+<details class="pf-more" id="pf-more"><summary>Лицензия, живость, версия SketchUp, порядок</summary>
+<div class="pf-row">
+<label>Лицензия <select id="pf-lic"><option value="">любая</option><option value="free">бесплатные</option><option value="base">есть бесплатная версия</option><option value="trial">с пробным периодом</option><option value="paid">платные</option></select></label>
+<label>Живость <select id="pf-st"><option value="">любая</option><option value="alive">живые</option><option value="stale">обновлялись давно</option><option value="dead">заброшенные</option></select></label>
+<label>SketchUp <select id="pf-su"><option value="">любой</option><option value="2027">работает в 2027</option><option value="2026">2026 и новее</option><option value="2025">2025 и новее</option></select></label>
+<label><input type="checkbox" id="pf-ru"> русский интерфейс</label>
+<label><input type="checkbox" id="pf-rus"> русскоязычные авторы</label>
+<label>Порядок <select id="pf-sort"><option value="az">А–Я</option><option value="za">Я–А</option><option value="fresh">недавно обновлённые</option><option value="price">сначала бесплатные</option></select></label>
+<button type="button" class="pf-reset">Сбросить</button>
+</div></details></div>"""
+    checked = max([x['plugin']['checked'] for x in plugs], default=p['updated'])
+    body = (f'{crumbs_html(crumbs)}<h1>{esc(m.get("h1") or m["title"])}</h1>'
+            + (f'<p class="lead">{lead}</p>' if lead else '')
+            + filters
+            + f'<p class="pf-n" id="pf-n" aria-live="polite">Плагинов в каталоге: {len(plugs)}. Последняя проверка — {ru_date(checked)}</p>'
+            + f'<div class="pgrid" id="pgrid">{"".join(plugin_tile(x) for x in plugs)}</div>'
+            + '<div class="pf-empty" id="pf-empty" hidden><p>Ничего не нашлось. Уберите часть фильтров или поищите '
+              'по-английски: многие плагины так и называются.</p><button type="button" class="pf-reset">Сбросить фильтры</button></div>'
+            + (f'<h2>Статьи о плагинах</h2><div class="cards">{"".join(card(a) for a in arts)}</div>' if arts else '')
+            + f'<article class="content">{p["html"]}</article>' + CATALOG_JS)
+    jsonld = [ld_crumbs(crumbs), {
+        '@context': 'https://schema.org', '@type': 'CollectionPage', 'name': m.get('h1') or m['title'],
+        'description': m.get('description', ''), 'url': BASE + p['url'], 'inLanguage': 'ru',
+        'hasPart': [{'@type': 'SoftwareApplication', 'name': x['plugin']['name'], 'url': BASE + x['url']} for x in plugs]
+        + [{'@type': 'Article', 'headline': a['meta'].get('h1') or a['meta']['title'], 'url': BASE + a['url']} for a in arts]}]
+    return page_html(pages, title=m['title'], description=m.get('description', ''), url=p['url'], body=body,
+                     jsonld=jsonld, active=sec, extra_css=PLUGIN_CSS)
+
+
+RU_UI = {'yes': 'есть', 'partial': 'частично', 'no': 'нет', 'unknown': 'не проверяли'}
+
+
+def alive_html(L):
+    """Блок внизу карточки: насколько жив плагин на дату проверки."""
+    rows = []
+    when = fmt_partial(L['rel'], L['rel_prec'])
+    if L['version'] or when:
+        v = ' '.join(x for x in [L['version'] and f'версия {L["version"]}', when and f'от {when}' if L['rel_prec'] == 'd'
+                                 else when and f'({when})'] if x)
+        if L['months'] is not None:
+            v += f', к дню проверки прошло {age_text(L["months"]).replace(" назад", "")}' if L['months'] >= 1 else ', вышла в этом месяце'
+        rows.append(('Последний выпуск', esc(v)))
+    note27 = f'. {esc(L["su27_note"])}' if L['su27_note'] else ''
+    rows.append(('SketchUp 2027', esc(SU2027[L['su27']]) + note27))
+    if L['su_min'] or L['su_max']:
+        rows.append(('Версии SketchUp', esc(f'{L["su_min"] or "?"}–{L["su_max"] or "?"} (по данным автора)')))
+    if L['activity']:
+        rows.append(('Автор', esc(L['activity'])))
+    if L['st_note']:
+        rows.append(('Наш комментарий', esc(L['st_note'])))
+    warn = ('<p class="warn">Проверке больше четырёх месяцев, данные могли устареть.</p>' if L['old_check'] else '')
+    return (f'<section class="alive {L["st_color"]}" id="zhivost" aria-labelledby="zhivost-h">'
+            f'<h2 id="zhivost-h">Насколько жив плагин</h2><p class="chk">Проверено {ru_date(L["checked"])}</p>'
+            f'<p class="big"><span class="st {L["st_color"]}">{esc(L["st_label"])}</span></p>'
+            f'<dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl>{warn}'
+            f'<p class="fine">Статус ставим по дате последнего выпуска на день проверки: до года — «живой», от года до трёх '
+            f'лет — «обновлялся давно», дольше — «заброшен». Если автор чинит плагин через общую библиотеку (так делает '
+            f'Fredo6 с LibFredo6), считаем по ней и пишем об этом выше. Старый плагин бывает, что исправно работает, а '
+            f'свежий ломается в новой версии SketchUp, поэтому про 2027 пишем отдельно. Видите данные новее — напишите в '
+            f'<a href="{CFG["vk"]}" rel="noopener">группе ВКонтакте</a>, поправим.</p></section>')
+
+
+def render_plugin(p, pages):
+    m, L, sec = p['meta'], p['plugin'], p['section']
+    h1 = m.get('h1') or L['name']
+    crumbs = [('Главная', '/'), (hub_name(pages, sec), f'/{sec}/'), (L['name'], p['url'])]
+    icon = (f'<img class="ph-ic" src="{esc(L["icon"])}" alt="Значок плагина {esc(L["name"])}" width="72" height="72">'
+            if L['icon'] else '')
+    where = {'RU': 'Россия', 'KZ': 'Казахстан', 'BY': 'Беларусь', 'UA': 'Украина', 'UZ': 'Узбекистан'}
+    author = esc(L['author']) + (f' · {where.get(L["country"], "русскоязычный автор")}' if L['ru_author'] else '')
+    head = f'<div class="ph">{icon}<div><h1>{esc(h1)}</h1><p class="ph-a">{author}</p></div></div>'
+    facts = []
+    if L['summary']:
+        facts.append(('Что делает', esc(L['summary'])))
+    facts.append(('Лицензия', esc(L['lic_label']) + (f' ({esc(L["lic_note"])})' if L['lic_note'] else '')))
+    if L['price']:
+        facts.append(('Цена', esc(L['price']) + f' <small>(на {L["checked"].strftime("%d.%m.%Y")})</small>'))
+    if L['version']:
+        when = fmt_partial(L['rel'], L['rel_prec'])
+        facts.append(('Версия', esc(L['version'] + (f', {when}' if when else ''))))
+    su = f'{L["su_min"] or "?"}–{L["su_max"] or "?"}' if (L['su_min'] or L['su_max']) else 'не указано'
+    facts.append(('SketchUp', esc(f'{su}; в 2027: {SU2027[L["su27"]]}')))
+    if L['os']:
+        facts.append(('Система', esc(L['os'])))
+    facts.append(('Русский интерфейс', RU_UI.get(L['ru_ui'], 'не проверяли')))
+    if L['requires']:
+        facts.append(('Нужно ещё', esc(L['requires'])))
+    if L['tasks']:
+        facts.append(('Задачи', '<span class="tg">' + ''.join(
+            f'<a href="/{sec}/?t={t}">{esc(TASKS[t])}</a>' for t in L['tasks']) + '</span>'))
+    facts.append(('Живость', f'<a href="#zhivost" class="st {L["st_color"]}">{esc(L["st_label"])}</a>'
+                             f' <small>(проверено {L["checked"].strftime("%d.%m.%Y")})</small>'))
+    facts_html = '<dl class="facts">' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts) + '</dl>'
+    dl = ''
+    if L['links']:
+        dl = ('<p class="dlh"><b>Где скачать официально:</b></p><div class="dl">' + ''.join(
+            f'<a class="btn" href="{esc(u)}" rel="noopener" target="_blank">{esc(lbl)}</a>' for lbl, u in L['links']) + '</div>')
+        if any(lbl == 'Extension Warehouse' for lbl, _ in L['links']):
+            dl += f'<p class="dln">{EW_NOTE}</p>'
+    shots = ''
+    if L['shots']:
+        shots = '<div class="shots">' + ''.join(
+            f'<figure><img src="{esc(s)}" alt="{esc(c or L["name"])}"{_sized(s)} loading="lazy" decoding="async">'
+            f'<figcaption>{esc(c)}{". " if c else ""}Источник: {esc(cr)}</figcaption></figure>' for s, c, cr in L['shots']) + '</div>'
+    icon_credit = (f'<p class="sources">Значок плагина: {esc(L["icon_credit"])}</p>' if L['icon'] and L['icon_credit'] else '')
+    # похожие: общие задачи, сначала живые
+    sim = [x for x in plugins_of(pages, sec) if x is not p and set(x['plugin']['tasks']) & set(L['tasks'])]
+    sim.sort(key=lambda x: (-len(set(x['plugin']['tasks']) & set(L['tasks'])), x['plugin']['st'] != 'alive', x['plugin']['name'].casefold()))
+    sim_html = (f'<h2>Похожие плагины</h2><div class="pgrid mini">{"".join(plugin_tile(x) for x in sim[:4])}</div>' if sim else '')
+    toc = ''
+    if len(p['toc']) >= 3:
+        toc = '<div class="box"><div class="t">Содержание</div><ol>' + ''.join(
+            f'<li><a href="#{i}">{esc(n)}</a></li>' for i, n in p['toc']) + '<li><a href="#zhivost">Насколько жив плагин</a></li></ol></div>'
+    arts = [a for a in articles_of(pages, sec)][:4]
+    side = toc + ('<div class="box"><div class="t">Статьи о плагинах</div><ul>' + ''.join(
+        f'<li><a href="{a["url"]}">{esc(a["meta"].get("h1") or a["meta"]["title"])}</a></li>' for a in arts) + '</ul></div>' if arts else '')
+    side += f'<div class="box"><div class="t">Весь каталог</div><p style="margin:0"><a href="/{sec}/">Все плагины с поиском и фильтрами</a></p></div>'
+    sources = ''
+    if m['sources']:
+        sources = '<div class="sources"><b>Источники:</b> ' + ', '.join(
+            f'<a href="{esc(s)}" rel="noopener" target="_blank">{esc(re.sub(r"^https?://", "", s).rstrip("/"))}</a>'
+            for s in m['sources']) + '</div>'
+    video_html = video_block(m, warnings, p['src'])
+    body = (f'{crumbs_html(crumbs)}<div class="layout"><article class="content">{head}{facts_html}{dl}{video_html}{shots}'
+            f'{p["html"]}{alive_html(L)}{sim_html}{sources}{icon_credit}</article><aside class="side">{side}</aside></div>')
+    app = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': L['name'],
+           'applicationCategory': 'DesignApplication', 'applicationSubCategory': 'Плагин для SketchUp',
+           'operatingSystem': L['os'] or 'Windows, macOS', 'url': BASE + p['url'], 'inLanguage': 'ru',
+           'description': m.get('description', ''), 'dateModified': L['checked'].isoformat()}
+    if L['version']:
+        app['softwareVersion'] = L['version']
+    if L['author']:
+        app['author'] = {'@type': 'Organization', 'name': L['author']}
+    if L['icon']:
+        app['image'] = BASE + L['icon']
+    if L['lic'] in ('free', 'donate'):
+        app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}
+    cover = m.get('cover', '')
+    image = L['shots'][0][0] if L['shots'] else (cover if cover and (STATIC / cover.lstrip('/')).exists() else None)
+    return page_html(pages, title=m.get('title') or f'{L["name"]} — плагин для SketchUp', description=m.get('description', ''),
+                     url=p['url'], body=body, jsonld=[ld_crumbs(crumbs), app], active=sec, og_type='article',
+                     robots='noindex, follow' if L['thin'] else None, image=image, extra_css=PLUGIN_CSS)
+
+
 def render_404(pages):
     body = ('<h1>Страница не найдена</h1><p class="lead">Возможно, её перенесли. Загляните в разделы:</p>'
             '<div class="cards">' + ''.join(card(pages[f"/{s['slug']}/"]) for s in CFG['sections']
@@ -631,8 +1110,11 @@ def sitemap(pages, home_updated):
     rows = [(BASE + '/', home_updated)]
     for p in sorted(pages.values(), key=lambda p: p['url']):
         upd = p['updated']
+        if p['kind'] == 'plugin' and p['plugin']['thin']:
+            continue  # недописанная карточка закрыта noindex — в sitemap не нужна
         if p['kind'] == 'hub':
-            upd = max([upd] + [a['updated'] for a in articles_of(pages, p['section'])])
+            upd = max([upd] + [a['updated'] for a in pages.values()
+                               if a['kind'] in ('article', 'plugin') and a['section'] == p['section']])
         rows.append((BASE + p['url'], upd))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'<url><loc>{esc(u)}</loc><lastmod>{d.isoformat()}</lastmod></url>' for u, d in rows]
@@ -650,8 +1132,25 @@ def rss(pages):
             f'<link>{BASE}/</link><description>{esc(CFG["tagline"])}</description><language>ru</language>{items}</channel></rss>\n')
 
 
+PORTABLE = '--portable' in sys.argv  # превью из папки без сервера (file://): ссылки /a/b/ -> ../a/b/index.html
+
+
+def _portable(path, text):
+    up = '../' * (len(path.relative_to(OUT).parts) - 1) or './'
+
+    def fix(m):
+        url, frag = (m.group(2).split('#', 1) + [''])[:2]
+        url, query = (url.split('?', 1) + [''])[:2]
+        if url.endswith('/'):
+            url += 'index.html'
+        return f'{m.group(1)}="{up}{url.lstrip("/")}' + (f'?{query}' if query else '') + (f'#{frag}' if frag else '') + '"'
+    return re.sub(r'\b(href|src)="(/(?!/)[^"]*)"', fix, text)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if PORTABLE and path.suffix == '.html':
+        text = _portable(path, text)
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
@@ -669,7 +1168,9 @@ def main():
     if key:
         write(OUT / f'{key}.txt', key)
     for p in pages.values():
-        fn = {'article': render_article, 'hub': render_hub, 'page': render_page}[p['kind']]
+        fn = {'article': render_article, 'hub': render_hub, 'page': render_page, 'plugin': render_plugin}[p['kind']]
+        if p['kind'] == 'hub' and plugins_of(pages, p['section']):
+            fn = render_catalog
         write(OUT / p['url'].strip('/') / 'index.html', fn(p, pages))
     home_updated = max([p['updated'] for p in pages.values()] + [parse_date(home_meta.get('updated', ''))])
     write(OUT / 'index.html', render_home(pages, home_meta, home_body))
@@ -683,8 +1184,9 @@ def main():
     kinds = {}
     for p in pages.values():
         kinds[p['kind']] = kinds.get(p['kind'], 0) + 1
-    print(f"страниц: {len(pages) + 1} (статей {kinds.get('article', 0)}, разделов {kinds.get('hub', 0)}, "
-          f"страниц {kinds.get('page', 0)}, главная 1){' + черновики' if DRAFTS else ''} -> {OUT}")
+    print(f"страниц: {len(pages) + 1} (статей {kinds.get('article', 0)}, плагинов {kinds.get('plugin', 0)}, "
+          f"разделов {kinds.get('hub', 0)}, страниц {kinds.get('page', 0)}, главная 1)"
+          f"{' + черновики' if DRAFTS else ''} -> {OUT}")
     live = [p['liveliness'] for p in pages.values() if 'liveliness' in p]
     if live:
         print(f'живость текстов: средняя {sum(live) / len(live):.0f}/100, ниже 70 — {sum(1 for x in live if x < 70)} из {len(live)}')

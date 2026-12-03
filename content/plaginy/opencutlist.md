@@ -2,11 +2,39 @@
 title: OpenCutList для SketchUp: раскрой ЛДСП бесплатно
 description: OpenCutList — бесплатный плагин для SketchUp на русском: список деталей, раскрой ЛДСП, кромка, смета, этикетки. Где скачать и как раскроить тумбу.
 h1: OpenCutList: бесплатный раскрой и спецификации в SketchUp
-updated: 2026-11-28
-keywords: opencutlist, opencutlist скачать, open cut list для sketchup скачать бесплатно на русском, скетчап раскрой лдсп, плагин для sketchup раскрой
+keywords: opencutlist, опенкатлист, опен кат лист, opencutlist скачать, open cut list для sketchup скачать бесплатно на русском, скетчап раскрой лдсп, плагин для sketchup раскрой
 related: plaginy/kak-ustanovit-plagin, obuchenie/gruppy-i-komponenty, chertezhi/chto-takoe-layout
 sources: https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension, https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension/blob/master/CHANGELOG.md, https://extensions.sketchup.com/extension/00f0bf69-7a42-4295-9e1c-226080814e3e/opencutlist, https://docs.opencutlist.org/getting-started/installing, https://docs.opencutlist.org/getting-started/components, https://docs.opencutlist.org/getting-started/installing/preferences, https://docs.opencutlist.org/features/parts/parts-list/cutting-diagrams, https://docs.opencutlist.org/features/parts/parts-list/edit-part, https://docs.opencutlist.org/support/frequently-asked-questions, https://docs.opencutlist.org/features/smart-build-tool
 cover: /covers/plaginy-opencutlist.png
+kind: plugin
+name: OpenCutList
+author: L'Air du Bois (Франция)
+country: FR
+summary: Список деталей, раскрой листов и погонажа, кромка, смета и этикетки по модели SketchUp
+tasks: mebel, interer, import-eksport
+license: free
+license_note: GNU GPLv3, открытый код
+price: бесплатно, разработку поддерживают донатами
+version: 7.1.0
+released: 2025-12-10
+su_min: 2017
+su_max: 2026
+su2027: unknown
+su2027_note: Официального заявления нет. В задачах на GitHub жалоб на 2027 нет (на 03.12.2026), вычислительные библиотеки плагина подключаются как обычные DLL, и смена Ruby на 3.4 их напрямую не задевает
+os: Windows, macOS
+ru_ui: yes
+author_activity: Тестовые сборки версии 8.0 выходят почти каждый день, последняя запись в списке изменений — 02.12.2026; автор Boris Beaulant отвечает пользователям на форуме SketchUp (13.11.2026)
+checked: 2026-12-03
+link_site: https://www.lairdubois.fr/opencutlist
+link_ew: https://extensions.sketchup.com/extension/00f0bf69-7a42-4295-9e1c-226080814e3e/opencutlist
+link_github: https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension
+link_docs: https://docs.opencutlist.org/
+check_github: lairdubois/lairdubois-opencutlist-sketchup-extension
+icon: /img/plaginy/opencutlist/icon.svg
+icon_credit: © L'Air du Bois, файл src/ladb_opencutlist/img/icon.svg из репозитория OpenCutList, лицензия GNU GPLv3
+shot1: /img/plaginy/opencutlist/raskroy.jpg | Карта раскроя листа 2800×2070 рядом с моделью спальни. Интерфейс на английском, в русском окно называется «Карта раскроя» | © L'Air du Bois, docs/img из репозитория OpenCutList, GNU GPLv3
+shot2: /img/plaginy/opencutlist/detali.jpg | Список деталей скамьи: материалы, толщины, черновые и чистовые размеры | © L'Air du Bois, docs/img из репозитория OpenCutList, GNU GPLv3
+updated: 2026-12-03
 ---
 **OpenCutList** — бесплатный плагин для SketchUp, который по вашей модели составляет список деталей и раскладывает их по листам ЛДСП, МДФ или фанеры, а погонаж раскраивает по длине. Заодно он считает кромку, стоимость и вес, печатает этикетки на детали и выгружает файлы для цеха. Код открыт (лицензия GNU GPLv3), делает плагин французское сообщество деревообработчиков L'Air du Bois. Интерфейс переведён на русский. Нужен настольный SketchUp 2017 или новее на Windows или macOS: в веб-версии и на iPad плагина нет. Скачивать его стоит только из Extension Warehouse или с GitHub разработчика.
 
