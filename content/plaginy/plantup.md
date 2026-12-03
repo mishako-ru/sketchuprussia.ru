@@ -28,6 +28,11 @@ link_site: https://shkolasketchup.ru/components/
 link_vk: https://vk.com/shkolasketchup
 link_youtube: https://www.youtube.com/@shkolasketchup
 updated: 2026-12-03
+shot1: /img/plaginy/plantup/1.webp | Цветник из кустарников и деревьев PlantUp — вид в SketchUp | © Школа SketchUp, страница PlantUp на shkolasketchup.ru | https://shkolasketchup.ru/components/
+shot2: /img/plaginy/plantup/2.webp | Иллюстрированная ведомость растений: высота, русские и латинские названия | © Школа SketchUp, страница PlantUp на shkolasketchup.ru | https://shkolasketchup.ru/components/
+shot3: /img/plaginy/plantup/3.webp | Календарь цветения из отчёта PlantUp: месяцы цветения по растениям | © Школа SketchUp, страница PlantUp на shkolasketchup.ru | https://shkolasketchup.ru/components/
+shot4: /img/plaginy/plantup/4.webp | Локальная библиотека: своя папка растений с превью компонентов | © Школа SketchUp, страница PlantUp на shkolasketchup.ru | https://shkolasketchup.ru/components/
+vid1: 3NrDvDZ2MsA | PlantUp - плагин для SketchUp для демонстрации сада по сезонам. #ландшафтныйдизайн #sketchup | Школа SketchUp | https://www.youtube.com/@shkolasketchup
 ---
 **PlantUp** — плагин для ландшафтных дизайнеров от Школы SketchUp. Он расставляет растения в модели и переключает их по сезонам: весна, цветение, осень, зима. Из той же расстановки строится дендроплан с кругами крон, а ведомость растений выгружается в Excel.
 

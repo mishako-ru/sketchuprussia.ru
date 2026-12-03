@@ -27,6 +27,8 @@ checked: 2026-12-03
 link_github: https://github.com/B-A-community/pathcopy-advanced
 check_github: B-A-community/pathcopy-advanced
 updated: 2026-12-03
+icon: /img/plaginy/ba-pathcopy-advanced/icon.svg
+icon_credit: © B&A community (автор maksarsanjeev), репозиторий на GitHub
 ---
 **PathCopy Advanced** копирует группы и компоненты вдоль пути: цепочки рёбер, дуги, окружности или контура грани. Сваривать рёбра через Weld не нужно, плагин сам идёт по соседним рёбрам до первой развилки. Его написали с нуля на замену старому PathCopy от Smustard, который не обновлялся с 2014 года.
 

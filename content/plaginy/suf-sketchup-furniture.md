@@ -28,6 +28,12 @@ link_vk: https://vk.com/sketchupfurniture
 link_tg: https://t.me/su_furniture
 link_youtube: https://www.youtube.com/@SUF-pro
 updated: 2026-12-03
+shot1: /img/plaginy/suf-sketchup-furniture/1.webp | Угловая кухня в SUF и список деталей с размерами на вкладке «Списки» | © SUF, обложка ролика на YouTube-канале SketchUp-designed furniture PRO | https://www.youtube.com/watch?v=k5Wm26J5z_k
+shot2: /img/plaginy/suf-sketchup-furniture/2.webp | Кухня с островом: размеры фасадов, метки и панель сцен SUF в русском SketchUp | © SUF, обложка ролика на YouTube-канале SketchUp-designed furniture PRO | https://www.youtube.com/watch?v=h7SrhLf9zcY
+shot3: /img/plaginy/suf-sketchup-furniture/3.webp | Вид сверху: верхние модули из библиотеки SUF ставятся на план кухни | © SUF, обложка ролика на YouTube-канале SketchUp-designed furniture PRO | https://www.youtube.com/watch?v=Nft1LmD62BQ
+shot4: /img/plaginy/suf-sketchup-furniture/4.webp | Атрибуты панели в SUF: размеры, кромка, паз и материал | © SUF, обложка ролика на YouTube-канале SketchUp-designed furniture PRO | https://www.youtube.com/watch?v=dWOw2oDieo8
+vid1: WMjWYmz1fbw | Быстрое проектирование кухни и расчет стоимости в SketchUp | SketchUp-designed furniture PRO | https://www.youtube.com/@SUF-pro
+vid2: jNIGa_sHkas | Часть 1. Проектирование кухни | SketchUp-designed furniture PRO | https://www.youtube.com/@SUF-pro
 ---
 **SUF** (SketchUp Furniture) — система проектирования корпусной мебели из Екатеринбурга, на рынке она с 2014 года. Основа — библиотека динамических компонентов: кухонные модули, ящики Blum Metabox, Tandembox и Legrabox, подъёмники Aventos. Поверх неё работают расширенный редактор параметров и групповая замена фасадов, ручек и материалов.
 

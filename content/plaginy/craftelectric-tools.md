@@ -31,6 +31,12 @@ link_docs: https://craftelectric.tools/ru/docs
 link_tg: https://t.me/craftelectric_tools
 link_youtube: https://www.youtube.com/@Craftelectric
 updated: 2026-12-03
+shot1: /img/plaginy/craftelectric-tools/1.webp | Квартира с кабельными трассами, раскрашенными по электрическим группам | © Craftelectric, главная страница craftelectric.tools | https://craftelectric.tools/ru
+shot2: /img/plaginy/craftelectric-tools/2.webp | Назначение кабельных линий: марка кабеля, гофра и штроба | © Craftelectric, главная страница craftelectric.tools | https://craftelectric.tools/ru
+shot3: /img/plaginy/craftelectric-tools/3.webp | Таблица подсчёта рамок, розеток и выключателей с производителем и цветом | © Craftelectric, главная страница craftelectric.tools | https://craftelectric.tools/ru
+shot4: /img/plaginy/craftelectric-tools/4.webp | Комната в 3D: трассы и запасы кабеля в коробках и розетках | © Craftelectric, главная страница craftelectric.tools | https://craftelectric.tools/ru
+vid1: fuOjlEj4MbU | Craftelectric Tools плагин для электрики в SketchUp | Craftelectric | https://www.youtube.com/@Craftelectric
+vid2: A1HxpHxrvv4 | Считаем кабель, гофру и штробы в SketchUp — обновление плагина для электриков | Craftelectric | https://www.youtube.com/@Craftelectric
 ---
 **Craftelectric Tools** — платный плагин для тех, кто рисует электрику квартиры прямо в модели SketchUp. Розетки, выключатели и светильники встают со своими высотами и группами, кабелю назначается марка, а запасы кабеля на коробки плагин добавляет сам. На выходе кабельный журнал и подсчёт оборудования, которые можно положить в смету электромонтажа.
 

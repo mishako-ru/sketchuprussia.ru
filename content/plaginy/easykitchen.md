@@ -30,6 +30,12 @@ link_vk: https://vk.com/redkitpro
 link_tg: https://t.me/redkiteasykitchen
 link_youtube: https://www.youtube.com/c/redkitpro
 updated: 2026-12-03
+shot1: /img/plaginy/easykitchen/1.webp | Кухня с островом, собранная из модулей EasyKitchen | © RedKit, главная страница redkit.pro | https://redkit.pro/
+shot2: /img/plaginy/easykitchen/2.webp | Карта раскроя листа ЛДСП 16 мм: детали, обрезки, КИМ и длина реза | © RedKit, главная страница redkit.pro | https://redkit.pro/
+shot3: /img/plaginy/easykitchen/3.webp | Библиотека EasyKitchen: нижние шкафы, в том числе угловые | © RedKit, главная страница redkit.pro | https://redkit.pro/
+shot4: /img/plaginy/easykitchen/4.webp | Инструмент замены: выдвижные ящики Blum в библиотеке компонентов | © RedKit, главная страница redkit.pro | https://redkit.pro/
+vid1: kBSAglftevM | EasyKitchen 6: присадка, нестинг, документация на производство, всё в одном плагине для SketchUp! | EasyKitchen PRO | https://www.youtube.com/@redkitpro
+vid2: 4D_Wo0CL5Vo | Обзор EasyKitchen 5 / EasyKitchen 5 Review | EasyKitchen PRO | https://www.youtube.com/@redkitpro
 ---
 **EasyKitchen** — надстройка для тех, кто проектирует кухни и корпусную мебель в SketchUp, а потом отдаёт заказ в цех. Внутри библиотека параметрических модулей, фасадов и фурнитуры (Hettich, Blum и других), деталировка, смета и раскрой. Делает плагин команда RedKit из Алматы. С августа 2026 года в нём есть ИИ-функция Talk to Design: проект правят голосом или текстом.
 

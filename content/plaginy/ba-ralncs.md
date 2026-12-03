@@ -26,6 +26,8 @@ checked: 2026-12-03
 link_github: https://github.com/B-A-community/ralncs
 check_github: B-A-community/ralncs
 updated: 2026-12-03
+icon: /img/plaginy/ba-ralncs/icon.svg
+icon_credit: © B&A community, репозиторий на GitHub
 ---
 **RALNCS** — плагин для тех, кто передаёт цвета из модели маляру или поставщику фасадов. В нём два инструмента. Первый — веер RAL Classic на 216 цветов и NCS 1950 на 1 950 цветов. Второй анализирует материалы модели, для каждого находит ближайшие RAL и NCS и собирает таблицу для технического задания.
 

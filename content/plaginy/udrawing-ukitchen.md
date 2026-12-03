@@ -27,6 +27,12 @@ link_vk: https://vk.com/udrawing
 link_tg: https://t.me/udrawing
 link_youtube: https://www.youtube.com/@udrawing
 updated: 2026-12-03
+shot1: /img/plaginy/udrawing-ukitchen/1.webp | Угловая кухня с радиусными фасадами — пример из галереи uDrawing | © uDrawing, галерея на udrawing.ru | https://www.udrawing.ru/gallery
+shot2: /img/plaginy/udrawing-ukitchen/2.webp | Выдвижной ящик Blum Antaro и окно «Параметры компонента» uDrawing | © uDrawing, обложка ролика на YouTube-канале uDrawing | https://www.youtube.com/watch?v=r5ufUKaMaj8
+shot3: /img/plaginy/udrawing-ukitchen/3.webp | Кухня с пеналами и встроенной техникой из модулей uDrawing | © uDrawing, обложка ролика на YouTube-канале uDrawing | https://www.youtube.com/watch?v=Pw9n7YQ_q-0
+shot4: /img/plaginy/udrawing-ukitchen/4.webp | Нижний модуль uKitchen с ящиками и открытыми дверцами | © uDrawing, страница «Компоненты» на udrawing.ru | https://www.udrawing.ru/components
+vid1: wKn1d_4rHMA | Проектирование в программе SketchUp при помощи библиотеки uKitchen | uDrawing | https://www.youtube.com/@udrawing
+vid2: P1ZvRgBpYyA | Кухонный проект спроектированный в программе SketchUp при помощи динамических компонентов библиотеки | uDrawing | https://www.youtube.com/@udrawing
 ---
 **uKitchen** — библиотека динамических компонентов для кухонь и корпусной мебели от команды uDrawing, а к ней плагин раскроя и отчётов. Модули собираются как конструктор: меняются размеры корпуса, внутреннее наполнение, фасады и сторона открывания. Платите один раз, и лицензия остаётся с вами без подписки.
 

@@ -28,6 +28,12 @@ link_site: https://luchrender.ru/sketchup
 link_tg: https://t.me/luchrender
 link_youtube: https://www.youtube.com/@LuchRender
 updated: 2026-12-03
+shot1: /img/plaginy/luch-render/1.webp | Окно Luch Render в русском SketchUp 2026: формат, окружение, кнопка «Рендер» | © Luch Render, страница плагина для SketchUp на luchrender.ru | https://luchrender.ru/sketchup
+shot2: /img/plaginy/luch-render/2.webp | Исходная модель одноэтажного дома перед рендером | © Luch Render, блок «до/после» на главной luchrender.ru | https://luchrender.ru/
+shot3: /img/plaginy/luch-render/3.webp | Тот же дом после нейросетевого рендера: зимний вечер | © Luch Render, блок «до/после» на главной luchrender.ru | https://luchrender.ru/
+shot4: /img/plaginy/luch-render/4.webp | Панель Luch Render: запуск, кадрирование, ориентация, соотношение сторон, ключ | © Luch Render, страница плагина для SketchUp на luchrender.ru | https://luchrender.ru/sketchup
+vid1: yaC0MD24UjM | Установка плагина Luch Render для SketchUp и первый тестовый рендер | Luch Render | https://www.youtube.com/@LuchRender
+vid2: _JWCmD7O8-A | Luch Render - Обзор интерфейса и возможностей программы для 3D визуализации с помощью ИИ | Luch Render | https://www.youtube.com/@LuchRender
 ---
 **Luch Render** — облачный ИИ-рендер, который запускается прямо из SketchUp. Вы выбираете вид, жмёте кнопку рендера и через 30–120 секунд получаете фотореалистичную картинку. Считает её не ваш компьютер, а серверы сервиса: вид модели уходит туда, там же хранятся исходники и результаты. Похожие плагины у Luch Render есть для Revit, Renga и Archicad.
 

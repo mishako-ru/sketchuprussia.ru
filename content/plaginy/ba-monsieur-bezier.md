@@ -27,6 +27,8 @@ checked: 2026-12-03
 link_github: https://github.com/B-A-community/monsieur-bezier
 check_github: B-A-community/monsieur-bezier
 updated: 2026-12-03
+icon: /img/plaginy/ba-monsieur-bezier/icon.svg
+icon_credit: © B&A community, репозиторий на GitHub
 ---
 **Monsieur Bézier** добавляет в SketchUp перо для кривых Безье, которое ведёт себя как в векторных редакторах. Клик ставит угловой узел, клик с протяжкой даёт гладкий узел с ручкой, клик по первому узлу замыкает кривую. Плагин сделали по заявке из чата архитекторов, где жаловались, что сплайнов Безье в SketchUp не хватает.
 

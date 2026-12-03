@@ -23,6 +23,11 @@ status_note: Номера текущей версии и дат выпусков
 checked: 2026-12-03
 link_site: https://craftreports.org/ru
 updated: 2026-12-03
+shot1: /img/plaginy/craftreports/1.webp | Угловая кухня с размерами и слоями CraftReports в русском SketchUp | © Craft Kitchen, обложка ролика на YouTube | https://www.youtube.com/watch?v=gd6lrWH4p_o
+shot2: /img/plaginy/craftreports/2.webp | Окно сметы CraftReports: материалы, кромка и услуги для модуля с ящиками | © Craft Kitchen, обложка ролика на YouTube | https://www.youtube.com/watch?v=P9l0Ne0A50I
+shot3: /img/plaginy/craftreports/3.webp | Режим X-ray: внутренности шкафа с ящиками видны без разборки модели | © CraftReports, главная страница craftreports.org | https://craftreports.org/ru
+vid1: c6reMRxJzOM | Проект кухни в #sketchup Плагин проектирования и расчёта стоимости мебели по индивидуальным размерам | Craft Kitchen – проект и расчёт кухни за 30 мин! | https://www.youtube.com/@craftkitchen3096
+vid2: ioxcdHXQzAA | Присадка ящиков в #SketchUp /Проектирование мебели в плагине CraftReports / Создание карты присадки | Craft Kitchen – проект и расчёт кухни за 30 мин! | https://www.youtube.com/@craftkitchen3096
 ---
 **CraftReports** превращает модель мебели в документы для цеха и клиента: карты раскроя, деталировку в Excel, заказ фурнитуры и смету. Рассчитан он на частных мебельщиков и небольшие цеха, которые рисуют в SketchUp, а пилят по программам раскроя. Раньше плагин жил на сайте craft-kitchen.ru, теперь этот адрес ведёт на craftreports.org.
 

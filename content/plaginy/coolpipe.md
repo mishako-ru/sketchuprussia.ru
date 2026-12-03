@@ -31,6 +31,12 @@ link_youtube: https://www.youtube.com/channel/UCkbZ14_ceTaDvBhlfvGEU7w
 check_url: https://cool-pipe.ru/wp-json/wp/v2/posts?categories=73&per_page=1&_fields=date,title
 check_regex: "date":"(?P<date>\d{4}-\d{2}-\d{2}).*?(?P<version>\d+\.\d+\.\d+)
 updated: 2026-12-03
+shot1: /img/plaginy/coolpipe/1.webp | Котельная с трубопроводами, площадками и арматурой в SketchUp | © CoolPipe, главная страница cool-pipe.ru (фон первого экрана) | https://cool-pipe.ru/
+shot2: /img/plaginy/coolpipe/2.webp | Опреснительная станция: насосы, фильтры и трубопроводы | © CoolPipe, главная страница cool-pipe.ru | https://cool-pipe.ru/
+shot3: /img/plaginy/coolpipe/3.webp | Распределительные гребёнки и контуры тёплого пола | Работа пользователя Valery, опубликована на главной cool-pipe.ru | https://cool-pipe.ru/
+shot4: /img/plaginy/coolpipe/4.webp | Стояки и поэтажная разводка труб в многоэтажном доме | © CoolPipe, обложка ролика на YouTube-канале CoolPipe for SketchUp | https://www.youtube.com/watch?v=RmKisNjHaco
+vid1: jtuDFsBP39w | Армирование в CoolPipe для SketchUp | CoolPipe for SketchUp | https://www.youtube.com/@CoolPipe
+vid2: b6WPi3AM7Zc | Котельная и теплый пол в частном доме | CoolPipe for SketchUp | https://www.youtube.com/@CoolPipe
 ---
 **CoolPipe** — один из старейших русских плагинов для SketchUp, его делают с 2011 года. Он строит инженерные сети: трубопроводы и воздуховоды с фасонными деталями, отопление, в том числе тёплый пол, и армирование. Заодно считает гидравлику, теплоизоляцию и аэродинамику и выдаёт подробные спецификации. Пригодится проектировщикам отопления, вентиляции и водопровода и монтажникам.
 

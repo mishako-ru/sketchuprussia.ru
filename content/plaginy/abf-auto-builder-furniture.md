@@ -29,6 +29,12 @@ link_site: https://getabf.net
 link_forum: https://forums.sketchup.com/t/abf-furniture-cnc/127578
 link_youtube: https://www.youtube.com/@ABFextension
 check_discourse: 127578
+shot1: /img/plaginy/abf-auto-builder-furniture/1.webp | Кухня в ABF и её детали, разложенные по листам для ЧПУ | © ABF Extension, главная страница getabf.net | https://getabf.net
+shot2: /img/plaginy/abf-auto-builder-furniture/2.webp | Шкаф с выделенными полками, библиотека модулей и панель ABF | © ABF Extension, обложка ролика на YouTube-канале ABF solutions | https://www.youtube.com/watch?v=G0BTIxsVcvE
+shot3: /img/plaginy/abf-auto-builder-furniture/3.webp | Правка раскладки: детали модуля переносятся на лист раскроя | © ABF Extension, обложка ролика на YouTube-канале ABF solutions | https://www.youtube.com/watch?v=8YQ58Jsxe3o
+shot4: /img/plaginy/abf-auto-builder-furniture/4.webp | Дверь с накладной рамкой: детали до обработки, после и в сборке | © ABF Extension, обложка ролика на YouTube-канале ABF solutions | https://www.youtube.com/watch?v=vnBiq0mVWWU
+vid1: 9iuZ71PHLzg | Basic steps to work with ABF English interface | ABF solutions - Plugin ABF for SketchUp | https://www.youtube.com/@ABFextension
+vid2: Iq0cf4jHomQ | Công Nghệ Sản Xuất Nội Thất công nghiệp với máy CNC bằng ABF trên SketchUp | ABF solutions - Plugin ABF for SketchUp | https://www.youtube.com/@ABFextension
 ---
 **ABF** готовит корпусную мебель из SketchUp к производству на ЧПУ. Он размечает петли и крепёж: минификсы, рафиксы, кабинео, Lockdowel и другие. Потом назначает кромку, раскладывает детали по листам с этикетками, считает отчёты и стоимость и выгружает DXF для станка. Делает плагин вьетнамская компания ABF Extension, официальный сайт getabf.net написан по-вьетнамски.
 

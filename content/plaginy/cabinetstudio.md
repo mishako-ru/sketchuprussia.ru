@@ -28,6 +28,10 @@ link_tg: https://t.me/cabinetstudio
 check_url: https://cabinetstudio.ru/skachat/
 check_regex: v(?P<version>\d+\.\d+\.\d+)\D{0,120}?(?P<date>\d{4}-\d{2}-\d{2})
 updated: 2026-12-03
+shot1: /img/plaginy/cabinetstudio/1.webp | Окно «Смета»: материал, кромка, цены поставщика и итоговая стоимость | © CabinetStudio, главная страница cabinetstudio.ru | https://cabinetstudio.ru/
+shot2: /img/plaginy/cabinetstudio/2.webp | Карта раскроя листа ЛДСП 2800×2070 мм с названиями и размерами деталей | © CabinetStudio, cabinetstudio.ru | https://cabinetstudio.ru/raskroy-ldsp-sketchup/
+shot3: /img/plaginy/cabinetstudio/3.webp | Окно присадки: отверстия на полке с диаметром, глубиной и координатами | © CabinetStudio, cabinetstudio.ru | https://cabinetstudio.ru/prisadka-sketchup/
+shot4: /img/plaginy/cabinetstudio/4.webp | Нижний модуль с четырьмя ящиками из библиотеки CabinetStudio | © CabinetStudio, cabinetstudio.ru | https://cabinetstudio.ru/biblioteka-moduley-sketchup/
 ---
 **CabinetStudio** — мебельная надстройка из Новосибирска, которая считает деньги и готовит детали к производству. Модули берутся из библиотеки, смета собирается по прайсам поставщиков и выгружается в PDF. На старших тарифах добавляются раскрой ЛДСП, присадка, фрезеровка и выгрузка в GibLab. Плагин молодой: версия 1.0.1 на странице загрузки датирована 30 августа 2026 года, а к 9 ноября их набралось девяносто.
 

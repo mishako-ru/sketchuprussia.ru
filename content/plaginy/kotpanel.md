@@ -25,6 +25,12 @@ checked: 2026-12-03
 link_site: https://boosty.to/bobecka
 link_youtube: https://www.youtube.com/@SketchUp_meb
 updated: 2026-12-03
+shot1: /img/plaginy/kotpanel/1.webp | Крепёж на корпусе: шкант, Rafix и стяжка Blum, панели KotPanel | © yeehaa, обложка ролика на YouTube-канале «Проектирование мебели в SketchUp» | https://www.youtube.com/watch?v=4buzMksav5I
+shot2: /img/plaginy/kotpanel/2.webp | Окно «Отчет»: детали с размерами и кромкой, маркеры для просчёта | © yeehaa, пост на Boosty bobecka | https://boosty.to/bobecka/posts/109dde0a-c51b-4c23-beca-1addf7e226c4
+shot3: /img/plaginy/kotpanel/3.webp | Инструмент «Чертёж»: деталь с присадкой и кромкой в размерах | © yeehaa, обложка ролика на YouTube-канале «Проектирование мебели в SketchUp» | https://www.youtube.com/watch?v=KIdo8EKEleY
+shot4: /img/plaginy/kotpanel/4.webp | Автокромление: торцы с кромкой подсвечены цветом на корпусах | © yeehaa, обложка ролика на YouTube-канале «Проектирование мебели в SketchUp» | https://www.youtube.com/watch?v=CK9jvxYR_vY
+vid1: QV7Y_KRU2S4 | Присадка (Расстановка крепежа) в SketchUp | Проектирование мебели в SketchUp | https://www.youtube.com/@SketchUp_meb
+vid2: wxZ51Vibqqc | Смета. Просчет материала, фурнитуры, погонажа, работы. | Проектирование мебели в SketchUp | https://www.youtube.com/@SketchUp_meb
 ---
 **KotPanel** — бесплатная мебельная надстройка, которую блогеры часто ставят в подборках рядом с OpenCutList. Корпус собирается из панелей с кромкой, а крепёж расставляется прямо в модели: конфирматы, шканты, Rafix, стяжки. Делает её один автор из Новороссийска и раздаёт файлы бесплатно на Boosty.
 

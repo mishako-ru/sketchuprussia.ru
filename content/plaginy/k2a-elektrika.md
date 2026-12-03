@@ -28,6 +28,8 @@ link_github: https://github.com/allexx51-dev/sketchup-extensions
 check_url: https://api.github.com/repos/allexx51-dev/sketchup-extensions/commits?path=src/k2a_elektrika.rb&per_page=1
 check_regex: "date":\s*"(?P<date>\d{4}-\d{2}-\d{2}).*?Электрика (?P<version>\d+(?:\.\d+)+)
 updated: 2026-12-03
+icon: /img/plaginy/k2a-elektrika/icon.svg
+icon_credit: © Алексей Каминский, репозиторий allexx51-dev/sketchup-extensions на GitHub
 ---
 **K2A Электрика** расставляет в модели розетки, выключатели, светильники, выводы и щит, а кабель между двумя механизмами прокладывает сама. Трасса идёт по маршруту стена — потолок — стена и раскладывается по уровням так, чтобы линии не перехлёстывались. Автор, инженер-электрик Алексей Каминский из Запорожья, сделал расширение для собственной работы и выложил его бесплатно.
 
