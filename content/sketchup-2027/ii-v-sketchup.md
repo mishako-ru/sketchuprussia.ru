@@ -5,7 +5,7 @@ h1: ИИ в SketchUp 2026–2027: что встроено и сколько ст
 updated: 2026-12-03
 keywords: sketchup ии, ии для скетчап, sketchup нейросеть, sketchup ai, sketchup render ai, sketchup diffusion, ai render sketchup, sketchup ai assistant
 related: sketchup-2027/chto-novogo, voprosy/sketchup-na-planshete, avtomatizaciya/ruby-console, vizualizaciya/stili-sketchup
-sources: https://help.sketchup.com/en/sketchup-desktop-20261, https://forums.sketchup.com/t/sketchup-2026-1-is-here/342813, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://help.sketchup.com/en/getting-started-ai-render, https://help.sketchup.com/en/sketchup-ai-render, https://help.sketchup.com/en/using-ai-render, https://help.sketchup.com/en/style-presets, https://help.sketchup.com/en/technical-notes, https://help.sketchup.com/en/ai-credits, https://help.sketchup.com/en/sketchup-ai-faq, https://sketchup.trimble.com/en/plans-and-pricing/sketchup-ai, https://help.sketchup.com/en/ai-assistant, https://help.sketchup.com/en/ai-generate, https://help.sketchup.com/en/sketchup-ipad/ai-render, https://help.sketchup.com/en/sketchup-claude-connector, https://news.trimble.com/2022-05-27-Trimble-Statement-on-Russia
+sources: https://help.sketchup.com/en/sketchup-desktop-20261, https://forums.sketchup.com/t/sketchup-2026-1-is-here/342813, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270, https://help.sketchup.com/en/getting-started-ai-render, https://help.sketchup.com/en/sketchup-ai-render, https://help.sketchup.com/en/using-ai-render, https://help.sketchup.com/en/style-presets, https://help.sketchup.com/en/technical-notes, https://help.sketchup.com/en/ai-credits, https://help.sketchup.com/en/sketchup-ai-faq, https://sketchup.trimble.com/en/plans-and-pricing/sketchup-ai, https://help.sketchup.com/en/ai-assistant, https://help.sketchup.com/en/ai-generate, https://help.sketchup.com/en/sketchup-ipad/ai-render, https://help.sketchup.com/en/sketchup-claude-connector, https://trycharrette.com/, https://forums.sketchup.com/t/353009, https://luchrender.ru/sketchup, https://news.trimble.com/2022-05-27-Trimble-Statement-on-Russia
 cover_title: ИИ в SketchUp: что встроено
 cover: /covers/sketchup-2027-ii-v-sketchup.png
 ---
@@ -106,11 +106,26 @@ AI Assistant открывается кнопкой **SketchUp AI → AI Assistan
 
 Если хочется, чтобы ИИ помогал с вашими моделями, надёжнее путь через Ruby: нейросеть пишет скрипт, вы проверяете его по документации и запускаете в консоли. Как это делать без сюрпризов — в статье [консоль Ruby в SketchUp](/avtomatizaciya/ruby-console/).
 
+## Сторонние ИИ-расширения
+
+Встроенным ИИ дело не ограничивается: в конце ноября 2026 года вышли сразу два заметных сторонних плагина. Оба мы знаем только по страницам разработчиков и сами не запускали, цены — на 3 декабря 2026 года.
+
+| | Charrette | Luch Render |
+|---|---|---|
+| Что делает | строит в открытой модели обычную геометрию (грани, группы, компоненты) по фото, эскизу, плану, PDF | считает ИИ-картинку текущего вида модели на серверах сервиса, 30–120 секунд на кадр |
+| Версии SketchUp | 2025–2027 | 2023 и новее, про 2027 отдельно не сказано |
+| Сколько стоит | $300 в год или $40 в месяц за место (цена основателей) плюс подписка ChatGPT у OpenAI | рендеры пакетами: 10 за 1 000 ₽, 50 за 3 000 ₽; тариф PRO — 990 ₽ в месяц |
+| Подробнее | [карточка Charrette](/plaginy/charrette/) | [карточка Luch Render](/plaginy/luch-render/) |
+
+Разница по сути простая. Charrette — это «ИИ-модельер»: он экономит часы на черновой геометрии участка или здания, а сама нейросеть подключается через вашу подписку ChatGPT. Luch Render — это ИИ-визуализация, ближе к AI Render, только платится в рублях и картинки считаются у российского сервиса. Он пока в бете, так что первые кадры лучше делать на тестовой сцене, а не за час до сдачи проекта.
+
+Остальные плагины для рендера и моделирования собраны в [каталоге плагинов](/plaginy/), там у каждого указаны версии SketchUp и дата проверки.
+
 ## А что в России
 
 Trimble в марте 2022 года прекратила продажи в России и Беларуси и в мае объявила, что сворачивает здесь бизнес. Официальных заявлений, которые ограничивали бы именно ИИ-функции по регионам, мы не нашли, но для них нужна действующая подписка или купленные кредиты, а их из России официально не оформить. Инструкций по обходу ограничений мы не публикуем. Если подписка у вас оформлена легально через компанию за рубежом, всё описанное выше работает так же.
 
-Нужна ИИ-картинка из модели прямо сейчас — экспортируйте вид в PNG и перерисуйте его в нейросети, доступной в России. Как это сделать аккуратно, мы разобрали в статье про [SketchUp на планшете](/voprosy/sketchup-na-planshete/).
+Нужна ИИ-картинка из модели прямо сейчас — есть два пути. Первый — плагин с оплатой в рублях, например [Luch Render](/plaginy/luch-render/) из таблицы выше. Второй — экспортировать вид в PNG и перерисовать его в нейросети, доступной в России. Как это сделать аккуратно, мы разобрали в статье про [SketchUp на планшете](/voprosy/sketchup-na-planshete/).
 
 ## Частые вопросы
 
