@@ -27,6 +27,12 @@ link_docs: https://documentation.chaos.com/space/VSKETCHUP/1440907794/7.50.00
 keywords: v-ray для sketchup, vray sketchup скачать, вирей для скетчап, рендер в sketchup, v-ray sketchup 2027, визуализация интерьера в sketchup
 sources: https://www.chaos.com/vray/sketchup, https://documentation.chaos.com/space/VSKETCHUP/1440907794/7.50.00, https://forums.chaos.com/t/192370
 updated: 2026-12-03
+shot1: /img/plaginy/v-ray-sketchup/1.webp | Napoli House: вилла с бассейном на закате, рендер V-Ray по модели SketchUp | © Ted Vitale (VoxlVision) / Chaos, страница V-Ray для SketchUp на chaos.com | https://www.chaos.com/vray/sketchup
+shot2: /img/plaginy/v-ray-sketchup/2.webp | Тёмная гостиная-лофт с люстрой: интерьерный рендер V-Ray | © Anh Vu Nguyen / Chaos, страница V-Ray для SketchUp на chaos.com | https://www.chaos.com/vray/sketchup
+shot3: /img/plaginy/v-ray-sketchup/3.webp | Интерьер с кожаным диваном: мебель и растения из библиотеки Chaos Cosmos | © Chaos, страница V-Ray для SketchUp на chaos.com | https://www.chaos.com/vray/sketchup
+shot4: /img/plaginy/v-ray-sketchup/4.webp | Белая макетная подача квартала с деревянными домами | © Bartłomiej Ordon / Chaos, страница V-Ray для SketchUp на chaos.com | https://www.chaos.com/vray/sketchup
+vid1: maC2YU1HTYg | V-Ray для SketchUp: первые шаги | Chaos V-Ray | https://www.youtube.com/@ChaosV-Ray
+vid2: zZLErsbI18o | Что нового в V-Ray 7 для SketchUp | Chaos V-Ray | https://www.youtube.com/@ChaosV-Ray
 ---
 **V-Ray** от Chaos считает фотореалистичные картинки прямо в SketchUp. Материалы, свет и камеры настраиваются на панелях V-Ray поверх вашей модели, а кадр рендерится на процессоре или видеокарте. Весь рендер ставится в SketchUp целиком, отдельную программу запускать не нужно. В этом отличие от связок с [D5 Render](/plaginy/d5-render-sketchup/), [Twinmotion](/plaginy/twinmotion-direct-link/) или [Lumion](/plaginy/lumion-livesync/), где сцену доводят в другом приложении.
 

@@ -26,6 +26,11 @@ link_ew: https://extensions.sketchup.com/extension/14f772b6-5fdc-45df-9d39-27d25
 keywords: twinmotion для sketchup, twinmotion direct link sketchup, datasmith exporter sketchup, твинмоушн, перенести модель sketchup в twinmotion
 sources: https://www.twinmotion.com/plugins/sketchup-pro, https://dev.epicgames.com/documentation/twinmotion/supported-design-applications-for-datasmith, https://forums.unrealengine.com/t/epic-is-stopping-commerce-with-russia-in-our-games-what-does-this-mean-exactly/504428
 updated: 2026-12-03
+shot1: /img/plaginy/twinmotion-direct-link/1.webp | Дом из модели SketchUp, собранный в сцену Twinmotion | © Epic Games, обложка ролика на YouTube-канале Twinmotion (без плашки «Webinar») | https://www.youtube.com/watch?v=7JU9Mqm7pX8
+shot2: /img/plaginy/twinmotion-direct-link/2.webp | Дом с зенитными окнами: рендер Twinmotion из инструкции по плагину для SketchUp | © Epic Games, документация Twinmotion на dev.epicgames.com | https://dev.epicgames.com/documentation/twinmotion/installing-the-datasmith-plugin-for-sketchup-pro-on-windows
+shot3: /img/plaginy/twinmotion-direct-link/3.webp | Интерьер в Twinmotion: камера повторяет вид из SketchUp | © Epic Games, обложка ролика на YouTube-канале Twinmotion | https://www.youtube.com/watch?v=tEqIoFMgOfs
+vid1: tqGTmEULx_4 | Плагин Datasmith Exporter для SketchUp Pro: установка и работа | Twinmotion | https://www.youtube.com/@twinmotion
+vid2: 9V3_1gZQ8-g | Что нового в Twinmotion 2026.1 | Twinmotion | https://www.youtube.com/@twinmotion
 ---
 **Twinmotion** — отдельная программа визуализации от Epic Games на движке Unreal. В SketchUp ставится только бесплатный плагин-мост. Через **Direct Link** он передаёт в Twinmotion геометрию, материалы и камеру и обновляет сцену при синхронизации. Второй путь — экспорт в файл Datasmith (.udatasmith), который Twinmotion или Unreal Engine откроют позже.
 

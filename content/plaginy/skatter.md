@@ -25,6 +25,12 @@ link_forum: https://forums.lindale.io/t/4433
 keywords: skatter, skatter для sketchup скачать, скаттер, рассеивание объектов sketchup, трава в sketchup, плагин для ландшафта sketchup
 sources: https://lindale.io/skatter, https://forums.lindale.io/t/4433, https://lindale.io/llms-full.txt
 updated: 2026-12-03
+shot1: /img/plaginy/skatter/1.webp | Дом в лесу: деревья и траву расставил Skatter | © Lindalë, страница Skatter на lindale.io | https://lindale.io/skatter
+shot2: /img/plaginy/skatter/2.webp | Домики среди травы и деревьев: растительность разбросана Skatter | © Lindalë, страница Skatter на lindale.io | https://lindale.io/skatter
+shot3: /img/plaginy/skatter/3.webp | Вид сверху: деревья стоят неравномерно, как в природе | © Lindalë, страница Skatter на lindale.io | https://lindale.io/skatter
+shot4: /img/plaginy/skatter/4.webp | Панели Skatter: композиция с поверхностями-основами, распределение и список композиций | © Lindalë, страница Skatter на lindale.io | https://lindale.io/skatter
+vid1: 1rHiohHzmQU | Вебинар: ландшафт в Skatter (с Archilime) | Lindalë | https://www.youtube.com/@lindale-software
+vid2: b5FxMayG_fQ | Skatter 2: первые шаги | Lindalë | https://www.youtube.com/@lindale-software
 ---
 **Skatter** — плагин студии Lindalë, который рассыпает по модели множество объектов: траву, деревья, камни, людей, машины. Сажать сотню кустов руками больше не нужно. Вы задаёте поверхность или линию, плотность, случайный масштаб и поворот, а маской убираете лишнее. Пригодится ландшафтникам и всем, кто делает экстерьерные визуализации.
 

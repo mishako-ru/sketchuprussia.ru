@@ -28,6 +28,12 @@ link_ew: https://extensions.sketchup.com/extension/606f2587-2b62-4405-a0f9-74c22
 keywords: lumion livesync для sketchup, lumion livesync скачать, люмион, lumion sketchup 2027, синхронизация sketchup и lumion
 sources: https://support.lumion.com/hc/en-us/articles/360007502894-Download-Lumion-LiveSync-for-SketchUp, https://lumion.com/compatibility/sketchup-rendering
 updated: 2026-12-03
+shot1: /img/plaginy/lumion-livesync/1.webp | LiveSync: дом в SketchUp и тот же дом в Lumion, правки переходят сразу | © Lumion, обложка ролика на YouTube-канале Lumion | https://www.youtube.com/watch?v=om6Juvpo3Zo
+shot2: /img/plaginy/lumion-livesync/2.webp | Башня с волнистыми балконами в лучах заката: рендер Lumion | © Lumion, страница Lumion для SketchUp на lumion.com | https://lumion.com/compatibility/sketchup-rendering
+shot3: /img/plaginy/lumion-livesync/3.webp | Синхронизация материалов: слева материалы SketchUp, справа библиотека Lumion | © Lumion, обложка ролика на YouTube-канале Lumion | https://www.youtube.com/watch?v=bHlCj2QdDsk
+shot4: /img/plaginy/lumion-livesync/4.webp | Улица с жилым домом: сцена Lumion Pro 2026 | © Lumion, страница Lumion для SketchUp на lumion.com | https://lumion.com/compatibility/sketchup-rendering
+vid1: SVrKfbn7JWk | Lumion для новичков: шаблоны, SketchUp, LiveSync и навигация | Lumion | https://www.youtube.com/@Lumion3D
+vid2: 61UUJ5bguA0 | Lumion LiveSync для SketchUp: скачать и установить | Lumion | https://www.youtube.com/@Lumion3D
 ---
 **Lumion** — отдельная программа визуализации для архитекторов, а **LiveSync** — бесплатный плагин, который ставится в SketchUp и связывает их. Включили синхронизацию, и правки геометрии и материалов сразу появляются в Lumion, вместе с PBR-картами. Окружение, растения, людей, свет, картинки и видео делают уже в Lumion.
 

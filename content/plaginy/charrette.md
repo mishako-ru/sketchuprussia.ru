@@ -27,6 +27,12 @@ check_discourse: 353009
 keywords: charrette sketchup, charrette скачать, шаррет, ии для sketchup, нейросеть строит модель в sketchup, модель по фото sketchup
 sources: https://trycharrette.com/, https://forums.sketchup.com/t/353009
 updated: 2026-12-03
+shot1: /img/plaginy/charrette/1.webp | Танцующий дом в Праге: модель SketchUp по одной фотографии, справа чат Charrette | © Charrette (AnotherTangent Studio), сайт trycharrette.com | https://trycharrette.com/
+shot2: /img/plaginy/charrette/2.webp | Модель парка в SketchUp, построенная по рисунку от руки | © Charrette (AnotherTangent Studio), сайт trycharrette.com | https://trycharrette.com/
+shot3: /img/plaginy/charrette/3.webp | Кухня по фотографии: фото во врезке, справа панель чата | © Charrette (AnotherTangent Studio), сайт trycharrette.com | https://trycharrette.com/
+shot4: /img/plaginy/charrette/4.webp | Листы с чертежами мебели из модели: размеры и примечания | © Charrette (AnotherTangent Studio), сайт trycharrette.com | https://trycharrette.com/
+vid1: zOeS6dQx9Ts | Charrette за 90 секунд: ИИ строит модель в SketchUp | Charrette | https://www.youtube.com/@Charrette
+vid2: cgW0QbL0_s4 | Charrette: полный разбор | Charrette | https://www.youtube.com/@Charrette
 ---
 **Charrette** — ИИ-расширение для SketchUp от Daniel Tal и студии AnotherTangent, вышло 30 ноября 2026 года. Вы даёте ему фото, эскиз от руки, CAD-план, PDF или ссылку. Оно строит в открытой модели обычную геометрию SketchUp: грани, группы, компоненты. Подходит для участков, зданий, рельефа, ландшафта и интерьеров.
 

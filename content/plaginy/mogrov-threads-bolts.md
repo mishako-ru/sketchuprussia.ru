@@ -28,6 +28,13 @@ check_discourse: 353126
 keywords: резьба в sketchup, плагин резьба sketchup, болт и гайка sketchup для 3d печати, mogrov threads bolts скачать, резьба в скетчап, threads and bolts sketchup
 sources: https://community.sketchucation.com/topic/165158, https://forums.sketchup.com/t/353126, https://forums.sketchup.com/t/352594, https://www.mogrov.pro
 updated: 2026-12-03
+cover: video
+shot1: /img/plaginy/mogrov-threads-bolts/1.webp | Резьбовое горлышко банки (Bolt Lid), построенное в SketchUp | © MoGrOv, обложка ролика на YouTube-канале MoGrOv | https://www.youtube.com/watch?v=qjLbJbMxI-I
+shot2: /img/plaginy/mogrov-threads-bolts/2.webp | Окно Custom Thread Generator: параметры резьбы и схема профиля | © MoGrOv (Gregor77), первый пост темы на форуме SketchUcation | https://community.sketchucation.com/topic/165158
+shot3: /img/plaginy/mogrov-threads-bolts/3.webp | Болт и гайка M24: смоделированы в SketchUp и напечатаны на 3D-принтере | © MoGrOv, обложка ролика на YouTube-канале MoGrOv | https://www.youtube.com/watch?v=Zu4r0s7xTUY
+shot4: /img/plaginy/mogrov-threads-bolts/4.webp | TR Generator: струбцина с трапецеидальной резьбой под 3D-печать | © MoGrOv, обложка ролика на YouTube-канале MoGrOv | https://www.youtube.com/watch?v=HQVN_dwZrPU
+vid1: Y8jGoFjwzIA | Цельная резьба для 3D-печати в SketchUp | MoGrOv | https://www.youtube.com/@MoGrOv-skp
+vid2: 9BWD5tU7WxY | Самый простой способ сделать винты, гайки и резьбу в SketchUp | MoGrOv | https://www.youtube.com/@MoGrOv-skp
 ---
 **MoGrOv Threads & Bolts** — бесплатный плагин Грегора Мохорича (MoGrOv), который строит резьбу для 3D-печати. Винты, болты и гайки собираются по 22 стандартам: метрическому, дюймовому, трубному, трапецеидальному, упорному и другим. Плагин появился в конце ноября 2026 года и уже успел получить перестроенный движок резьбы.
 

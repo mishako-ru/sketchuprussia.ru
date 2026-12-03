@@ -24,6 +24,12 @@ link_forum: https://forums.lindale.io/t/4366
 keywords: transmutr, transmutr скачать, трансмутр, импорт fbx в sketchup, открыть glb в sketchup, прокси v-ray для sketchup
 sources: https://lindale.io/transmutr, https://forums.lindale.io/t/4366, https://lindale.io/llms-full.txt
 updated: 2026-12-03
+shot1: /img/plaginy/transmutr/1.webp | Модели после импорта через Transmutr: папоротник, доска и вишни с готовыми материалами | © Lindalë, страница Transmutr на lindale.io | https://lindale.io/transmutr
+shot2: /img/plaginy/transmutr/2.webp | Деревья как прокси: в модели лёгкие коробки, в рендере полная геометрия | © Lindalë, страница Transmutr на lindale.io | https://lindale.io/transmutr
+shot3: /img/plaginy/transmutr/3.webp | PBR-материал папоротника: цвет, нормали, шероховатость, маска и просвечивание | © Lindalë, страница Transmutr на lindale.io | https://lindale.io/transmutr
+shot4: /img/plaginy/transmutr/4.webp | Иерархия импортированной модели в Transmutr: мебель, стол, двери, окна | © Lindalë, страница Transmutr на lindale.io | https://lindale.io/transmutr
+vid1: LfPZUzJyoME | Трейлер Transmutr | Lindalë | https://www.youtube.com/@lindale-software
+vid2: jerzHZdhxPc | Вышла Transmutr 2 | Lindalë | https://www.youtube.com/@lindale-software
 ---
 **Transmutr** — отдельная программа студии Lindalë, которая готовит чужие 3D-модели для SketchUp. Скачали со стока кресло в FBX на два миллиона полигонов? Transmutr упростит геометрию, соберёт PBR-материалы и сохранит лёгкий файл SKP, а для рендера сделает прокси. Нужна она прежде всего визуализаторам интерьеров, которые наполняют сцены мебелью и декором с 3D-стоков.
 

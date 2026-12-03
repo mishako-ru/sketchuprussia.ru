@@ -28,6 +28,12 @@ check_sketchucation: 163498
 keywords: rayscaper, rayscaper sketchup скачать, рейскейпер, бесплатный рендер для sketchup, рендер для sketchup без подписки
 sources: https://rayscaper.com/, https://community.sketchucation.com/topic/163498
 updated: 2026-12-03
+shot1: /img/plaginy/rayscaper/1.webp | Одна комната в стиле джапанди: слева вид в SketchUp, справа рендер Rayscaper | © Thomas Loockx (Rayscaper), сайт rayscaper.com | https://rayscaper.com/
+shot2: /img/plaginy/rayscaper/2.webp | Гостиная в альпийском доме в сумерках: рендер Rayscaper | © Thomas Loockx (Rayscaper), сайт rayscaper.com | https://rayscaper.com/
+shot3: /img/plaginy/rayscaper/3.webp | Вилла с бассейном в сумерках: рендер Rayscaper | © Thomas Loockx (Rayscaper), сайт rayscaper.com | https://rayscaper.com/
+shot4: /img/plaginy/rayscaper/4.webp | Окно Rayscaper: рендер, ассеты с HDRI и редактор сцены с камерой | © Thomas Loockx (Rayscaper), руководство на rayscaper.com | https://rayscaper.com/manual/introduction/
+vid1: vLNzrxABK7o | Rayscaper: фотореалистичный рендер прямо во время моделирования | Rayscaper | https://www.youtube.com/@Rayscaper
+vid2: IH8lJNrlshk | Rayscaper: первый рендер за две минуты | Rayscaper | https://www.youtube.com/@Rayscaper
 ---
 **Rayscaper** — рендер для SketchUp от Thomas Loockx, который на форумах пишет под ником pixelcruncher. Он рассчитан на дизайнеров, которым нужна картинка без долгой настройки и без подписки. Считает на видеокарте NVIDIA, а если её нет, на процессоре. На Mac использует графику Apple silicon. Бесплатная версия работает без ограничения по времени, но с водяным знаком.
 

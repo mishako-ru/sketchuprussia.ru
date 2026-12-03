@@ -27,6 +27,10 @@ status_note: Версия 1.7.0 выложена на странице верс�
 checked: 2026-12-03
 link_site: https://edgedesignlabs.com/line-grooves
 link_docs: https://edgedesignlabs.com/guides
+shot1: /img/plaginy/edge-line-grooves/1.webp | Три волнистых паза на панели: Line Grooves прорезает их по нарисованным кривым | © Edge Design Academy, страница Line Grooves на edgedesignlabs.com | https://edgedesignlabs.com/line-grooves
+shot2: /img/plaginy/edge-line-grooves/2.webp | Сетка пазов три на два: линии строит сам плагин | © Edge Design Academy, галерея на edgedesignlabs.com | https://edgedesignlabs.com/gallery
+shot3: /img/plaginy/edge-line-grooves/3.webp | Наклонные ламели на всей панели, как у ставни | © Edge Design Academy, галерея на edgedesignlabs.com | https://edgedesignlabs.com/gallery
+shot4: /img/plaginy/edge-line-grooves/4.webp | Профиль «гусёк» по контуру панели из библиотеки профилей | © Edge Design Academy, галерея на edgedesignlabs.com | https://edgedesignlabs.com/gallery
 ---
 **Edge Line Grooves** делает пазы из линий. Рисуете на грани прямые, кривые, окружности или сетку, и плагин в один шаг прорезает по ним пазы, а результат показывает заранее, в предпросмотре. Т-образные стыки линий он тоже понимает. Кроме пазов, умеет жалюзийные ламели пяти форм, рейки и V-канавки на дверях, стеновых панелях и потолках. Делает его индийская студия Edge Design Academy, первая версия вышла 30 октября 2026 года.
 

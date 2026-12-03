@@ -27,6 +27,12 @@ link_docs: https://api.skalpstudio.com/support-knowledge/skalp-2027-user-guide.h
 link_forum: https://forums.sketchup.com/t/350985
 check_discourse: 350985
 updated: 2026-12-03
+shot1: /img/plaginy/skalp/1.webp | Разрез дома: в сечении заливки и штриховки материалов | © Skalp, сайт skalpstudio.com | https://skalpstudio.com/
+shot2: /img/plaginy/skalp/2.webp | Материалы сечения (кирпич, утеплитель, бетон): заливка кликом по разрезу | © Skalp, сайт skalpstudio.com | https://skalpstudio.com/
+shot3: /img/plaginy/skalp/3.webp | План со штриховкой в сечении и узорами поверхностей, готовый чертёж | © Skalp, сайт skalpstudio.com | https://skalpstudio.com/
+shot4: /img/plaginy/skalp/4.webp | Экспорт в CAD: формат DWG и выбор сцен для выгрузки | © Skalp, сайт skalpstudio.com | https://skalpstudio.com/
+vid1: M06On5vUUxg | SketchUp и Skalp: разрезы с заливкой (старая версия Skalp) | Skalp for SketchUp | https://www.youtube.com/@Skalp4sketchup
+vid2: KU_n402j53o | Skalp: первые шаги (старая версия) | Skalp for SketchUp | https://www.youtube.com/@Skalp4sketchup
 ---
 **Skalp** закрывал больное место SketchUp: разрез есть, а штриховки в нём нет. Плагин заливал и штриховал сечения, управлял разрезами и помогал выпускать из модели чертежи. Осенью 2026 года история сделала поворот. В SketchUp 2027 штриховки в сечениях появились штатно, и автор, Guy Wydouw, переписал плагин с нуля: Skalp Studio 2027 строится поверх этих штатных штриховок.
 

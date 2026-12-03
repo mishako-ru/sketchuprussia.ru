@@ -24,6 +24,12 @@ link_ew: https://extensions.sketchup.com/extension/bacd9722-5fa1-44c2-a289-001b4
 keywords: d5 render для sketchup, d5 render скачать, д5 рендер, d5 livesync sketchup, d5 lite sketchup 2027
 sources: https://forum.d5render.com/t/lite-release-note/61000, https://www.d5render.com/pricing, https://forum.d5render.com/t/77996, https://forum.d5render.com/t/all-assets-and-ai-city-are-not-working-in-russia/70168
 updated: 2026-12-03
+shot1: /img/plaginy/d5-render-sketchup/1.webp | Вилла с бассейном: слева рендер D5, справа та же модель в SketchUp | © D5 Render, обложка ролика на YouTube-канале D5 Render | https://www.youtube.com/watch?v=kYOVMwxAYfA
+shot2: /img/plaginy/d5-render-sketchup/2.webp | Кухня-гостиная двухуровневой квартиры: рендер D5 по модели SketchUp | © Vy Bùi / D5 Render, обложка ролика на YouTube-канале D5 Render | https://www.youtube.com/watch?v=9u2Y3ZSqJVY
+shot3: /img/plaginy/d5-render-sketchup/3.webp | Библиотека ассетов D5 Lite: деревья и кустарники для сцены | © D5 Render, документация docs.d5render.com | https://docs.d5render.com/lite/asset-library
+shot4: /img/plaginy/d5-render-sketchup/4.webp | Двухэтажная белая вилла: визуализация в D5 по модели SketchUp | © D5 Render, обложка ролика на YouTube-канале D5 Render | https://www.youtube.com/watch?v=AaUEjBr5Kbg
+vid1: 3pAcmZFofLw | D5 Render и SketchUp: быстрый старт и синхронизация | D5 Render | https://www.youtube.com/@D5-official-channel
+vid2: 9i_G-IUytwU | D5 Lite за 10 минут: ИИ и рендер в реальном времени | D5 Render | https://www.youtube.com/@D5-official-channel
 ---
 **D5 Render** — отдельная программа рендера в реальном времени, а в SketchUp ставится плагин-связка. Их два. **D5 Lite** показывает рендер-превью прямо в окне SketchUp и передаёт сцену в D5 Render. **LiveSync** — прежний плагин синхронизации геометрии, материалов, света и камер. Финальные картинки, видео и панорамы делаются уже в самой программе, с её библиотекой ассетов.
 

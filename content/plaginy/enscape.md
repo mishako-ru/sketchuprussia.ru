@@ -28,6 +28,11 @@ link_ew: https://extensions.sketchup.com/extension/bc35cf5e-f2bd-4b65-8d9f-82730
 keywords: enscape для sketchup, enscape скачать, энскейп, рендер в реальном времени sketchup, enscape sketchup 2027
 sources: https://www.chaos.com/enscape/whats-new, https://documentation.chaos.com/space/ENSCAPE/842039327/System+Requirements, https://www.chaos.com/pricing, https://aecmag.com/news/chaos-brings-ai-design-exploration-into-enscape/, https://maverickframe.com/blog/enscape-november-2026-update/
 updated: 2026-12-03
+shot1: /img/plaginy/enscape/1.webp | На одном мониторе модель в SketchUp, на другом её рендер Enscape в реальном времени | © Chaos, страница Enscape для SketchUp на chaos.com | https://www.chaos.com/enscape/sketchup-rendering
+shot2: /img/plaginy/enscape/2.webp | Гостиная с камином: рендер Enscape по модели SketchUp | © Chaos, страница Enscape для SketchUp на chaos.com | https://www.chaos.com/enscape/sketchup-rendering
+shot3: /img/plaginy/enscape/3.webp | Кухня: модель в SketchUp на Mac рядом с окном Enscape | © Chaos, страница Enscape для SketchUp на chaos.com | https://www.chaos.com/enscape/sketchup-rendering
+vid1: kSiZeXc1Z_c | Осваиваем Enscape 3.4 в SketchUp | Chaos Enscape | https://www.youtube.com/@ChaosEnscape
+vid2: 3UfLUGH0Atk | Enscape 4.22: ИИ-модели, поиск ассетов и облачная совместная работа | Chaos Enscape | https://www.youtube.com/@ChaosEnscape
 ---
 **Enscape** — рендер в реальном времени от Chaos. Он ставится в SketchUp как расширение и открывает собственное окно, которое следит за моделью. Подвинули стену или поменяли материал, и картинка в Enscape тут же обновилась. Отдельную программу визуализации запускать не нужно: прогулка по модели, VR, видео и панорамы делаются из того же окна.
 

@@ -27,6 +27,12 @@ check_discourse: 52394
 keywords: flextools sketchup, flextools скачать, флекстулс, окна и двери в sketchup, плагин проём в стене sketchup, wallcutter sketchup
 sources: https://flextools.cc/, https://flextools.cc/release-notes/, https://flextools.cc/download-flextools-pro/, https://forums.sketchup.com/t/flextools-extension/52394
 updated: 2026-12-03
+shot1: /img/plaginy/flextools/1.webp | FlexDoor: двустворчатая остеклённая дверь с фрамугой | © FlexTools, обложка ролика на YouTube-канале FlexTools.cc | https://www.youtube.com/watch?v=4sjW2d6oJyQ
+shot2: /img/plaginy/flextools/2.webp | FlexWindow: число делений окна меняется в параметрах компонента | © FlexTools, сайт flextools.cc | https://flextools.cc/
+shot3: /img/plaginy/flextools/3.webp | Дверь и окно FlexTools в 3D, на фасаде и в плане с дугой открывания | © FlexTools, сайт flextools.cc | https://flextools.cc/
+shot4: /img/plaginy/flextools/4.webp | WallCutter: окно прорезает несколько слоёв стены на заданную глубину | © FlexTools, сайт flextools.cc | https://flextools.cc/
+vid1: PMxupkP0Tgc | FlexTools: моделировать быстрее | FlexTools.cc | https://www.youtube.com/@flextools4su
+vid2: pxtUyW1G1zs | FlexStairs: быстрые лестницы в SketchUp | FlexTools.cc | https://www.youtube.com/@flextools4su
 ---
 **FlexTools** — набор параметрических окон, дверей, лестниц и других элементов для SketchUp. Главная фишка в том, что они сами прорезают проём в стене и меняют размер без искажения профилей. Потянули окно шире, и рама осталась рамой, а не растянулась вместе со стеклом. Нужен архитекторам и дизайнерам интерьеров, которые устали резать проёмы вручную.
 
