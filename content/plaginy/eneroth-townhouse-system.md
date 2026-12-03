@@ -27,8 +27,8 @@ link_forum: https://forums.sketchup.com/t/eneroth-townhouse-system/296531
 check_github: Eneroth3/townhouse-system
 check_discourse: 296531
 updated: 2026-12-03
-shot1: /img/plaginy/eneroth-townhouse-system/spread.png | Окна расставлены по фасаду с отступом и равным шагом | © Christina Eneroth, папка docs репозитория townhouse-system, лицензия MIT
-shot2: /img/plaginy/eneroth-townhouse-system/aligned.png | Фасад из шаблона: окна, руст на углах, цоколь | © Christina Eneroth, папка docs репозитория townhouse-system, лицензия MIT
+shot1: /img/plaginy/eneroth-townhouse-system/spread.png | Окна расставлены по фасаду с отступом и равным шагом | © Christina Eneroth, папка docs репозитория townhouse-system, лицензия MIT | https://github.com/Eneroth3/townhouse-system/tree/master/src/ene_buildings/docs
+shot2: /img/plaginy/eneroth-townhouse-system/aligned.png | Фасад из шаблона: окна, руст на углах, цоколь | © Christina Eneroth, папка docs репозитория townhouse-system, лицензия MIT | https://github.com/Eneroth3/townhouse-system/tree/master/src/ene_buildings/docs
 ---
 **Eneroth Townhouse System** рисует ряды городских домов вдоль кромки квартала. Проводите путь по улице, и плагин расставляет вдоль него дома из шаблонов, справляясь с непрямыми углами и торцевыми фронтонами. Пригодится для градостроительных и исторических моделей, где один дом, скопированный двадцать раз, сразу выдаёт себя. Код открыт под лицензией MIT, автор плагина Christina Eneroth.
 

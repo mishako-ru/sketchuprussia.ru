@@ -25,8 +25,8 @@ link_github: https://github.com/lvm444/skpelectrics
 link_tg: https://t.me/skpelectrics
 check_github: lvm444/skpelectrics
 updated: 2026-12-03
-shot1: /img/plaginy/skpelectrics/report.png | Отчёт «Данные линий»: длина кабеля и штробы по каждой группе | © lvm444, файл report_example.png из репозитория skpelectrics, лицензия MIT
-shot2: /img/plaginy/skpelectrics/wire.png | Выбор способа прокладки провода для участка линии | © lvm444, файл create_wire_example.png из репозитория skpelectrics, лицензия MIT
+shot1: /img/plaginy/skpelectrics/report.png | Отчёт «Данные линий»: длина кабеля и штробы по каждой группе | © lvm444, файл report_example.png из репозитория skpelectrics, лицензия MIT | https://github.com/lvm444/skpelectrics
+shot2: /img/plaginy/skpelectrics/wire.png | Выбор способа прокладки провода для участка линии | © lvm444, файл create_wire_example.png из репозитория skpelectrics, лицензия MIT | https://github.com/lvm444/skpelectrics
 ---
 **skpelectrics** — бесплатный плагин с открытым кодом, который считает кабель по линиям, нарисованным в модели. Каждая линия — это группа с именем по шаблону «код, тип, помещение». Из таких групп плагин собирает кабельный журнал и отчёт по материалам. Подойдёт тем, кто рисует электрику в SketchUp и не хочет платить подписку.
 

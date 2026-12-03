@@ -184,14 +184,29 @@ def plugin_info(p):
         v = m.get(f'shot{i}')
         if not v:
             continue
-        path, caption, credit = (v.split('|') + ['', ''])[:3]
-        path = path.strip()
+        path, caption, credit, url = [x.strip() for x in (v.split('|') + ['', '', ''])[:4]]
         if not (STATIC / path.lstrip('/')).exists():
             warnings.append(f'{src}: нет файла скриншота {path}')
             continue
-        if not credit.strip():
+        if not credit:
             errors.append(f'{src}: у скриншота {path} не указан источник (третья часть через «|»)')
-        shots.append((path, caption.strip(), credit.strip()))
+        if url and not url.startswith('https://'):
+            errors.append(f'{src}: у скриншота {path} ссылка на первоисточник должна начинаться с https://')
+        shots.append((path, caption, credit, url))
+    # ролики автора: vidN: <id YouTube> | название | канал | ссылка на канал; обложка — /img/plaginy/<slug>/video-<id>.webp
+    videos = []
+    for i in range(1, 5):
+        v = m.get(f'vid{i}')
+        if not v:
+            continue
+        vid, title, channel, curl = [x.strip() for x in (v.split('|') + ['', '', ''])[:4]]
+        if not re.fullmatch(r'[A-Za-z0-9_-]{11}', vid):
+            warnings.append(f'{src}: vid{i} должно начинаться с id ролика YouTube из 11 символов, а не «{vid}»')
+            continue
+        if not channel:
+            errors.append(f'{src}: у ролика {vid} не указан канал (третья часть через «|»)')
+        poster = f'/img/plaginy/{p["slug"]}/video-{vid}.webp'
+        videos.append((vid, title, channel, curl, poster if (STATIC / poster.lstrip('/')).exists() else ''))
     try:
         price_usd = float(m.get('price_usd')) if m.get('price_usd') else (0.0 if lic in ('free', 'donate') else None)
     except ValueError:
@@ -209,7 +224,7 @@ def plugin_info(p):
                 checked=checked, st=st, st_label=label, st_color=color, st_note=m.get('status_note', ''),
                 su_min=su_min, su_max=su_max, su27=su27, su27_note=m.get('su2027_note', ''), os=m.get('os', ''),
                 ru_ui=(m.get('ru_ui') or 'unknown').strip(), activity=m.get('author_activity', ''), icon=icon,
-                icon_credit=m.get('icon_credit', ''), shots=shots, links=links, summary=m.get('summary', ''),
+                icon_credit=m.get('icon_credit', ''), shots=shots, videos=videos, links=links, summary=m.get('summary', ''),
                 ru_author=(m.get('ru_author') or '').strip() == 'yes',
                 requires=m.get('requires', ''), thin=p['words'] < PLUGIN_THIN_WORDS,
                 old_check=(date.today() - checked).days > PLUGIN_FRESH_DAYS)
@@ -835,6 +850,14 @@ background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .shots{display:grid;gap:18px;margin:8px 0 26px}.shots figure{margin:0}
 .shots img{display:block;width:auto;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--hair)}
 .shots figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.pfig,.pvid{margin:22px 0 26px}.pfig.top{margin:6px 0 20px}
+.pfig img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--hair);background:var(--paper)}
+.pfig.top img{max-height:520px;object-fit:contain}
+.pfig figcaption,.pvid figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:7px}
+.pfig figcaption a,.pvid figcaption a{color:inherit}
+.pvid .yt{margin:0}.yt .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt.has-poster button{background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.yt.has-poster b{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .alive{margin:40px 0 26px;padding:18px 20px;background:var(--paper);border:1px solid var(--hair);border-left:4px solid var(--g);border-radius:10px}
 .alive.y{border-left-color:var(--y)}.alive.r{border-left-color:var(--r)}.alive.m{border-left-color:var(--muted)}
 .alive h2{margin:0;font-size:22px}.alive .chk{margin:2px 0 12px;font-size:14px;color:var(--muted)}
@@ -906,6 +929,49 @@ def _sized(path):
     return f' width="{size[0]}" height="{size[1]}"' if size else ''
 
 
+def plugin_cover(L):
+    """Обложка плагина: первый кадр работы, иначе обложка ролика автора."""
+    if L['shots']:
+        return L['shots'][0][0]
+    return next((v[4] for v in L['videos'] if v[4]), '')
+
+
+def plugin_fig(L, shot, hero=False):
+    """Кадр в тексте карточки: картинка и подпись с источником в скобках (ссылка на первоисточник)."""
+    s, c, cr, url = shot
+    load = ' fetchpriority="high" decoding="async"' if hero else ' loading="lazy" decoding="async"'
+    src = f'<a href="{esc(url)}" rel="noopener" target="_blank">{esc(cr)}</a>' if url else esc(cr)
+    cap = f'{esc(c)} ({src})' if c else f'Источник: {src}'
+    return (f'<figure class="pfig{" top" if hero else ""}"><img src="{esc(s)}" alt="{esc(c or L["name"])}"{_sized(s)}{load}>'
+            f'<figcaption>{cap}</figcaption></figure>')
+
+
+def plugin_video(v):
+    """Ролик автора: обложка своя (скачана), плеер YouTube грузится только по нажатию."""
+    vid, title, channel, curl, poster = v
+    img = f'<img class="poster" src="{esc(poster)}" alt=""{_sized(poster)} loading="lazy" decoding="async">' if poster else ''
+    ch = f'<a href="{esc(curl)}" rel="noopener" target="_blank">{esc(channel)}</a>' if curl else esc(channel)
+    return (f'<figure class="pvid"><div class="yt{" has-poster" if poster else ""}" data-id="{vid}">{img}'
+            f'<button type="button" onclick="ytLoad(this.parentNode)"><span class="play" aria-hidden="true">▶</span>'
+            f'<b>{esc(title or "Ролик автора")}</b><span>Загрузится с YouTube после нажатия</span></button></div>'
+            f'<figcaption>Ролик канала {ch} на YouTube (<a href="https://www.youtube.com/watch?v={vid}" rel="noopener" '
+            f'target="_blank">смотреть на YouTube</a>)</figcaption></figure>')
+
+
+def interleave_media(html, media):
+    """Медиа равномерно по тексту: после вступления и после каждого раздела h2 — по одному элементу, остаток в конце.
+    Так на каждом экране прокрутки есть картинка или ролик."""
+    if not media:
+        return html
+    parts = re.split(r'(?=<h2\b)', html)
+    out = []
+    for part in parts:
+        out.append(part)
+        if media and part.strip():
+            out.append(media.pop(0))
+    return ''.join(out) + ''.join(media)
+
+
 def plugin_tile(p):
     """Плитка как у YouTube: превью — скриншот работы (или крупная иконка), плашка в углу — сколько прошло с выпуска,
     «аватар канала» — иконка плагина, под названием — автор, лицензия и статус живости."""
@@ -914,8 +980,8 @@ def plugin_tile(p):
             'su27': L['su27'], 'ru': L['ru_ui'], 'rua': '1' if L['ru_author'] else '',
             'rel': L['rel'].isoformat() if L['rel'] else '', 'q': plugin_search_blob(p)}
     attrs = ' '.join(f'data-{k}="{esc(v)}"' for k, v in data.items())
-    if L['shots']:
-        shot = L['shots'][0][0]
+    shot = plugin_cover(L)
+    if shot:
         th = f'<img class="shot" src="{esc(shot)}" alt=""{_sized(shot)} loading="lazy" decoding="async">'
     elif L['icon']:
         th = f'<img class="big" src="{esc(L["icon"])}" alt=""{_sized(L["icon"])} loading="lazy" decoding="async">'
@@ -927,7 +993,7 @@ def plugin_tile(p):
         tip = f'Последний выпуск: {fmt_partial(L["rel"], L["rel_prec"])}; проверено {ru_date(L["checked"])}'
         age = f'<span class="age" title="{esc(tip)}">{esc(age_text(L["months"], True))}</span>'
     av = (f'<img class="av" src="{esc(L["icon"])}" alt="" loading="lazy" decoding="async">'
-          if L['shots'] and L['icon'] else '')
+          if shot and L['icon'] else '')
     return (f'<a class="pl" href="{p["url"]}" {attrs}><span class="th">{th}{age}</span>'
             f'<span class="pi{" av-on" if av else ""}">{av}<span><b>{esc(L["name"])}</b>'
             f'<span class="au">{esc(L["author"])}</span><span class="ln"><span>{esc(L["lic_label"])}</span>'
@@ -1053,11 +1119,19 @@ def render_plugin(p, pages):
             f'<a class="btn" href="{esc(u)}" rel="noopener" target="_blank">{esc(lbl)}</a>' for lbl, u in L['links']) + '</div>')
         if any(lbl == 'Extension Warehouse' for lbl, _ in L['links']):
             dl += f'<p class="dln">{EW_NOTE}</p>'
-    shots = ''
-    if L['shots']:
-        shots = '<div class="shots">' + ''.join(
-            f'<figure><img src="{esc(s)}" alt="{esc(c or L["name"])}"{_sized(s)} loading="lazy" decoding="async">'
-            f'<figcaption>{esc(c)}{". " if c else ""}Источник: {esc(cr)}</figcaption></figure>' for s, c, cr in L['shots']) + '</div>'
+    # обложка — первый кадр над фактами; остальные кадры и ролики автора — через текст, по одному на раздел
+    hero = plugin_fig(L, L['shots'][0], hero=True) if L['shots'] else ''
+    rest = [plugin_fig(L, s) for s in L['shots'][1:]]
+    vids = [plugin_video(v) for v in L['videos']]
+    media = []
+    while rest or vids:  # кадр, ролик, кадр…
+        if rest:
+            media.append(rest.pop(0))
+        if vids:
+            media.append(vids.pop(0))
+    if not hero and media and L['videos'] and media[0].startswith('<figure class="pvid"'):
+        hero, media = media[0], media[1:]
+    body_html = interleave_media(p['html'], media)
     icon_credit = (f'<p class="sources">Значок плагина: {esc(L["icon_credit"])}</p>' if L['icon'] and L['icon_credit'] else '')
     # похожие: общие задачи, сначала живые
     sim = [x for x in plugins_of(pages, sec) if x is not p and set(x['plugin']['tasks']) & set(L['tasks'])]
@@ -1077,8 +1151,8 @@ def render_plugin(p, pages):
             f'<a href="{esc(s)}" rel="noopener" target="_blank">{esc(re.sub(r"^https?://", "", s).rstrip("/"))}</a>'
             for s in m['sources']) + '</div>'
     video_html = video_block(m, warnings, p['src'])
-    body = (f'{crumbs_html(crumbs)}<div class="layout"><article class="content">{head}{facts_html}{dl}{video_html}{shots}'
-            f'{p["html"]}{alive_html(L)}{sim_html}{sources}{icon_credit}</article><aside class="side">{side}</aside></div>')
+    body = (f'{crumbs_html(crumbs)}<div class="layout"><article class="content">{head}{hero}{facts_html}{dl}{video_html}'
+            f'{body_html}{alive_html(L)}{sim_html}{sources}{icon_credit}</article><aside class="side">{side}</aside></div>')
     app = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': L['name'],
            'applicationCategory': 'DesignApplication', 'applicationSubCategory': 'Плагин для SketchUp',
            'operatingSystem': L['os'] or 'Windows, macOS', 'url': BASE + p['url'], 'inLanguage': 'ru',
@@ -1092,7 +1166,7 @@ def render_plugin(p, pages):
     if L['lic'] in ('free', 'donate'):
         app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}
     cover = m.get('cover', '')
-    image = L['shots'][0][0] if L['shots'] else (cover if cover and (STATIC / cover.lstrip('/')).exists() else None)
+    image = plugin_cover(L) or (cover if cover and (STATIC / cover.lstrip('/')).exists() else None)
     return page_html(pages, title=m.get('title') or f'{L["name"]} — плагин для SketchUp', description=m.get('description', ''),
                      url=p['url'], body=body, jsonld=[ld_crumbs(crumbs), app], active=sec, og_type='article',
                      robots='noindex, follow' if L['thin'] else None, image=image, extra_css=PLUGIN_CSS)

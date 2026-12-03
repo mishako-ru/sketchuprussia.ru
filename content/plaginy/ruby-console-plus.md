@@ -26,8 +26,8 @@ check_sketchucation: 136020
 keywords: ruby console plus, ruby console+ для sketchup скачать, консоль ruby sketchup, руби консоль скетчап, редактор ruby для sketchup
 sources: https://github.com/Aerilius/sketchup-console-plus, https://github.com/Aerilius/sketchup-console-plus/tags, https://github.com/Aerilius/sketchup-console-plus/issues/46, https://community.sketchucation.com/topic/136020, https://help.sketchup.com/en/release-notes/sketchup-desktop-20270
 updated: 2026-12-03
-shot1: /img/plaginy/ruby-console-plus/console.png | Консоль: строка кода и её результат идут парами | © Andreas Eisenbarth (Aerilius), папка screenshots репозитория sketchup-console-plus, лицензия MIT
-shot2: /img/plaginy/ruby-console-plus/editor.png | Встроенный редактор для длинных скриптов | © Andreas Eisenbarth (Aerilius), папка screenshots репозитория sketchup-console-plus, лицензия MIT
+shot1: /img/plaginy/ruby-console-plus/console.png | Консоль: строка кода и её результат идут парами | © Andreas Eisenbarth (Aerilius), папка screenshots репозитория sketchup-console-plus, лицензия MIT | https://github.com/Aerilius/sketchup-console-plus/tree/master/screenshots
+shot2: /img/plaginy/ruby-console-plus/editor.png | Встроенный редактор для длинных скриптов | © Andreas Eisenbarth (Aerilius), папка screenshots репозитория sketchup-console-plus, лицензия MIT | https://github.com/Aerilius/sketchup-console-plus/tree/master/screenshots
 ---
 **Ruby Console+** — бесплатная замена стандартной консоли Ruby в SketchUp от разработчика Aerilius. По сути маленькая среда разработки: подсветка синтаксиса, автодополнение, история команд и редактор файлов. Код открыт под лицензией MIT. Пригодится тем, кто пишет скрипты и собственные плагины.
 
