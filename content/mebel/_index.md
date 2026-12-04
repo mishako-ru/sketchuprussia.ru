@@ -40,6 +40,9 @@ updated: 2026-12-01
 утонуть в сотне одинаковых ящиков. Сюда же пойдут разборы, как готовить кухню к раскрою и к показу клиенту.
 Чтобы не рисовать каждый модуль с нуля, есть готовые библиотеки: кухонные в [EasyKitchen](/plaginy/easykitchen/)
 и [uKitchen](/plaginy/udrawing-ukitchen/), мебельные модули с фурнитурой Blum в [SUF](/plaginy/suf-sketchup-furniture/).
+Параметрические модули сразу с раскроем и этикетками собирает [HabiApp](/plaginy/habiapp/), пазы и V-канавки
+на фасадах фрезерует [Edge Line Grooves](/plaginy/edge-line-grooves/), а цвет фасадов для ТЗ по вееру RAL и NCS
+подберёт бесплатный [RALNCS](/plaginy/ba-ralncs/).
 
 ## Что уже есть и что в работе
 
