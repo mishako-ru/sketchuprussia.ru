@@ -43,6 +43,8 @@ SketchUp любят те, кто проектирует частные дома,
 - **Крыши.** Вальмовые и мансардные кровли по выделенным граням делает [Instant Roof](/plaginy/instant-roof/).
   Бесплатный вариант попроще — [1001bit Tools](/plaginy/1001bit-tools/): стены, лестницы и кровли в одном наборе.
 - **Окна и двери.** [FlexTools](/plaginy/flextools/) сам прорезает проём в стене и тянется без искажения рамы.
+  Сдвинуть уже готовое окно вместе с проёмом или удлинить стену можно рамкой, как командой Stretch в AutoCAD:
+  это [Curic Stretch](/plaginy/curic-stretch/).
 - **Участок.** Газон и кусты по рельефу рассеивает [Skatter](/plaginy/skatter/), растения по сезонам и дендроплан
   с ведомостью — [PlantUp](/plaginy/plantup/), ряд домов вдоль улицы для контекста — бесплатный
   [Eneroth Townhouse System](/plaginy/eneroth-townhouse-system/).
