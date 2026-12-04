@@ -27,7 +27,7 @@ cover: /covers/voprosy-biblioteki-materialov.png
 
 ## 3D Warehouse: материалы, а не только модели
 
-В 3D Warehouse лежат и отдельные материалы, их выкладывают пользователи. Как найти:
+В 3D Warehouse лежат и отдельные материалы, их выкладывают пользователи (про сами модели — в статье [где брать 3D-модели для SketchUp](/voprosy/biblioteki-modeley/)). Как найти:
 
 1. Откройте 3D Warehouse из SketchUp («Файл» → 3D Warehouse) или в браузере.
 2. Введите запрос, например «oak» или «дуб».
