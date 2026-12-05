@@ -2,7 +2,7 @@
 title: Горячие клавиши SketchUp: список 2027 и как настроить
 description: Горячие клавиши SketchUp по официальному списку: инструменты, камера, Ctrl/Alt/Shift, отличия Mac. Как назначить свои и что делать, если не работают.
 h1: Горячие клавиши SketchUp: полный список и настройка
-updated: 2026-11-30
+updated: 2026-12-05
 order: 20
 keywords: горячие клавиши sketchup, горячие клавиши скетчап 2025, sketchup горячие клавиши список, как настроить горячие клавиши в скетчап, не работают горячие клавиши sketchup, горячие клавиши sketchup mac
 related: obuchenie/gruppy-i-komponenty, sketchup-2027/chto-novogo, plaginy/kak-ustanovit-plagin
@@ -20,6 +20,23 @@ cover: /covers/obuchenie-goryachie-klavishi.png
 обычно виновата раскладка. Чертите листы — для LayOut [своя шпаргалка](/chertezhi/goryachie-klavishi-layout/).
 
 <!-- shot: настоящий скриншот, русский интерфейс SketchUp 2026–2027; окно настроек, раздел быстрых клавиш (Shortcuts), с фильтром по инструменту, видно назначенную клавишу и поле для своей -->
+
+## Где скачать официальную шпаргалку
+
+Trimble выпускает карточки Quick Reference Card в PDF: на одном листе все инструменты с иконками, модификаторы
+и ввод значений. Русской карточки для 2027 пока нет: на странице
+[Quick Reference Cards](https://help.sketchup.com/ru-ru/quick-reference-cards) (обновлена 9 ноября 2026 года)
+русские лежат для версии 2026, а для 2027 есть только английская. Буквы инструментов между этими версиями
+не менялись, так что русская 2026-я для печати вполне годится. Новинки 2027 собраны [ниже](#что-нового-в-управлении-в-sketchup-2027).
+
+| Карточка | Windows | Mac |
+|---|---|---|
+| SketchUp 2026, русская | [PDF](https://download.sketchup.com/QRC2026/HC-QRC2026.0-RU-SU-Windows.pdf) | [PDF](https://download.sketchup.com/QRC2026/HC-QRC2026.0-RU-SU-Mac.pdf) |
+| SketchUp 2027, английская | [PDF](https://download.sketchup.com/QRC2027/HC-QRC2027-en-SU-win.pdf) | [PDF](https://download.sketchup.com/QRC2027/HC-QRC2027-en-SU-mac.pdf) |
+| LayOut 2026, русская | [PDF](https://download.sketchup.com/QRC2026/HC-QRC2026.0-RU-LO-Windows.pdf) | [PDF](https://download.sketchup.com/QRC2026/HC-QRC2026.0-RU-LO-Mac.pdf) |
+
+Распечатайте и держите у монитора первые пару недель, пока пальцы не запомнят сами. Ниже то же самое таблицами,
+с поиском по странице через Ctrl+F.
 
 ## Стандартные горячие клавиши SketchUp
 
@@ -226,14 +243,6 @@ Enter после правки значения в поле размеров за
 назначении сочетаний. Все клавиши LayOut собраны в отдельной [шпаргалке по горячим клавишам LayOut](/chertezhi/goryachie-klavishi-layout/).
 
 Остальные новинки версии собраны в обзоре [«SketchUp 2027: что нового»](/sketchup-2027/chto-novogo/).
-
-## Где скачать официальную шпаргалку
-
-Карточки Quick Reference Card в PDF лежат на странице
-[Quick Reference Cards](https://help.sketchup.com/ru-ru/quick-reference-cards) справочного центра SketchUp. На момент
-обновления статьи там есть русская карточка для версии 2026 и английская для 2027, отдельно для Windows и Mac.
-На ней все инструменты с иконками, модификаторы и ввод значений. Распечатайте и держите у монитора первые пару
-недель, пока пальцы не запомнят сами.
 
 ## Частые вопросы
 
